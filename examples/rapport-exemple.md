@@ -1,19 +1,15 @@
 # Instructions de livraison CAST
 
-Sources analysées : spec-exemple.txt
-
-## Technologies détectées
-
-| Technologie | Famille | Indices trouvés |
+| Technologie | Route / plateforme | Options |
 |---|---|---|
-| Java / JEE | Langages objet | java, maven, pom.xml, spring |
-| Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) | Mainframe & Midrange | cics, cobol, jcl, z/os |
-| Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.) | Données | db2, oracle 19c, pl/sql, procédures stockées, sql |
-| TypeScript, Angular, React, Vue.js | Web | angular, angular 15, npm, typescript |
-| Scripts Shell (sh, bash, ksh) | Langages de script | ksh |
-| Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka) | Intégration | ibm mq |
+| Java / JEE | Maven | Accès base de données (JDBC, JPA…), Services et messaging (REST, SOAP, JMS…), Spring MVC / Spring Boot, Spring Data, Hibernate, JAX-RS (REST), JMS / Kafka / RabbitMQ (Java) |
+| Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) | IBM z/OS | CICS, Db2 / base SQL, Scripts shell, batch, PowerShell, USS, MQ / messaging, Ordonnanceur (Control-M, TWS, $Universe…) |
+| Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.) |  |  |
+| TypeScript, Angular, React, Vue.js |  |  |
+| Scripts Shell (sh, bash, ksh) |  |  |
+| Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka) |  |  |
 
-## Principes généraux (toutes technologies)
+## Principes généraux
 
 Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/imaging/onboard/packaging-instructions/)
 
@@ -27,7 +23,7 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 ## Java / JEE
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Tous les .java, y compris le code généré au build (JAXB, WSDL, gRPC, annotation processors)
 - Fichiers de config et framework : XML, properties, JSON, YAML, mappings, web.xml, JSP, XSL, TLD, DTD, HTML, JS, CSS, WSDL, WSDD
@@ -35,13 +31,14 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Tous les JAR nécessaires au build (JDK, JEE, tiers), sauf s'ils sont résolus depuis un dépôt Maven ; JAR maison livrés avec leurs sources
 - Scripts Ant/Ivy pour information
 - Pas de .war, .ear, .class ni fichiers de données
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#java-and-jee
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#java-and-jee
 
 **Guide de livraison : [Maven](https://doc.castsoftware.com/technologies/jee/expected-input/maven/)**
 
 - [Entretien et workflow de collecte](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#consultant-interview-and-collection-workflow)
 - [Maven build files](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#maven-build-files)
 - [Java source](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#java-source)
+- [JSP, JSF and web resources](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#jsp-jsf-and-web-resources)
 - [XML and properties configuration](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#xml-and-properties-configuration)
 - [Libraries and application server APIs](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#libraries-and-application-server-apis)
 - [Databases and SQL](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#databases-and-sql)
@@ -58,22 +55,22 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Configuration d'analyse : [Configuration d'analyse JEE](https://doc.castsoftware.com/technologies/jee/analysis-config/)
 - Technologies couvertes : [JEE Covered Technologies](https://doc.castsoftware.com/technologies/jee/covered-technos/)
 
-**Frameworks détectés :**
+**Extensions des options cochées :**
 
-- [Spring MVC / Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springmvc/) (spring boot)
-- [Spring Data](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springdata/) (jpa)
-- [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/) (hibernate)
-- [JAX-RS (REST)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jaxrs/) (jax-rs)
-- [JMS / Kafka / RabbitMQ (Java)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.mqe/) (ibm mq)
+- [Spring MVC / Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springmvc/)
+- [Spring Data](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springdata/)
+- [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
+- [JAX-RS (REST)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jaxrs/)
+- [JMS / Kafka / RabbitMQ (Java)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.mqe/)
 
 ## Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Suivre la page détaillée Mainframe expected input : qualification de la plateforme, types d'artefacts, extraction (PDS dump, CSD CICS), structure de dossiers
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#ibm-mainframe
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#ibm-mainframe
 
-**Compléments (document 2022, section « IBM Mainframe zOS (Cobol, JCL, CICS) ») :**
+**Compléments (2022, section « IBM Mainframe zOS (Cobol, JCL, CICS) ») :**
 
 - Option 1 : export des PDS (IEBPTPCH, un PDS par type de source), en ASCII avec fins de ligne lisibles, plus .CSD (définitions CICS, via DFHCSDUP) et .BMS
 - Option 2 : un fichier par objet, un dossier par application avec sous-dossiers COBOL, BATCH, TRANSACTION, IMS
@@ -107,12 +104,12 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 ## Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.)
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Un script DDL par base/schéma, complet et sans données (cf. principes généraux)
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#sql-databases
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#sql-databases
 
-**Compléments (document 2022, section « SQL — Database ») :**
+**Compléments (2022, section « SQL — Database ») :**
 
 - Un script DDL par base/schéma avec contraintes, index, procédures, triggers ; sans scripts incrémentaux ni données
 - Oracle : extraction avec SYSTEM ou un utilisateur dédié ayant les droits requis ; SQL Server / Sybase : droits spécifiques (voir page des droits)
@@ -131,13 +128,13 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 ## TypeScript, Angular, React, Vue.js
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Code source avant compilation, avec fichiers de projet et de configuration
 - Angular : .ts, .html, .css, .scss (exclure les spec.ts)
 - ReactJS : .js (exclure spec et tests)
 - package.json et package-lock.json, sans node_modules
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#web
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#web
 
 **Documentation :**
 
@@ -148,10 +145,10 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 ## Scripts Shell (sh, bash, ksh)
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Korn, Bourne, C shell : un artefact par fichier
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#shell-scripts
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#shell-scripts
 
 **Documentation :**
 
@@ -160,15 +157,15 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 ## Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)
 
-**À livrer (packaging) :**
+**À livrer :**
 
 - Tous les fichiers de configuration des files, avec le code applicatif qui les utilise
-- Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#message-queues
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#message-queues
 
 **Documentation :**
 
 - Extension / analyseur : [Message Queues pour Java (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.mqe/)
 
-## Technologies sans analyseur dédié (à valider avec CAST)
+## Sans analyseur dédié (à valider avec CAST)
 
-- Delphi / Pascal (delphi)
+- Delphi / Pascal
