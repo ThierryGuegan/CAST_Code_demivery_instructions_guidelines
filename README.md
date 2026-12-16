@@ -7,7 +7,7 @@ Outil qui part des **spécifications d'un client** et produit :
 3. les **liens vers la documentation de livraison CAST** : guide par route de build ou plateforme (Maven, Gradle, z/OS, IBM i…) avec un lien direct vers chaque section utile, page *prepare / requirements*, configuration d'analyse, technologies couvertes, extensions des frameworks détectés ;
 4. les technologies **sans analyseur dédié** (Delphi, Progress, Natural…), à valider avec CAST.
 
-Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/> et <https://doc.castsoftware.com/technologies/>.
+Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>, <https://doc.castsoftware.com/technologies/> et, en complément, l'ancien document <https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/> (v2-7, 2022 ; la page de packaging actuelle prévaut en cas de contradiction).
 
 ## Utilisation
 
@@ -51,6 +51,7 @@ Chaque entrée de `data/technologies.json` contient :
 - `docs` : `[type, titre, chemin]`, chemin relatif à `https://doc.castsoftware.com` ;
 - `packaging` : `[ancre, conditions, points à livrer]`, ancre de la page *packaging-instructions* ;
 - `routes` (optionnel) : guides de livraison par route (ex. Maven / Gradle / autre). La route est choisie d'après ses `keywords`, sinon la route `default` est proposée « à confirmer ». Chaque section `[titre, ancre, conditions]` n'est affichée que si une condition est remplie (`@id` = technologie détectée, sinon regex sur le texte ; liste vide = toujours) ;
+- `legacy` (optionnel) : `[section, points]` tirés du document 2022, affichés en complément, ou à la place quand la page de packaging n'a pas de section ;
 - `frameworks` (optionnel) : `[nom, mots-clés, chemin de l'extension]`.
 
 Après modification : `python3 tools/build.py`.

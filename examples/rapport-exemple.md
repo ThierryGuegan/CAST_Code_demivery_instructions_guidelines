@@ -73,6 +73,14 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Suivre la page détaillée Mainframe expected input : qualification de la plateforme, types d'artefacts, extraction (PDS dump, CSD CICS), structure de dossiers
 - Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#ibm-mainframe
 
+**Compléments (document 2022, section « IBM Mainframe zOS (Cobol, JCL, CICS) ») :**
+
+- Option 1 : export des PDS (IEBPTPCH, un PDS par type de source), en ASCII avec fins de ligne lisibles, plus .CSD (définitions CICS, via DFHCSDUP) et .BMS
+- Option 2 : un fichier par objet, un dossier par application avec sous-dossiers COBOL, BATCH, TRANSACTION, IMS
+- Extensions : programmes .cbl/.cob/.cobol ; copybooks .cpy/.copy ; IMS .psb/.dbd ; CICS .csd/.bms ; JCL .jcl, procédures .prc/.proc, includes .inc
+- EGL : fichiers .egl, .egldd, .eglbld, .project sous une même arborescence
+- Référence : [Source Code Delivery Instructions (v2-7, mars 2022, CAST AIP)](https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/)
+
 **Guide de livraison : [IBM z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/)** (support étendu)
 
 - [Entretien et workflow de collecte](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#consultant-interview-and-collection-workflow)
@@ -103,6 +111,14 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 - Un script DDL par base/schéma, complet et sans données (cf. principes généraux)
 - Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#sql-databases
+
+**Compléments (document 2022, section « SQL — Database ») :**
+
+- Un script DDL par base/schéma avec contraintes, index, procédures, triggers ; sans scripts incrémentaux ni données
+- Oracle : extraction avec SYSTEM ou un utilisateur dédié ayant les droits requis ; SQL Server / Sybase : droits spécifiques (voir page des droits)
+- Teradata : script d'exemple basé sur BTEQ
+- Fichier sqltablesize si les règles XXL/XXS sont activées
+- Référence : [Source Code Delivery Instructions (v2-7, mars 2022, CAST AIP)](https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/)
 
 **Documentation :**
 

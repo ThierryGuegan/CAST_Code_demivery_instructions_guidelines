@@ -747,6 +747,14 @@
             "Pas de dossiers obj"
           ]
         ]
+      ],
+      "legacy": [
+        "Microsoft .NET",
+        [
+          "Livrer le contenu complet de la solution, sauf .git et obj",
+          "bin et/ou packages (NuGet) peuvent être inclus pour fournir les assemblies tierces",
+          "Ressources : .htm, .html, .css, .js ; Entity Framework : .edmx"
+        ]
       ]
     },
     {
@@ -841,7 +849,8 @@
         "netcobol",
         "rm/?cobol",
         "\\bgcos\\b",
-        "unix system services"
+        "unix system services",
+        "\\begl\\b"
       ],
       "docs": [
         [
@@ -1998,6 +2007,15 @@
             "COBOL non IBM (Micro Focus, GCOS, VMS) : confirmer les types de fichiers avec le contact technique CAST"
           ]
         ]
+      ],
+      "legacy": [
+        "IBM Mainframe zOS (Cobol, JCL, CICS)",
+        [
+          "Option 1 : export des PDS (IEBPTPCH, un PDS par type de source), en ASCII avec fins de ligne lisibles, plus .CSD (définitions CICS, via DFHCSDUP) et .BMS",
+          "Option 2 : un fichier par objet, un dossier par application avec sous-dossiers COBOL, BATCH, TRANSACTION, IMS",
+          "Extensions : programmes .cbl/.cob/.cobol ; copybooks .cpy/.copy ; IMS .psb/.dbd ; CICS .csd/.bms ; JCL .jcl, procédures .prc/.proc, includes .inc",
+          "EGL : fichiers .egl, .egldd, .eglbld, .project sous une même arborescence"
+        ]
       ]
     },
     {
@@ -2133,6 +2151,15 @@
             "DataStage : exports .dsx des jobs et types de stages"
           ]
         ]
+      ],
+      "legacy": [
+        "IBM System i",
+        [
+          "Un dossier par application, sous-dossiers par technologie",
+          "RPG : QRPGSRC → .RPG/.RPGLE/.SQLRPGLE ; QCPYSRC → .CPYRPG/.CPYCLP ; QCLPSRC → .CLLE/.CLP ; QDSPSRC → .DSPF ; QRPTSRC → .PRTF ; QDDSSRC → .LF/.PF",
+          "COBOL AS400 : QCBLSRC → .CBL/.SQLCBL… ; QCPYSRC → .CPYCBL",
+          "DataStage : exports .dsx des jobs et types de stages"
+        ]
       ]
     },
     {
@@ -2200,6 +2227,15 @@
           [
             "Un script DDL par base/schéma, complet et sans données (cf. principes généraux)"
           ]
+        ]
+      ],
+      "legacy": [
+        "SQL — Database",
+        [
+          "Un script DDL par base/schéma avec contraintes, index, procédures, triggers ; sans scripts incrémentaux ni données",
+          "Oracle : extraction avec SYSTEM ou un utilisateur dédié ayant les droits requis ; SQL Server / Sybase : droits spécifiques (voir page des droits)",
+          "Teradata : script d'exemple basé sur BTEQ",
+          "Fichier sqltablesize si les règles XXL/XXS sont activées"
         ]
       ]
     },
@@ -2583,6 +2619,13 @@
           "Fortran Covered Technologies",
           "/technologies/fortran/covered-technos/"
         ]
+      ],
+      "legacy": [
+        "Fortran",
+        [
+          "Arborescence compilable, chemins relatifs respectés (includes)",
+          "Extensions : .for, .inc, .pfo, .f, .f03, .f90, .f77, .h (majuscules ou minuscules)"
+        ]
       ]
     },
     {
@@ -2617,6 +2660,15 @@
           "VB Covered Technologies",
           "/technologies/microsoft/vb/covered-technos/"
         ]
+      ],
+      "legacy": [
+        "Microsoft (not .NET) : VB",
+        [
+          "Projets .vbp et groupes .vbg",
+          "Tout le code référencé par les projets : .bas, .frm, .cls, .ctl…, y compris composants tiers",
+          "Objets COM utilisés (.ocx, .dll, .exe) dont on n'a pas les sources",
+          "Encodage ASCII ou Unicode supporté"
+        ]
       ]
     },
     {
@@ -2650,6 +2702,13 @@
             "Pas de binaires COM sans leur source"
           ]
         ]
+      ],
+      "legacy": [
+        "Microsoft (not .NET) : ASP",
+        [
+          "Pages .asp et .inc ; fichiers .asa, .htm, .html, .htc, .css, .vbs, .js ; images",
+          "Objets COM utilisés (.ocx, .dll, .exe) dont on n'a pas les sources"
+        ]
       ]
     },
     {
@@ -2682,6 +2741,14 @@
           "couverture",
           "PowerBuilder Covered Technologies",
           "/technologies/pb/covered-technos/"
+        ]
+      ],
+      "legacy": [
+        "Misc. Enterprise Solutions : SAP PowerBuilder",
+        [
+          "Toutes les bibliothèques PowerBuilder .pbl de l'application (et du framework éventuel)",
+          "Version < 8 : fichier pb.ini ; version ≥ 8 : fichiers .pbw (workspace) et .pbt (target)",
+          "Encodage ASCII ou Unicode supporté"
         ]
       ]
     },
@@ -2725,6 +2792,13 @@
             "Conversion obligatoire avant analyse : voir la page de préparation"
           ]
         ]
+      ],
+      "legacy": [
+        "Oracle Enterprise Solutions : Oracle Forms / Reports",
+        [
+          "Extraction avec l'option Oracle Forms and Reports de DMT",
+          "Forms : .FMB, .OLB, .MMB, .PLL ; Reports : .REX"
+        ]
       ]
     },
     {
@@ -2747,6 +2821,14 @@
           "PeopleSoft FAQ",
           "/technologies/oracle-enterprise/peoplesoft/faq/"
         ]
+      ],
+      "legacy": [
+        "Oracle Enterprise Solutions : PeopleSoft",
+        [
+          "Extracteur PeopleSoft CAST (CAST Extend) : CASTDBGUI.jar, fichiers .config DB2/Oracle, PeopleSoft-Extract-CLI.bat à paramétrer",
+          "Livrer l'extraction de l'environnement Vanilla ET celle de l'environnement Projet (même release), plus le DDL de la base",
+          "Le code spécifique est identifié par comparaison Vanilla / Projet"
+        ]
       ]
     },
     {
@@ -2761,6 +2843,12 @@
           "livraison",
           "Siebel Analyzer",
           "/technologies/oracle-enterprise/siebel/com.castsoftware.siebel/"
+        ]
+      ],
+      "legacy": [
+        "Oracle Enterprise Solutions : Siebel",
+        [
+          "Extraction obligatoire avec l'extracteur Siebel CAST"
         ]
       ]
     },
@@ -2800,6 +2888,13 @@
             "UI5 : livrer comme le Web ; Hybris : comme Java/JEE"
           ]
         ]
+      ],
+      "legacy": [
+        "SAP",
+        [
+          "ABAP : CAST SAP Extractor NG (code ABAP, structure de la base, tailles de tables) ; extraction par package, par date ou par ordre de transport",
+          "UI5 / Fiori : comme le Web ; Hybris : comme Java/JEE ; BusinessObjects : option DMT"
+        ]
       ]
     },
     {
@@ -2818,6 +2913,12 @@
           "livraison",
           "SAP BusinessObjects Analyzer",
           "/technologies/sap-bo/com.castsoftware.businessobject/"
+        ]
+      ],
+      "legacy": [
+        "SAP : BusinessObjects",
+        [
+          "Extraction avec l'option Business Objects de DMT, qui a besoin de l'emplacement des univers (.unv)"
         ]
       ]
     },
@@ -2867,6 +2968,14 @@
           "TIBCO Analyzer",
           "/technologies/tibco/com.castsoftware.tibco/"
         ]
+      ],
+      "legacy": [
+        "Misc. Enterprise Solutions : TIBCO",
+        [
+          "Fichiers de configuration projet : .aeschema, .sharedjdbc, .javaschema, .sharedhttp, .sharedjmscon, .process, .wsdl, .sharedjmsapp",
+          "Tous les sources Java, fichiers properties et XML",
+          "Un sous-dossier par projet"
+        ]
       ]
     },
     {
@@ -2882,6 +2991,12 @@
           "livraison",
           "BPEL Analyzer",
           "/technologies/bpel/com.castsoftware.bpel/"
+        ]
+      ],
+      "legacy": [
+        "Misc. Enterprise Solutions : Oracle BPEL",
+        [
+          "Fichiers .bpel (processus), .wsdl (services orchestrés) et .java (implémentation des services)"
         ]
       ]
     },
@@ -2900,6 +3015,13 @@
           "livraison",
           "Flex Analyzer",
           "/technologies/adobe-flex/com.castsoftware.flex/"
+        ]
+      ],
+      "legacy": [
+        "Adobe (Flex)",
+        [
+          "Arborescence compilable, chemins relatifs respectés",
+          "Extensions : .as, .mxml"
         ]
       ]
     },
@@ -3193,5 +3315,10 @@
       "package-structure",
       "Un seul ZIP (ou dossier source), un dossier de premier niveau par technologie ; zipper le contenu du dossier parent, pas le dossier lui-même."
     ]
-  ]
+  ],
+  "legacy_page": {
+    "path": "/export-v2/fbp/source-code-delivery-instructions/",
+    "title": "Source Code Delivery Instructions (v2-7, mars 2022, CAST AIP)",
+    "note": "Document antérieur, conservé pour le détail des fichiers par technologie. En cas de contradiction, la page « Package the source code » prévaut (par exemple, CAST Imaging peut désormais résoudre les dépendances Maven et NuGet)."
+  }
 }

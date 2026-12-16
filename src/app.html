@@ -52,6 +52,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}
 .route{border-left:4px solid var(--teal);padding:2px 0 2px 12px;margin:10px 0}
 .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .warn{border-left:6px solid var(--claret)}
+.legacy summary{cursor:pointer;font-weight:600;min-height:32px;color:var(--teal)}
 .warnline{color:var(--claret);font-weight:600}
 .principles ol{padding-left:20px}
 .empty{color:var(--mute);padding:30px 10px;text-align:center}
@@ -171,7 +172,8 @@ function renderOut({res, nc}) {
       <div class="ev">${r.manual ? 'Ajoutée à la main' : 'Trouvé : <b>' + esc(r.evidence.join(', ')) + '</b>'}</div>
       <h3>À livrer</h3>
       ${r.packaging.length ? r.packaging.map(p => `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><div class="small">Référence : ${link(p.url, 'Package the source code, section ' + p.url.split('#')[1])}</div>`).join('')
-        : `<p class="small">Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.</p>`}
+        : r.t.legacy ? '' : `<p class="small">Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.</p>`}
+      ${r.t.legacy ? legacy(r) : ''}
       ${r.routes.map(ro => `<div class="route"><h3>Guide de livraison : ${link(ro.url, ro.name)} ${ro.support ? `<span class="tag">support ${esc(ro.support)}</span>` : ''} ${ro.matched ? '' : '<span class="tag">route par défaut, à confirmer</span>'}</h3>
         ${ro.note ? `<p class="small warnline">${esc(ro.note)}</p>` : ''}
         ${ro.sections.length ? `<ul>${ro.sections.map(s => `<li>${link(s.url, s.title)}</li>`).join('')}</ul>` : ''}</div>`).join('')}
@@ -179,6 +181,12 @@ function renderOut({res, nc}) {
       <ul>${r.t.docs.map(([k, title, p]) => `<li><span class="small">${esc(C.doc_types[k])} :</span> ${link(BASE + p, title)}</li>`).join('')}</ul>
       ${r.frameworks.length ? `<h3>Frameworks détectés</h3><ul>${r.frameworks.map(f => `<li>${link(f.url, f.name)} <span class="ev">(${esc(f.ev.join(', '))})</span></li>`).join('')}</ul>` : ''}
     </article>`).join('');
+}
+
+function legacy(r) {
+  const [sec, bullets] = r.t.legacy, L = C.legacy_page;
+  const body = `<ul>${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><div class="small">Référence : ${link(BASE + L.path, L.title)}, section « ${esc(sec)} ». ${esc(L.note)}</div>`;
+  return r.packaging.length ? `<details class="legacy"><summary>Détails complémentaires (document 2022)</summary>${body}</details>` : `<p class="small">Pas de section sur la page de packaging actuelle ; d'après le document 2022 :</p>${body}`;
 }
 
 function principles() {
@@ -197,7 +205,8 @@ function markdown({res, nc}) {
   res.forEach(r => {
     o.push('', `## ${r.t.name}`, '');
     if (r.packaging.length) { o.push('**À livrer :**', ''); r.packaging.forEach(p => { p.bullets.forEach(b => o.push('- ' + b)); o.push('- Référence : ' + p.url); }); o.push(''); }
-    else o.push('**À livrer :** pas de section dédiée ; suivre les principes généraux et la documentation ci-dessous.', '');
+    else if (!r.t.legacy) o.push('**À livrer :** pas de section dédiée ; suivre les principes généraux et la documentation ci-dessous.', '');
+    if (r.t.legacy) { const L = C.legacy_page; o.push(`**${r.packaging.length ? 'Compléments' : 'À livrer'} (document 2022, section « ${r.t.legacy[0]} ») :**`, ''); r.t.legacy[1].forEach(b => o.push('- ' + b)); o.push(`- Référence : [${L.title}](${BASE + L.path})`, ''); }
     r.routes.forEach(ro => { o.push(`**Guide de livraison : [${ro.name}](${ro.url})**${ro.support ? ' (support ' + ro.support + ')' : ''}${ro.matched ? '' : ' (route par défaut, à confirmer)'}`, ''); if (ro.note) o.push('> ' + ro.note, ''); ro.sections.forEach(s => o.push(`- [${s.title}](${s.url})`)); o.push(''); });
     o.push('**Documentation :**', '');
     r.t.docs.forEach(([k, title, p]) => o.push(`- ${C.doc_types[k]} : [${title}](${BASE + p})`));

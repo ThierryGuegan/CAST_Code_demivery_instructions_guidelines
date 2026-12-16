@@ -81,7 +81,8 @@ def analyse(text, add=(), remove=()):
         if t["id"] not in detected:
             continue
         r = {"id": t["id"], "name": t["name"], "family": t["family"], "evidence": detected[t["id"]],
-             "packaging": [], "docs": [], "routes": [], "frameworks": []}
+             "packaging": [], "docs": [], "routes": [], "frameworks": [],
+             "legacy": {"section": t["legacy"][0], "bullets": t["legacy"][1]} if t.get("legacy") else None}
         for anchor, conds, bullets in t.get("packaging", []):
             if cond_ok(conds, text, detected):
                 r["packaging"].append({"url": f"{PACK}#{anchor}", "bullets": bullets})
@@ -123,8 +124,14 @@ def to_markdown(results, uncovered, sources):
             for p in r["packaging"]:
                 out += [f"- {b}" for b in p["bullets"]] + [f"- Section de référence : {p['url']}"]
             out += [""]
-        else:
+        elif not r["legacy"]:
             out += ["**À livrer :** pas de section dédiée sur la page de packaging ; suivre les principes généraux et la documentation ci-dessous.", ""]
+        if r["legacy"]:
+            lp = CATALOG["legacy_page"]
+            label = "Compléments" if r["packaging"] else "À livrer"
+            out += [f"**{label} (document 2022, section « {r['legacy']['section']} ») :**", ""]
+            out += [f"- {b}" for b in r["legacy"]["bullets"]]
+            out += [f"- Référence : [{lp['title']}]({BASE + lp['path']})", ""]
         for ro in r["routes"]:
             tag = "" if ro["matched"] else " (route par défaut, à confirmer avec le client)"
             sup = f" (support {ro['support']})" if ro.get("support") else ""
