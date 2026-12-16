@@ -1,0 +1,2377 @@
+{
+  "base_url": "https://doc.castsoftware.com",
+  "doc_types": {
+    "livraison": "Instructions de livraison",
+    "guide": "Guide de livraison détaillé",
+    "prerequis": "Prérequis",
+    "config": "Configuration d'analyse",
+    "couverture": "Technologies couvertes",
+    "extension": "Extension / analyseur"
+  },
+  "technologies": [
+    {
+      "id": "jee",
+      "name": "Java / JEE",
+      "family": "Langages objet",
+      "keywords": [
+        "\\bjava\\b",
+        "\\bj2ee\\b",
+        "\\bjee\\b",
+        "jakarta ee",
+        "\\bjdk\\b",
+        "\\bjre\\b",
+        "spring",
+        "\\bmaven\\b",
+        "\\bgradle\\b",
+        "\\bjsp\\b",
+        "servlet",
+        "tomcat",
+        "websphere",
+        "weblogic",
+        "jboss",
+        "wildfly",
+        "\\bpom\\.xml\\b",
+        "\\.jar\\b",
+        "\\.war\\b",
+        "\\.ear\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "JEE source delivery (Expected Input)",
+          "/technologies/jee/expected-input/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse JEE",
+          "/technologies/jee/analysis-config/"
+        ],
+        [
+          "couverture",
+          "JEE Covered Technologies",
+          "/technologies/jee/covered-technos/"
+        ]
+      ],
+      "frameworks": [
+        [
+          "Spring MVC / Spring Boot",
+          [
+            "spring mvc",
+            "spring boot",
+            "spring web"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.springmvc/"
+        ],
+        [
+          "Spring Data",
+          [
+            "spring data",
+            "\\bjpa\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.springdata/"
+        ],
+        [
+          "Spring Batch",
+          [
+            "spring batch"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.springbatch/"
+        ],
+        [
+          "Spring Security",
+          [
+            "spring security"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.springsecurity/"
+        ],
+        [
+          "Hibernate",
+          [
+            "hibernate"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+        ],
+        [
+          "MyBatis / iBatis",
+          [
+            "mybatis",
+            "ibatis"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.ibatis/"
+        ],
+        [
+          "Struts",
+          [
+            "struts"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.struts/"
+        ],
+        [
+          "EJB",
+          [
+            "\\bejb\\b",
+            "enterprise java ?beans"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.ejb/"
+        ],
+        [
+          "JAX-RS (REST)",
+          [
+            "jax-?rs",
+            "jersey",
+            "resteasy"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.jaxrs/"
+        ],
+        [
+          "JAX-WS (SOAP)",
+          [
+            "jax-?ws",
+            "apache cxf",
+            "axis2?"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.jaxws/"
+        ],
+        [
+          "Apache Camel",
+          [
+            "apache camel",
+            "\\bcamel\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.camel/"
+        ],
+        [
+          "JMS / Kafka / RabbitMQ (Java)",
+          [
+            "\\bjms\\b",
+            "kafka",
+            "rabbitmq",
+            "activemq",
+            "ibm mq",
+            "websphere mq"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.mqe/"
+        ],
+        [
+          "GWT",
+          [
+            "\\bgwt\\b",
+            "google web toolkit"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.gwt/"
+        ],
+        [
+          "Vaadin",
+          [
+            "vaadin"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.vaadin/"
+        ],
+        [
+          "Swing",
+          [
+            "\\bswing\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.swing/"
+        ],
+        [
+          "Thymeleaf",
+          [
+            "thymeleaf"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.java.thymeleaf/"
+        ],
+        [
+          "Freemarker / Velocity",
+          [
+            "freemarker",
+            "velocity"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.java.freemarker/"
+        ],
+        [
+          "jOOQ",
+          [
+            "\\bjooq\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.jooq/"
+        ],
+        [
+          "BIRT",
+          [
+            "\\bbirt\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.birt/"
+        ],
+        [
+          "SAP Hybris",
+          [
+            "hybris",
+            "sap commerce"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.sap.hybris/"
+        ],
+        [
+          "gRPC (Java)",
+          [
+            "\\bgrpc\\b"
+          ],
+          "/technologies/jee/extensions/com.castsoftware.grpcjava/"
+        ]
+      ],
+      "routes": [
+        {
+          "name": "Maven",
+          "keywords": [
+            "maven",
+            "pom\\.xml"
+          ],
+          "path": "/technologies/jee/expected-input/maven/",
+          "sections": [
+            [
+              "Maven build files",
+              "maven-build-files",
+              []
+            ],
+            [
+              "Java source",
+              "java-source",
+              []
+            ],
+            [
+              "JSP, JSF and web resources",
+              "jsp-jsf-and-web-resources",
+              [
+                "\\bjsp\\b",
+                "\\bjsf\\b",
+                "html",
+                "javascript",
+                "struts",
+                "thymeleaf",
+                "freemarker",
+                "velocity",
+                "web"
+              ]
+            ],
+            [
+              "XML and properties configuration",
+              "xml-and-properties-configuration",
+              []
+            ],
+            [
+              "Libraries and application server APIs",
+              "libraries-and-application-server-apis",
+              []
+            ],
+            [
+              "Databases and SQL",
+              "databases-and-sql",
+              [
+                "@sql",
+                "@nosql",
+                "hibernate",
+                "jpa",
+                "jdbc",
+                "mybatis",
+                "ibatis"
+              ]
+            ],
+            [
+              "Messaging and service contracts",
+              "messaging-and-service-contracts",
+              [
+                "\\bjms\\b",
+                "kafka",
+                "rabbitmq",
+                "activemq",
+                "\\bmq\\b",
+                "soap",
+                "wsdl",
+                "jax-?ws",
+                "jax-?rs",
+                "\\brest\\b",
+                "openapi",
+                "swagger",
+                "grpc"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ]
+          ]
+        },
+        {
+          "name": "Gradle",
+          "keywords": [
+            "gradle"
+          ],
+          "path": "/technologies/jee/expected-input/gradle/",
+          "sections": [
+            [
+              "Gradle build files",
+              "gradle-build-files",
+              []
+            ],
+            [
+              "Java source",
+              "java-source",
+              []
+            ],
+            [
+              "JSP, JSF and web resources",
+              "jsp-jsf-and-web-resources",
+              [
+                "\\bjsp\\b",
+                "\\bjsf\\b",
+                "html",
+                "javascript",
+                "struts",
+                "thymeleaf",
+                "freemarker",
+                "velocity",
+                "web"
+              ]
+            ],
+            [
+              "XML and properties configuration",
+              "xml-and-properties-configuration",
+              []
+            ],
+            [
+              "Libraries and application server APIs",
+              "libraries-and-application-server-apis",
+              []
+            ],
+            [
+              "Databases and SQL",
+              "databases-and-sql",
+              [
+                "@sql",
+                "@nosql",
+                "hibernate",
+                "jpa",
+                "jdbc",
+                "mybatis",
+                "ibatis"
+              ]
+            ],
+            [
+              "Messaging and service contracts",
+              "messaging-and-service-contracts",
+              [
+                "\\bjms\\b",
+                "kafka",
+                "rabbitmq",
+                "activemq",
+                "\\bmq\\b",
+                "soap",
+                "wsdl",
+                "jax-?ws",
+                "jax-?rs",
+                "\\brest\\b",
+                "openapi",
+                "swagger",
+                "grpc"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ]
+          ]
+        },
+        {
+          "name": "Ant, Eclipse, NetBeans ou sans build",
+          "keywords": [
+            "\\bant\\b",
+            "build\\.xml",
+            "eclipse",
+            "netbeans",
+            "manifest\\.mf"
+          ],
+          "path": "/technologies/jee/expected-input/other-builds/",
+          "sections": [
+            [
+              "Project files and plain source layouts",
+              "project-files-and-plain-source-layouts",
+              []
+            ],
+            [
+              "Java source",
+              "java-source",
+              []
+            ],
+            [
+              "JSP, JSF and web resources",
+              "jsp-jsf-and-web-resources",
+              [
+                "\\bjsp\\b",
+                "\\bjsf\\b",
+                "html",
+                "javascript",
+                "struts",
+                "thymeleaf",
+                "freemarker",
+                "velocity",
+                "web"
+              ]
+            ],
+            [
+              "XML and properties configuration",
+              "xml-and-properties-configuration",
+              []
+            ],
+            [
+              "Libraries and application server APIs",
+              "libraries-and-application-server-apis",
+              []
+            ],
+            [
+              "Databases and SQL",
+              "databases-and-sql",
+              [
+                "@sql",
+                "@nosql",
+                "hibernate",
+                "jpa",
+                "jdbc",
+                "mybatis",
+                "ibatis"
+              ]
+            ],
+            [
+              "Messaging and service contracts",
+              "messaging-and-service-contracts",
+              [
+                "\\bjms\\b",
+                "kafka",
+                "rabbitmq",
+                "activemq",
+                "\\bmq\\b",
+                "soap",
+                "wsdl",
+                "jax-?ws",
+                "jax-?rs",
+                "\\brest\\b",
+                "openapi",
+                "swagger",
+                "grpc"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ]
+          ],
+          "default": true
+        }
+      ],
+      "packaging": [
+        [
+          "java-and-jee",
+          [],
+          [
+            "Tous les .java, y compris le code généré au build (JAXB, WSDL, gRPC, annotation processors)",
+            "Fichiers de config et framework : XML, properties, JSON, YAML, mappings, web.xml, JSP, XSL, TLD, DTD, HTML, JS, CSS, WSDL, WSDD",
+            "Tous les POM (y compris parents) et fichiers Gradle",
+            "Tous les JAR nécessaires au build (JDK, JEE, tiers), sauf s'ils sont résolus depuis un dépôt Maven ; JAR maison livrés avec leurs sources",
+            "Scripts Ant/Ivy pour information",
+            "Pas de .war, .ear, .class ni fichiers de données"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "family": "Langages objet",
+      "keywords": [
+        "kotlin",
+        "\\.kt\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Extension Kotlin (contenu à livrer)",
+          "/technologies/kotlin/com.castsoftware.kotlin/"
+        ],
+        [
+          "guide",
+          "Livraison Gradle (JEE, s'applique aux projets Kotlin/JVM)",
+          "/technologies/jee/expected-input/gradle/"
+        ]
+      ],
+      "packaging": [
+        [
+          "java-and-jee",
+          [],
+          [
+            "Suivre les règles Java/JEE pour les fichiers de build Gradle/Maven et les JAR"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET (C#, VB.NET, ASP.NET)",
+      "family": "Langages objet",
+      "keywords": [
+        "\\.net\\b",
+        "dotnet",
+        "c#",
+        "csharp",
+        "vb\\.net",
+        "asp\\.net",
+        "\\.net core",
+        "blazor",
+        "razor",
+        "\\.csproj",
+        "\\.sln\\b",
+        "nuget",
+        "visual studio",
+        "\\biis\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Prepare and deliver the source code (.NET)",
+          "/technologies/dotnet/prepare/"
+        ],
+        [
+          "prerequis",
+          "Requirements (.NET)",
+          "/technologies/dotnet/requirements/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse .NET",
+          "/technologies/dotnet/analysis-config/"
+        ],
+        [
+          "couverture",
+          ".NET Covered Technologies",
+          "/technologies/dotnet/covered-technos/"
+        ]
+      ],
+      "frameworks": [
+        [
+          "Entity Framework",
+          [
+            "entity ?framework",
+            "\\bef core\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.entity/"
+        ],
+        [
+          "NHibernate",
+          [
+            "nhibernate"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.nhibernate/"
+        ],
+        [
+          "Dapper",
+          [
+            "\\bdapper\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+        ],
+        [
+          "ADO.NET",
+          [
+            "ado\\.net"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+        ],
+        [
+          "WCF",
+          [
+            "\\bwcf\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.wcf/"
+        ],
+        [
+          "WPF",
+          [
+            "\\bwpf\\b",
+            "\\bxaml\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.wpf/"
+        ],
+        [
+          "Silverlight",
+          [
+            "silverlight"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.silverlight/"
+        ],
+        [
+          "ASP.NET Web / MVC / Web API",
+          [
+            "asp\\.net (mvc|core|web ?api)",
+            "web ?api"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/"
+        ],
+        [
+          "Kafka (.NET)",
+          [
+            "kafka"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.kafka/"
+        ],
+        [
+          "RabbitMQ (.NET)",
+          [
+            "rabbitmq"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
+        ],
+        [
+          "IBM MQ (.NET)",
+          [
+            "ibm mq",
+            "websphere mq"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.ibmmq/"
+        ],
+        [
+          "MSMQ",
+          [
+            "\\bmsmq\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/"
+        ],
+        [
+          "gRPC (.NET)",
+          [
+            "\\bgrpc\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.grpc/"
+        ],
+        [
+          "OData",
+          [
+            "\\bodata\\b"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/"
+        ],
+        [
+          "MediatR",
+          [
+            "mediatr"
+          ],
+          "/technologies/dotnet/extensions/com.castsoftware.dotnet.mediatr/"
+        ]
+      ],
+      "packaging": [
+        [
+          "microsoft-net",
+          [],
+          [
+            "Projets : .sln, .csproj, .vbproj",
+            "Code : .cs, .vb",
+            "IHM : .aspx, .ascx, .cshtml, .vbhtml, .xaml",
+            "Config : .config, .properties, .edmx",
+            "Assemblies tierces (.dll, .ocx) : dossiers packages NuGet / bin, ou NuGet Resources Extractor",
+            "Pas de dossiers obj"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C / C++",
+      "family": "Langages objet",
+      "keywords": [
+        "c\\+\\+",
+        "\\bc/c\\+\\+",
+        "\\bcpp\\b",
+        "langage c\\b",
+        "ansi c\\b",
+        "\\bc ansi\\b",
+        "pro\\*c",
+        "visual c\\+\\+",
+        "cmake",
+        "makefile",
+        "\\.vcxproj"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "C/C++ Analyzer (préparation et livraison)",
+          "/technologies/c-cpp/com.castsoftware.cpp/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse C/C++",
+          "/technologies/c-cpp/com.castsoftware.cpp/analysis-config/"
+        ],
+        [
+          "guide",
+          "Découverte par base de compilation (compile_commands.json)",
+          "/technologies/c-cpp/com.castsoftware.dmtcppcompilationdatabasediscoverer/"
+        ],
+        [
+          "guide",
+          "Découverte des projets Visual C++",
+          "/technologies/c-cpp/com.castsoftware.dmtdevvisualcplusplus2010discoverer/"
+        ],
+        [
+          "couverture",
+          "C/C++ Covered Technologies",
+          "/technologies/c-cpp/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "c-and-c",
+          [],
+          [
+            "Sources et en-têtes : .c, .cpp, .cxx, .pc, .h, .hh, .hpp, .tpp, .inl, .inc",
+            "En-têtes système (OS, compilateur) et tiers",
+            "Makefiles/fichiers de build, et logs de build si compilateur non Microsoft",
+            "Liste des include paths et macros prédéfinies",
+            "Découpage en exécutables/bibliothèques, API d'accès aux bases, chargement dynamique",
+            "Pas de .lib, .a, .obj, .so, .dll, .exe"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "mainframe",
+      "name": "Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)",
+      "family": "Mainframe & Midrange",
+      "keywords": [
+        "cobol",
+        "\\bjcl\\b",
+        "\\bcics\\b",
+        "\\bims\\b",
+        "z/os",
+        "\\bzos\\b",
+        "\\bmvs\\b",
+        "os/390",
+        "mainframe",
+        "copybook",
+        "\\bpds\\b",
+        "pl/?1\\b",
+        "pl/i\\b",
+        "assembl(er|eur) (z/os|ibm|mainframe)",
+        "\\bhlasm\\b",
+        "easytrieve",
+        "\\brexx\\b",
+        "\\bclist\\b",
+        "\\bvsam\\b",
+        "micro ?focus",
+        "visual cobol",
+        "acucobol",
+        "gnucobol",
+        "cobol-it",
+        "iscobol",
+        "netcobol",
+        "rm/?cobol"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Mainframe source delivery (Expected Input)",
+          "/technologies/mainframe/expected-input/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse Mainframe",
+          "/technologies/mainframe/analysis-config/"
+        ],
+        [
+          "couverture",
+          "Mainframe Covered Technologies",
+          "/technologies/mainframe/covered-technos/"
+        ]
+      ],
+      "frameworks": [
+        [
+          "PL/I",
+          [
+            "pl/?1\\b",
+            "pl/i\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.pl1/"
+        ],
+        [
+          "Assembler z/OS",
+          [
+            "assembl(er|eur)",
+            "\\bhlasm\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.asmzos/"
+        ],
+        [
+          "Easytrieve",
+          [
+            "easytrieve"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.easytrieve/"
+        ],
+        [
+          "REXX",
+          [
+            "\\brexx\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.rexx/"
+        ],
+        [
+          "CLIST",
+          [
+            "\\bclist\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.clist/"
+        ],
+        [
+          "IMS/DC",
+          [
+            "\\bims\\b"
+          ],
+          "/technologies/mainframe/ims-dc/"
+        ],
+        [
+          "EGL",
+          [
+            "\\begl\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.egl/"
+        ],
+        [
+          "FOCUS",
+          [
+            "\\bfocus\\b (ibi|information builders)",
+            "webfocus"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.focus/"
+        ],
+        [
+          "NOMAD",
+          [
+            "\\bnomad\\b"
+          ],
+          "/technologies/mainframe/extensions/com.castsoftware.nomad/"
+        ]
+      ],
+      "routes": [
+        {
+          "name": "IBM z/OS",
+          "keywords": [
+            "z/os",
+            "\\bzos\\b",
+            "\\bcics\\b",
+            "\\bims\\b",
+            "\\btso\\b",
+            "\\bispf\\b",
+            "endevor",
+            "changeman"
+          ],
+          "path": "/technologies/mainframe/expected-input/zos/",
+          "sections": [
+            [
+              "COBOL",
+              "cobol",
+              [
+                "cobol"
+              ]
+            ],
+            [
+              "PL/I",
+              "pli",
+              [
+                "pl/?1\\b",
+                "pl/i\\b"
+              ]
+            ],
+            [
+              "Assembler / HLASM",
+              "assembler--hlasm",
+              [
+                "assembl",
+                "hlasm"
+              ]
+            ],
+            [
+              "Easytrieve",
+              "easytrieve",
+              [
+                "easytrieve"
+              ]
+            ],
+            [
+              "Natural, SAS, FOCUS, NOMAD",
+              "natural-sas-focus-nomad-and-other-reporting-languages",
+              [
+                "natural",
+                "\\bsas\\b",
+                "focus",
+                "nomad"
+              ]
+            ],
+            [
+              "REXX et CLIST",
+              "rexx-and-clist",
+              [
+                "rexx",
+                "clist"
+              ]
+            ],
+            [
+              "JCL / PROC",
+              "jcl--proc",
+              []
+            ],
+            [
+              "CICS",
+              "cics",
+              [
+                "cics"
+              ]
+            ],
+            [
+              "IMS DB",
+              "ims-db",
+              [
+                "\\bims\\b"
+              ]
+            ],
+            [
+              "IMS TM / IMS DC / MFS",
+              "ims-tm--ims-dc-and-mfs",
+              [
+                "\\bims\\b",
+                "\\bmfs\\b"
+              ]
+            ],
+            [
+              "DB2 for z/OS",
+              "db2-for-zos",
+              [
+                "db2",
+                "@sql"
+              ]
+            ],
+            [
+              "Autres bases (VSAM, IDMS, Datacom...)",
+              "other-databases",
+              [
+                "vsam",
+                "idms",
+                "datacom",
+                "adabas"
+              ]
+            ],
+            [
+              "MQ et messaging",
+              "mq-and-messaging",
+              [
+                "\\bmq\\b",
+                "mqseries"
+              ]
+            ],
+            [
+              "Ordonnanceurs et transferts",
+              "schedulers-transfers-and-output-services",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\btws\\b",
+                "\\bopc\\b",
+                "\\$universe"
+              ]
+            ],
+            [
+              "Fichiers sources individuels",
+              "individual-source-files",
+              []
+            ],
+            [
+              "Fichiers PDS dump",
+              "pds-dump-files",
+              [
+                "\\bpds\\b"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "6-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "7-check-the-delivery-before-handover",
+              []
+            ],
+            [
+              "Checklist par langage",
+              "route-checklist-by-language-and-technology",
+              []
+            ]
+          ],
+          "default": true
+        },
+        {
+          "name": "MVS / OS/390",
+          "keywords": [
+            "\\bmvs\\b",
+            "os/390"
+          ],
+          "path": "/technologies/mainframe/expected-input/mvs-os390/",
+          "sections": []
+        },
+        {
+          "name": "Micro Focus Visual COBOL",
+          "keywords": [
+            "micro ?focus",
+            "visual cobol",
+            "net express",
+            "server express"
+          ],
+          "path": "/technologies/mainframe/expected-input/visual-cobol/",
+          "sections": [
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "batch",
+                "powershell",
+                "\\.bat\\b"
+              ]
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ]
+          ]
+        },
+        {
+          "name": "ACUCOBOL-GT",
+          "keywords": [
+            "acucobol"
+          ],
+          "path": "/technologies/mainframe/expected-input/acucobol-gt/",
+          "sections": []
+        },
+        {
+          "name": "GnuCOBOL",
+          "keywords": [
+            "gnucobol",
+            "open ?cobol"
+          ],
+          "path": "/technologies/mainframe/expected-input/gnucobol/",
+          "sections": []
+        },
+        {
+          "name": "COBOL-IT",
+          "keywords": [
+            "cobol-it"
+          ],
+          "path": "/technologies/mainframe/expected-input/cobol-it/",
+          "sections": []
+        },
+        {
+          "name": "isCOBOL",
+          "keywords": [
+            "iscobol"
+          ],
+          "path": "/technologies/mainframe/expected-input/iscobol/",
+          "sections": []
+        },
+        {
+          "name": "NetCOBOL",
+          "keywords": [
+            "netcobol",
+            "fujitsu"
+          ],
+          "path": "/technologies/mainframe/expected-input/netcobol/",
+          "sections": []
+        },
+        {
+          "name": "RM/COBOL",
+          "keywords": [
+            "rm/?cobol"
+          ],
+          "path": "/technologies/mainframe/expected-input/rm-cobol/",
+          "sections": []
+        }
+      ],
+      "packaging": [
+        [
+          "ibm-mainframe",
+          [],
+          [
+            "Suivre la page détaillée Mainframe expected input : qualification de la plateforme, types d'artefacts, extraction (PDS dump, CSD CICS), structure de dossiers"
+          ]
+        ],
+        [
+          "ibm-pl1",
+          [
+            "pl/?1\\b",
+            "pl/i\\b"
+          ],
+          [
+            "PL/I : un artefact par fichier ; programmes en .pli ; includes et définitions de tables en .plc (dossiers PLC et TLC) ; exporter les tables Db2 en fichiers include"
+          ]
+        ],
+        [
+          "cobol-non-ibm",
+          [
+            "micro ?focus",
+            "visual cobol",
+            "\\bgcos\\b",
+            "\\bvms\\b",
+            "acucobol",
+            "gnucobol",
+            "cobol-it",
+            "iscobol",
+            "netcobol",
+            "rm/?cobol"
+          ],
+          [
+            "COBOL non IBM (Micro Focus, GCOS, VMS) : confirmer les types de fichiers avec le contact technique CAST"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "midrange",
+      "name": "IBM i (AS/400) : RPG, CL, DDS",
+      "family": "Mainframe & Midrange",
+      "keywords": [
+        "as/?400",
+        "iseries",
+        "ibm i\\b",
+        "\\bos/400\\b",
+        "\\brpg(le|iv|ile)?\\b",
+        "\\bcl(le)?\\b (as/?400|ibm i)",
+        "\\bdds\\b",
+        "\\bpower ?i\\b",
+        "datastage",
+        "\\.dsx\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Midrange source delivery (Expected Input)",
+          "/technologies/midrange/expected-input/"
+        ],
+        [
+          "extension",
+          "Extension RPG",
+          "/technologies/rpg/com.castsoftware.rpg/"
+        ],
+        [
+          "couverture",
+          "Midrange Covered Technologies",
+          "/technologies/midrange/covered-technos/"
+        ]
+      ],
+      "routes": [
+        {
+          "name": "IBM i",
+          "keywords": [],
+          "path": "/technologies/midrange/expected-input/ibmi/",
+          "default": true,
+          "sections": [
+            [
+              "RPG",
+              "rpg",
+              [
+                "\\brpg"
+              ]
+            ],
+            [
+              "COBOL/400 / ILE COBOL",
+              "cobol400--ile-cobol",
+              [
+                "cobol"
+              ]
+            ],
+            [
+              "CL / CLLE / CLP",
+              "cl--clle--clp",
+              []
+            ],
+            [
+              "DDS et SQL DB2 for i",
+              "dds-and-db2-for-i-sql-definitions",
+              []
+            ],
+            [
+              "Scripts dans l'IFS",
+              "optional-application-scripts-in-ifs",
+              [
+                "\\bifs\\b",
+                "shell",
+                "qsh"
+              ]
+            ],
+            [
+              "ILE linkage et runtime",
+              "ile-linkage-and-runtime-setup",
+              [
+                "\\bile\\b"
+              ]
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ]
+          ]
+        }
+      ],
+      "packaging": [
+        [
+          "ibm-i",
+          [],
+          [
+            "RPG : .rpg, .rpgle, .sqlrpgle (QRPGSRC) ; .cpyrpg, .cpyclp (QCPYSRC) ; .clle, .clp (QCLPSRC) ; .dspf, .prtf ; .lf, .pf (QDDSSRC)",
+            "COBOL : .cbl, .sqlcbl... (QCBLSRC) ; .cpycbl (QCPYSRC)",
+            "DataStage : exports .dsx des jobs et types de stages"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.)",
+      "family": "Données",
+      "keywords": [
+        "\\bsql\\b",
+        "pl/sql",
+        "plsql",
+        "t-sql",
+        "tsql",
+        "oracle( database| db|\\s?\\d{1,2}[cgi])?\\b",
+        "sql server",
+        "mssql",
+        "\\bdb2\\b",
+        "sybase",
+        "postgre(s|sql)",
+        "mysql",
+        "mariadb",
+        "teradata",
+        "informix",
+        "\\bddl\\b",
+        "proc[ée]dures? stock[ée]es?",
+        "stored procedures?",
+        "base de donn[ée]es",
+        "sgbd|rdbms"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Prepare and deliver the source code (SQL)",
+          "/technologies/sql/prepare/"
+        ],
+        [
+          "guide",
+          "Packaging, delivering and analyzing source code (SQL Analyzer, extraction DDL)",
+          "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/additional-doc/packaging/"
+        ],
+        [
+          "prerequis",
+          "Droits nécessaires pour l'extraction",
+          "/technologies/sql/prepare/rights/"
+        ],
+        [
+          "guide",
+          "Migration de base (DB move)",
+          "/technologies/sql/prepare/db-move/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse SQL",
+          "/technologies/sql/analysis-config/"
+        ],
+        [
+          "couverture",
+          "SQL Covered Technologies",
+          "/technologies/sql/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "sql-databases",
+          [],
+          [
+            "Un script DDL par base/schéma, complet et sans données (cf. principes généraux)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "nosql",
+      "name": "NoSQL (MongoDB, Redis, Cassandra, Elasticsearch, etc.)",
+      "family": "Données",
+      "keywords": [
+        "nosql",
+        "mongo ?db",
+        "\\bredis\\b",
+        "cassandra",
+        "elastic ?search",
+        "couchbase",
+        "couchdb",
+        "dynamodb",
+        "cosmos ?db",
+        "documentdb",
+        "marklogic",
+        "memcached",
+        "\\bsolr\\b",
+        "lucene"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "NoSQL : vue d'ensemble (livrer le code client Java/.NET/Node qui accède aux bases)",
+          "/technologies/nosql/overview/"
+        ],
+        [
+          "extension",
+          "NoSQL pour Java",
+          "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+        ],
+        [
+          "extension",
+          "NoSQL pour .NET",
+          "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+        ],
+        [
+          "couverture",
+          "NoSQL Covered Technologies",
+          "/technologies/nosql/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "nosql-databases",
+          [],
+          [
+            "Aucun fichier spécifique à la base : livrer le code de l'application qui l'utilise"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web front-end (HTML5, JavaScript)",
+      "family": "Web",
+      "keywords": [
+        "html5?",
+        "javascript",
+        "\\bjs\\b",
+        "\\bcss\\b",
+        "jquery",
+        "angularjs",
+        "angular\\.js",
+        "\\bdwr\\b",
+        "wicket",
+        "sapui5",
+        "openui5",
+        "vbscript"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "HTML5 / JavaScript Analyzer",
+          "/technologies/web/html5-js/com.castsoftware.html5/"
+        ],
+        [
+          "guide",
+          "Découverte des fichiers web",
+          "/technologies/web/com.castsoftware.webfilesdiscoverer/"
+        ],
+        [
+          "couverture",
+          "Web Covered Technologies",
+          "/technologies/web/covered-technos/"
+        ]
+      ],
+      "frameworks": [
+        [
+          "jQuery",
+          [
+            "jquery"
+          ],
+          "/technologies/web/jquery/com.castsoftware.jquery/"
+        ],
+        [
+          "AngularJS (1.x)",
+          [
+            "angularjs",
+            "angular\\.js",
+            "angular ?1(\\.\\d+)?\\b(?!\\d)",
+            "angular 1\\.x"
+          ],
+          "/technologies/web/angularjs/com.castsoftware.angularjs/"
+        ],
+        [
+          "DWR",
+          [
+            "\\bdwr\\b",
+            "direct web remoting"
+          ],
+          "/technologies/web/dwr/com.castsoftware.dwr/"
+        ],
+        [
+          "Apache Wicket",
+          [
+            "wicket"
+          ],
+          "/technologies/web/apache-wicket/com.castsoftware.wicket/"
+        ],
+        [
+          "SAPUI5 / OpenUI5",
+          [
+            "sapui5",
+            "openui5",
+            "\\bfiori\\b"
+          ],
+          "/technologies/web/sapui5/com.castsoftware.sapui5/"
+        ]
+      ],
+      "packaging": [
+        [
+          "web",
+          [],
+          [
+            "Code source avant compilation, avec fichiers de projet et de configuration",
+            "jQuery : fichiers non minifiés, indiquer la version",
+            "VBScript : fichiers .vbs"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript, Angular, React, Vue.js",
+      "family": "Web",
+      "keywords": [
+        "typescript",
+        "\\.tsx?\\b",
+        "\\bangular\\b(?!js)",
+        "angular \\d+",
+        "react(\\.js|js)?\\b",
+        "next\\.js",
+        "vue\\.?js",
+        "vue \\d",
+        "nuxt",
+        "\\bnpm\\b",
+        "package\\.json",
+        "\\byarn\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "TypeScript and Frameworks (Angular, React, Node.js, etc.)",
+          "/technologies/web/typescript/com.castsoftware.typescript/"
+        ],
+        [
+          "extension",
+          "React.js",
+          "/technologies/web/reactjs/com.castsoftware.reactjs/"
+        ],
+        [
+          "extension",
+          "Vue.js",
+          "/technologies/web/vuejs/com.castsoftware.vuejs/"
+        ],
+        [
+          "couverture",
+          "Web Covered Technologies",
+          "/technologies/web/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "web",
+          [],
+          [
+            "Code source avant compilation, avec fichiers de projet et de configuration",
+            "Angular : .ts, .html, .css, .scss (exclure les spec.ts)",
+            "ReactJS : .js (exclure spec et tests)",
+            "package.json et package-lock.json, sans node_modules"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "family": "Web",
+      "keywords": [
+        "node\\.?js",
+        "\\bexpress(\\.js)?\\b",
+        "nestjs",
+        "\\bkoa\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Node.js Analyzer",
+          "/technologies/web/nodejs/com.castsoftware.nodejs/"
+        ],
+        [
+          "extension",
+          "TypeScript and Frameworks (Node.js en TypeScript)",
+          "/technologies/web/typescript/com.castsoftware.typescript/"
+        ],
+        [
+          "couverture",
+          "Web Covered Technologies",
+          "/technologies/web/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "web",
+          [],
+          [
+            ".js, .jsx, .ts, .tsx, .pug, .jade, .vue, .json, .yml, .css, .scss, .sass et images",
+            "package.json et package-lock.json, sans node_modules"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "family": "Langages de script",
+      "keywords": [
+        "python",
+        "\\bdjango\\b",
+        "\\bflask\\b",
+        "fastapi",
+        "\\.py\\b",
+        "requirements\\.txt",
+        "pyproject"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Python Analyzer",
+          "/technologies/python/com.castsoftware.python/"
+        ],
+        [
+          "couverture",
+          "Python Covered Technologies",
+          "/technologies/python/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "python",
+          [],
+          [
+            "Tous les .py et le requirements.txt"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "family": "Langages de script",
+      "keywords": [
+        "\\bphp\\b",
+        "symfony",
+        "laravel",
+        "drupal",
+        "wordpress",
+        "composer\\.json"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "PHP Analyzer",
+          "/technologies/php/com.castsoftware.php/"
+        ],
+        [
+          "couverture",
+          "PHP Covered Technologies",
+          "/technologies/php/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "php",
+          [],
+          [
+            ".html, .htm, .phtml, .php, .php4/5/6, .inc, .js, .css et images (XML/XSL facultatifs)",
+            "Indiquer le framework utilisé (Symfony, Drupal, Joomla...)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "family": "Langages objet",
+      "keywords": [
+        "golang",
+        "\\bgo lang\\b",
+        "langage go\\b",
+        "\\bgo\\s?1\\.\\d+",
+        "go\\.mod"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Go Analyzer",
+          "/technologies/go/com.castsoftware.go/"
+        ],
+        [
+          "couverture",
+          "Go Covered Technologies",
+          "/technologies/go/covered-technos/"
+        ]
+      ]
+    },
+    {
+      "id": "shell",
+      "name": "Scripts Shell (sh, bash, ksh)",
+      "family": "Langages de script",
+      "keywords": [
+        "\\bshell\\b",
+        "\\bbash\\b",
+        "\\bksh\\b",
+        "korn shell",
+        "\\bcsh\\b",
+        "scripts? unix",
+        "\\.sh\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Shell Analyzer",
+          "/technologies/shell/com.castsoftware.shell/"
+        ],
+        [
+          "couverture",
+          "Shell Covered Technologies",
+          "/technologies/shell/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "shell-scripts",
+          [],
+          [
+            "Korn, Bourne, C shell : un artefact par fichier"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "fortran",
+      "name": "Fortran",
+      "family": "Langages procéduraux",
+      "keywords": [
+        "fortran"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Fortran Analyzer",
+          "/technologies/fortran/com.castsoftware.fortran/"
+        ],
+        [
+          "couverture",
+          "Fortran Covered Technologies",
+          "/technologies/fortran/covered-technos/"
+        ]
+      ]
+    },
+    {
+      "id": "vb6",
+      "name": "Visual Basic 6 (VB classique)",
+      "family": "Client/serveur",
+      "keywords": [
+        "visual basic 6",
+        "\\bvb ?6\\b",
+        "\\bvba?\\b(?!\\.net)",
+        "visual basic(?! \\.net)",
+        "\\.vbp\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Prepare and deliver the source code (VB)",
+          "/technologies/microsoft/vb/prepare/"
+        ],
+        [
+          "prerequis",
+          "Requirements (VB)",
+          "/technologies/microsoft/vb/requirements/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse VB",
+          "/technologies/microsoft/vb/analysis-config/"
+        ],
+        [
+          "couverture",
+          "VB Covered Technologies",
+          "/technologies/microsoft/vb/covered-technos/"
+        ]
+      ]
+    },
+    {
+      "id": "asp",
+      "name": "ASP classique",
+      "family": "Web",
+      "keywords": [
+        "asp classique",
+        "classic asp",
+        "\\basp\\b(?!\\.net)",
+        "\\.asp\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "ASP Analyzer",
+          "/technologies/microsoft/asp/extensions/com.castsoftware.asp/"
+        ],
+        [
+          "couverture",
+          "ASP : technologies couvertes",
+          "/technologies/microsoft/asp/technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "microsoft-asp",
+          [],
+          [
+            ".asp, .inc, .asa, .htm, .html, .htc, .css, .vbs, .js et images",
+            "Pas de binaires COM sans leur source"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "pb",
+      "name": "PowerBuilder",
+      "family": "Client/serveur",
+      "keywords": [
+        "powerbuilder",
+        "power builder",
+        "\\.pbl\\b",
+        "\\bpbl\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Prepare and deliver the source code (PowerBuilder)",
+          "/technologies/pb/prepare/"
+        ],
+        [
+          "prerequis",
+          "Requirements (PowerBuilder)",
+          "/technologies/pb/requirements/"
+        ],
+        [
+          "config",
+          "Configuration d'analyse PowerBuilder",
+          "/technologies/pb/analysis-config/"
+        ],
+        [
+          "couverture",
+          "PowerBuilder Covered Technologies",
+          "/technologies/pb/covered-technos/"
+        ]
+      ]
+    },
+    {
+      "id": "oracle-forms",
+      "name": "Oracle Forms & Reports",
+      "family": "Progiciels",
+      "keywords": [
+        "oracle forms",
+        "oracle reports",
+        "\\bforms ?6i?\\b",
+        "\\.fmb\\b",
+        "\\.rdf\\b",
+        "\\.pll\\b",
+        "\\.mmb\\b",
+        "\\.olb\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Source code preparation (conversion .fmb/.rdf obligatoire)",
+          "/technologies/oracle-enterprise/oracle-forms/com.castsoftware.formsreport/preparation/"
+        ],
+        [
+          "extension",
+          "Oracle Forms & Reports Analyzer",
+          "/technologies/oracle-enterprise/oracle-forms/com.castsoftware.formsreport/"
+        ],
+        [
+          "couverture",
+          "Oracle Enterprise Covered Technologies",
+          "/technologies/oracle-enterprise/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "oracle-forms-and-reports",
+          [],
+          [
+            "Forms : .fmb, .olb, .mmb, .pll ; Reports : .rex",
+            "Conversion obligatoire avant analyse : voir la page de préparation"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "peoplesoft",
+      "name": "Oracle PeopleSoft",
+      "family": "Progiciels",
+      "keywords": [
+        "peoplesoft",
+        "peoplecode",
+        "people ?tools"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "PeopleSoft Analyzer",
+          "/technologies/oracle-enterprise/peoplesoft/com.castsoftware.peoplesoft/"
+        ],
+        [
+          "guide",
+          "PeopleSoft FAQ",
+          "/technologies/oracle-enterprise/peoplesoft/faq/"
+        ]
+      ]
+    },
+    {
+      "id": "siebel",
+      "name": "Oracle Siebel",
+      "family": "Progiciels",
+      "keywords": [
+        "siebel"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Siebel Analyzer",
+          "/technologies/oracle-enterprise/siebel/com.castsoftware.siebel/"
+        ]
+      ]
+    },
+    {
+      "id": "sap-abap",
+      "name": "SAP ABAP",
+      "family": "Progiciels",
+      "keywords": [
+        "\\babap\\b",
+        "sap ?(ecc|r/3|s/4 ?hana|erp|netweaver)",
+        "\\bs/4 ?hana\\b",
+        "\\bsap\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "CAST SAP Extractor NG (extraction et livraison)",
+          "/technologies/sap-abap/com.castsoftware.aip.extractor.sap/"
+        ],
+        [
+          "extension",
+          "SAP ABAP Analyzer",
+          "/technologies/sap-abap/com.castsoftware.sap/"
+        ],
+        [
+          "couverture",
+          "SAP ABAP Covered Technologies",
+          "/technologies/sap-abap/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "sap",
+          [],
+          [
+            "ABAP : extraction avec CAST SAP Extractor",
+            "UI5 : livrer comme le Web ; Hybris : comme Java/JEE"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "sap-bo",
+      "name": "SAP BusinessObjects",
+      "family": "Progiciels",
+      "keywords": [
+        "business ?objects",
+        "\\bsap bo\\b",
+        "\\bbobj\\b",
+        "\\.unv\\b",
+        "\\.unx\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "SAP BusinessObjects Analyzer",
+          "/technologies/sap-bo/com.castsoftware.businessobject/"
+        ]
+      ]
+    },
+    {
+      "id": "mq",
+      "name": "Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)",
+      "family": "Intégration",
+      "keywords": [
+        "\\bjms\\b",
+        "ibm mq",
+        "websphere mq",
+        "mqseries",
+        "rabbitmq",
+        "activemq",
+        "kafka",
+        "spring amqp",
+        "\\bamqp\\b"
+      ],
+      "docs": [
+        [
+          "extension",
+          "Message Queues pour Java (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)",
+          "/technologies/jee/extensions/com.castsoftware.mqe/"
+        ]
+      ],
+      "packaging": [
+        [
+          "message-queues",
+          [],
+          [
+            "Tous les fichiers de configuration des files, avec le code applicatif qui les utilise"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tibco",
+      "name": "TIBCO BusinessWorks",
+      "family": "Intégration",
+      "keywords": [
+        "tibco",
+        "businessworks"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "TIBCO Analyzer",
+          "/technologies/tibco/com.castsoftware.tibco/"
+        ]
+      ]
+    },
+    {
+      "id": "bpel",
+      "name": "BPEL",
+      "family": "Intégration",
+      "keywords": [
+        "\\bbpel\\b",
+        "oracle soa suite"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "BPEL Analyzer",
+          "/technologies/bpel/com.castsoftware.bpel/"
+        ]
+      ]
+    },
+    {
+      "id": "flex",
+      "name": "Adobe Flex / ActionScript",
+      "family": "Web",
+      "keywords": [
+        "adobe flex",
+        "apache flex",
+        "actionscript",
+        "\\.mxml\\b"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Flex Analyzer",
+          "/technologies/adobe-flex/com.castsoftware.flex/"
+        ]
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Mobile Android, Ionic, React Native",
+      "family": "Mobile",
+      "keywords": [
+        "android",
+        "ionic",
+        "react native"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Android Analyzer",
+          "/technologies/mobile/android/com.castsoftware.android/"
+        ],
+        [
+          "couverture",
+          "Android Covered Technologies",
+          "/technologies/mobile/android/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "mobile",
+          [],
+          [
+            "Tous les fichiers applicatifs et de configuration ; le code écrit par les développeurs est obligatoire",
+            "Ionic : fichiers .ts, .html, .css, .scss avant compilation",
+            "React Native : fichiers .js avant compilation uniquement"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ios",
+      "name": "iOS (Swift, Objective-C)",
+      "family": "Mobile",
+      "keywords": [
+        "\\bios\\b",
+        "swift ?ui",
+        "langage swift",
+        "\\bswift \\d",
+        "\\.swift\\b",
+        "objective-?c",
+        "xcode",
+        "cocoapods",
+        "iphone|ipad"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Swift Analyzer",
+          "/technologies/mobile/ios/com.castsoftware.swift/"
+        ],
+        [
+          "extension",
+          "Objective-C (C Family)",
+          "/technologies/mobile/ios/com.castsoftware.cfamily/"
+        ],
+        [
+          "guide",
+          "Découverte des projets Xcode",
+          "/technologies/mobile/ios/com.castsoftware.dmtxcodediscoverer/"
+        ],
+        [
+          "couverture",
+          "iOS Covered Technologies",
+          "/technologies/mobile/ios/covered-technos/"
+        ]
+      ],
+      "packaging": [
+        [
+          "mobile",
+          [],
+          [
+            "Tous les fichiers applicatifs et de configuration ; le code écrit par les développeurs est obligatoire"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "Services cloud AWS",
+      "family": "Cloud",
+      "keywords": [
+        "\\baws\\b",
+        "amazon web services",
+        "aws lambda",
+        "\\bs3\\b",
+        "\\bsqs\\b",
+        "\\bsns\\b",
+        "kinesis",
+        "api gateway"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "AWS : vue d'ensemble (livrer le code applicatif et les fichiers de déploiement)",
+          "/technologies/cloud-services/aws/overview/"
+        ],
+        [
+          "extension",
+          "Extensions AWS",
+          "/technologies/cloud-services/aws/extensions/"
+        ],
+        [
+          "guide",
+          "Fichiers de configuration cloud (CloudFormation, SAM, Serverless, etc.)",
+          "/technologies/cloud-services/cloud-configuration/com.castsoftware.cloudconfig/"
+        ]
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Services cloud Microsoft Azure",
+      "family": "Cloud",
+      "keywords": [
+        "azure",
+        "service ?bus",
+        "event ?hubs?",
+        "azure functions",
+        "signalr"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "Azure : vue d'ensemble",
+          "/technologies/cloud-services/microsoft-azure/overview/"
+        ],
+        [
+          "extension",
+          "Extensions Azure",
+          "/technologies/cloud-services/microsoft-azure/extensions/"
+        ],
+        [
+          "guide",
+          "Fichiers de configuration cloud",
+          "/technologies/cloud-services/cloud-configuration/com.castsoftware.cloudconfig/"
+        ]
+      ]
+    },
+    {
+      "id": "gcp",
+      "name": "Services cloud Google (GCP)",
+      "family": "Cloud",
+      "keywords": [
+        "\\bgcp\\b",
+        "google cloud",
+        "pub/?sub",
+        "bigtable",
+        "cloud storage"
+      ],
+      "docs": [
+        [
+          "livraison",
+          "GCP : vue d'ensemble",
+          "/technologies/cloud-services/gcp/overview/"
+        ],
+        [
+          "extension",
+          "Extensions GCP",
+          "/technologies/cloud-services/gcp/extensions/"
+        ]
+      ]
+    }
+  ],
+  "not_covered": [
+    [
+      "Ruby / Rails",
+      [
+        "\\bruby\\b",
+        "\\brails\\b"
+      ]
+    ],
+    [
+      "Rust",
+      [
+        "\\brust\\b"
+      ]
+    ],
+    [
+      "Scala",
+      [
+        "\\bscala\\b"
+      ]
+    ],
+    [
+      "Perl",
+      [
+        "\\bperl\\b"
+      ]
+    ],
+    [
+      "Delphi / Pascal",
+      [
+        "delphi",
+        "\\bpascal\\b"
+      ]
+    ],
+    [
+      "Natural / Adabas",
+      [
+        "software ag natural",
+        "natural ?/ ?adabas",
+        "adabas"
+      ]
+    ],
+    [
+      "Progress OpenEdge (4GL)",
+      [
+        "progress 4gl",
+        "progress openedge",
+        "openedge",
+        "\\b4gl\\b"
+      ]
+    ],
+    [
+      "Uniface",
+      [
+        "uniface"
+      ]
+    ],
+    [
+      "Magic / uniPaaS",
+      [
+        "magic xpa",
+        "unipaas"
+      ]
+    ],
+    [
+      "WinDev / WLangage",
+      [
+        "windev",
+        "wlangage"
+      ]
+    ],
+    [
+      "Dart / Flutter",
+      [
+        "\\bdart\\b",
+        "flutter"
+      ]
+    ],
+    [
+      "R",
+      [
+        "langage r\\b",
+        "\\bR\\s?studio"
+      ]
+    ],
+    [
+      "Informatica / ETL",
+      [
+        "informatica",
+        "talend",
+        "\\bssis\\b"
+      ]
+    ]
+  ],
+  "_comment_routes": "routes: guide de livraison par route de build/plateforme. sections: [libellé, ancre, conditions]; conditions vides = toujours; '@id' = technologie détectée; sinon regex sur le texte.",
+  "packaging_page": "/imaging/onboard/packaging-instructions/",
+  "general_principles": [
+    [
+      "get-the-code-from-your-repository",
+      "Extraire le code depuis le référentiel (Git, SVN...), à la branche/au tag analysé, sans réorganiser l'arborescence ; un dossier de premier niveau par référentiel."
+    ],
+    [
+      "deliver-everything-needed-to-build-the-application",
+      "Livrer tout ce qu'il faut pour compiler : sources, fichiers de build (pom.xml, package.json, .csproj...), bibliothèques tierces. Seuls Maven et NuGet peuvent être résolus automatiquement."
+    ],
+    [
+      "make-sure-the-code-is-complete",
+      "Ajouter le code généré au build (WSDL/XSD, annotation processors, Protocol Buffers) sous forme de sources, dans un dossier identifié comme généré."
+    ],
+    [
+      "what-to-leave-out",
+      "Exclure le code de test, la doc générée, les gros fichiers de données et les binaires compilés (sauf demande explicite)."
+    ],
+    [
+      "databases",
+      "Bases relationnelles : un script DDL complet par base/schéma (tables, vues, index, procédures, triggers), sans données."
+    ],
+    [
+      "character-sets",
+      "Fichiers en ASCII ou dans un encodage Unicode supporté."
+    ],
+    [
+      "package-structure",
+      "Un seul ZIP (ou dossier source), un dossier de premier niveau par technologie ; zipper le contenu du dossier parent, pas le dossier lui-même."
+    ]
+  ]
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de livraison CAST</title>
+<meta name="claude:search" content="Outil qui lit des spécifications client collées ou déposées (texte, Word, Excel, PowerPoint), détecte les technologies (Java, .NET, COBOL, SQL, Angular...) et liste pour chacune les instructions de livraison du code source CAST Imaging avec les liens vers la documentation officielle. Les résultats se copient en Markdown pour un e-mail ou un ticket. Mise en page type rubrique de journal sur fond rose pâle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5350,#b9aca6);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--line:light-dark(#e9c7bd,#3e302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}a:hover{color:var(--claret)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:800}
+h3{font-size:16px;margin:16px 0 6px}
+p.lead{max-width:70ch;margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+textarea{width:100%;min-height:260px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+textarea,button,input,label.btn{font-size:16px}
+button,label.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+button.ghost,label.btn{background:transparent;color:var(--teal)}
+button:focus-visible,label.btn:focus-within,textarea:focus-visible,input:focus-visible+span,a:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--mute);margin-top:12px;font-size:14px}
+.drop.on{border-color:var(--teal);color:var(--teal)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.small{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;background:var(--bg)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.auto input:checked+span{background:var(--claret);border-color:var(--claret)}
+details.fam summary{cursor:pointer;font-weight:600;margin-top:10px;min-height:32px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.summary a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--claret);border-radius:8px;padding:8px 12px;color:var(--ink);font-weight:600;font-size:14px}
+.summary a small{display:block;font-weight:400;color:var(--mute)}
+.tech{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.tech header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ev{font-size:13px;color:var(--mute)}
+.ev b{color:var(--claret);font-weight:600}
+ul{margin:4px 0;padding-left:20px}li{margin:2px 0}
+.route{border-left:4px solid var(--teal);padding:2px 0 2px 12px;margin:10px 0}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.warn{border-left:6px solid var(--claret)}
+.principles ol{padding-left:20px}
+.empty{color:var(--mute);padding:30px 10px;text-align:center}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+footer{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Guide de livraison CAST</h1>
+  <p class="lead">Collez ou déposez les spécifications du client. L'outil liste les technologies trouvées et, pour chacune, ce qu'il faut livrer et la documentation CAST à suivre.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <section class="panel" aria-label="Spécifications client">
+    <h2>Spécifications client</h2>
+    <label for="spec" class="small">Texte du cahier des charges, d'un questionnaire, d'un e-mail ou une liste de fichiers</label>
+    <textarea id="spec" spellcheck="false"></textarea>
+    <div class="drop" id="drop">Déposez un fichier ici (.txt, .md, .csv, .docx, .xlsx, .pptx…)</div>
+    <div class="row">
+      <label class="btn" for="file">Ouvrir un fichier<input type="file" id="file" multiple accept=".txt,.md,.csv,.json,.xml,.html,.htm,.docx,.xlsx,.pptx,.log"></label>
+      <button class="ghost" id="clear" type="button">Effacer</button>
+      <button class="ghost" id="sample" type="button">Exemple</button>
+    </div>
+    <p class="small" id="srcinfo"></p>
+    <h3>Ajuster la liste</h3>
+    <p class="small">En rouge : technologies détectées. Cliquez pour en ajouter ou en retirer.</p>
+    <div id="picker"></div>
+  </section>
+
+  <section aria-label="Résultats">
+    <div class="row" style="margin-top:0;margin-bottom:14px">
+      <button id="copymd" type="button">Copier en Markdown</button>
+      <button class="ghost" id="copytxt" type="button">Copier la liste des technos</button>
+    </div>
+    <div id="out"></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  Sources : <a href="https://doc.castsoftware.com/imaging/onboard/packaging-instructions/">Step 1 - Package the source code</a> et <a href="https://doc.castsoftware.com/technologies/">CAST Technologies</a> (doc.castsoftware.com). La détection repose sur des mots-clés : vérifiez la liste avec le client.
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATALOG = /*__CATALOG__*/null;
+</script>
+<script>
+{
+const C = CATALOG, BASE = C.base_url, PACK = BASE + C.packaging_page;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rx = p => new RegExp(p, 'i');
+const find = (pats, text) => pats.map(p => (text.match(rx(p)) || [])[0]).filter(Boolean).map(s => s.trim().toLowerCase());
+const uniq = a => [...new Set(a)].sort();
+const condOk = (conds, text, det) => !conds.length || conds.some(c => c[0] === '@' ? det.has(c.slice(1)) : rx(c).test(text));
+const SAMPLE = `Cahier des charges - application de gestion des contrats (exemple)
+
+Back-end Java 17 / Spring Boot, build Maven (pom parent + 12 modules), Hibernate/JPA.
+API REST (JAX-RS) et appels de services SOAP (WSDL fournis). Échanges via IBM MQ.
+Front-end Angular 16 en TypeScript, dépendances npm.
+Base Oracle 19c (PL/SQL, ~300 procédures stockées) et une base DB2.
+Batchs COBOL / JCL sur z/OS, transactions CICS, ordonnancement Control-M.
+Scripts ksh d'exploitation. Un ancien module Delphi.`;
+
+let manual = {}; // id -> true (ajout) / false (retrait)
+let sources = [];
+
+function analyse(text) {
+  const auto = {};
+  for (const t of C.technologies) { const h = find(t.keywords, text); if (h.length) auto[t.id] = uniq(h); }
+  const det = new Set(Object.keys(auto));
+  for (const [id, on] of Object.entries(manual)) on ? det.add(id) : det.delete(id);
+  const res = C.technologies.filter(t => det.has(t.id)).map(t => {
+    const routes = t.routes || [];
+    let chosen = routes.filter(r => r.keywords.length && find(r.keywords, text).length);
+    const matched = chosen.length > 0;
+    if (routes.length && !matched) chosen = routes.filter(r => r.default);
+    return {
+      t, evidence: auto[t.id] || ['ajout manuel'], manual: !auto[t.id],
+      packaging: (t.packaging || []).filter(p => condOk(p[1], text, det)).map(p => ({url: PACK + '#' + p[0], bullets: p[2]})),
+      routes: chosen.map(r => ({name: r.name, url: BASE + r.path, matched,
+        sections: r.sections.filter(s => condOk(s[2], text, det)).map(s => ({title: s[0], url: BASE + r.path + '#' + s[1]}))})),
+      frameworks: (t.frameworks || []).map(f => ({name: f[0], url: BASE + f[2], ev: uniq(find(f[1], text))})).filter(f => f.ev.length)
+    };
+  });
+  const nc = C.not_covered.map(([n, k]) => ({name: n, ev: uniq(find(k, text))})).filter(x => x.ev.length);
+  return {res, nc, auto};
+}
+
+function renderPicker(auto) {
+  const fams = {};
+  C.technologies.forEach(t => (fams[t.family] = fams[t.family] || []).push(t));
+  $('picker').innerHTML = Object.entries(fams).map(([f, ts]) => `<details class="fam" open><summary>${esc(f)}</summary><div class="chips">${
+    ts.map(t => { const on = t.id in manual ? manual[t.id] : !!auto[t.id];
+      return `<label class="chip ${auto[t.id] && on ? 'auto' : ''}"><input type="checkbox" id="pick-${t.id}" data-id="${t.id}" ${on ? 'checked' : ''}><span>${esc(t.name)}</span></label>`; }).join('')
+  }</div></details>`).join('');
+}
+
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+
+function renderOut({res, nc}) {
+  const text = $('spec').value.trim();
+  if (!res.length && !nc.length) {
+    $('out').innerHTML = `<div class="tech empty">${text ? 'Aucune technologie reconnue. Ajoutez-les à la main dans la liste.' : 'Collez des spécifications à gauche pour commencer.'}</div>` + principles();
+    return;
+  }
+  $('out').innerHTML =
+    `<h2>${res.length} technologie${res.length > 1 ? 's' : ''} à livrer</h2>` +
+    `<nav class="summary" aria-label="Technologies détectées">${res.map(r => `<a href="#t-${r.t.id}">${esc(r.t.name)}<small>${esc(r.t.family)}</small></a>`).join('')}</nav>` +
+    (nc.length ? `<div class="tech warn"><h2>Sans analyseur dédié : à valider avec CAST</h2><ul>${nc.map(x => `<li>${esc(x.name)} <span class="ev">(trouvé : <b>${esc(x.ev.join(', '))}</b>)</span></li>`).join('')}</ul></div>` : '') +
+    principles() +
+    res.map(r => `<article class="tech" id="t-${r.t.id}">
+      <header><h2>${esc(r.t.name)}</h2><span class="tag">${esc(r.t.family)}</span></header>
+      <div class="ev">${r.manual ? 'Ajoutée à la main' : 'Trouvé : <b>' + esc(r.evidence.join(', ')) + '</b>'}</div>
+      <h3>À livrer</h3>
+      ${r.packaging.length ? r.packaging.map(p => `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><div class="small">Référence : ${link(p.url, 'Package the source code, section ' + p.url.split('#')[1])}</div>`).join('')
+        : `<p class="small">Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.</p>`}
+      ${r.routes.map(ro => `<div class="route"><h3>Guide de livraison : ${link(ro.url, ro.name)} ${ro.matched ? '' : '<span class="tag">route par défaut, à confirmer</span>'}</h3>
+        ${ro.sections.length ? `<ul>${ro.sections.map(s => `<li>${link(s.url, s.title)}</li>`).join('')}</ul>` : ''}</div>`).join('')}
+      <h3>Documentation</h3>
+      <ul>${r.t.docs.map(([k, title, p]) => `<li><span class="small">${esc(C.doc_types[k])} :</span> ${link(BASE + p, title)}</li>`).join('')}</ul>
+      ${r.frameworks.length ? `<h3>Frameworks détectés</h3><ul>${r.frameworks.map(f => `<li>${link(f.url, f.name)} <span class="ev">(${esc(f.ev.join(', '))})</span></li>`).join('')}</ul>` : ''}
+    </article>`).join('');
+}
+
+function principles() {
+  return `<details class="tech principles"><summary><h2 style="display:inline">Principes généraux (toutes technologies)</h2></summary>
+    <p class="small">Source : ${link(PACK, 'Step 1 - Package the source code')}</p>
+    <ol>${C.general_principles.map(([a, t]) => `<li>${esc(t)} ${link(PACK + '#' + a, 'détail')}</li>`).join('')}</ol></details>`;
+}
+
+function markdown({res, nc}) {
+  const o = ['# Instructions de livraison CAST', ''];
+  if (sources.length) o.push('Sources analysées : ' + sources.join(', '), '');
+  o.push('## Technologies à livrer', '', '| Technologie | Famille | Indices |', '|---|---|---|');
+  res.forEach(r => o.push(`| ${r.t.name} | ${r.t.family} | ${r.evidence.join(', ')} |`));
+  o.push('', '## Principes généraux', '', `Référence : [Step 1 - Package the source code](${PACK})`, '');
+  C.general_principles.forEach(([a, t]) => o.push(`- ${t} ([détail](${PACK}#${a}))`));
+  res.forEach(r => {
+    o.push('', `## ${r.t.name}`, '');
+    if (r.packaging.length) { o.push('**À livrer :**', ''); r.packaging.forEach(p => { p.bullets.forEach(b => o.push('- ' + b)); o.push('- Référence : ' + p.url); }); o.push(''); }
+    else o.push('**À livrer :** pas de section dédiée ; suivre les principes généraux et la documentation ci-dessous.', '');
+    r.routes.forEach(ro => { o.push(`**Guide de livraison : [${ro.name}](${ro.url})**${ro.matched ? '' : ' (route par défaut, à confirmer)'}`, ''); ro.sections.forEach(s => o.push(`- [${s.title}](${s.url})`)); o.push(''); });
+    o.push('**Documentation :**', '');
+    r.t.docs.forEach(([k, title, p]) => o.push(`- ${C.doc_types[k]} : [${title}](${BASE + p})`));
+    if (r.frameworks.length) { o.push('', '**Frameworks détectés :**', ''); r.frameworks.forEach(f => o.push(`- [${f.name}](${f.url}) (${f.ev.join(', ')})`)); }
+  });
+  if (nc.length) { o.push('', '## Sans analyseur dédié (à valider avec CAST)', ''); nc.forEach(x => o.push(`- ${x.name} (${x.ev.join(', ')})`)); }
+  return o.join('\n') + '\n';
+}
+
+let last;
+function run() { last = analyse($('spec').value); renderPicker(last.auto); renderOut(last); }
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
+async function copy(s, m) { try { await navigator.clipboard.writeText(s); toast(m); } catch { toast('Copie refusée par le navigateur'); } }
+
+// Lecture des fichiers : texte brut, ou Office (zip) décompressé dans le navigateur
+async function unzipXml(buf) {
+  const v = new DataView(buf), u8 = new Uint8Array(buf), out = [];
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('zip');
+  let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true);
+  for (let i = 0; i < n; i++) {
+    const meth = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (!/^(word\/(document|header\d*|footer\d*|comments)|xl\/(sharedStrings|worksheets\/sheet\d+)|ppt\/slides\/slide\d+)\.xml$/.test(name)) continue;
+    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), data = u8.subarray(start, start + csize);
+    const raw = meth === 0 ? data : new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    const xml = new TextDecoder().decode(raw).replace(/<\/(w:p|a:p|si|row)>/g, '\n').replace(/<[^>]+>/g, ' ');
+    const d = document.createElement('textarea'); d.innerHTML = xml; out.push(d.value);
+  }
+  return out.join('\n');
+}
+async function readFiles(files) {
+  const parts = [];
+  for (const f of files) {
+    try {
+      const t = /\.(docx|xlsx|pptx)$/i.test(f.name) ? await unzipXml(await f.arrayBuffer()) : await f.text();
+      parts.push(`--- ${f.name} ---\n` + t.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n'));
+      sources.push(f.name);
+    } catch { toast('Impossible de lire ' + f.name); }
+  }
+  if (parts.length) { $('spec').value = ($('spec').value.trim() ? $('spec').value + '\n\n' : '') + parts.join('\n\n'); }
+  $('srcinfo').textContent = sources.length ? 'Fichiers lus : ' + sources.join(', ') : '';
+  run();
+}
+
+let tm;
+$('spec').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 250); });
+$('file').addEventListener('change', e => { readFiles([...e.target.files]); e.target.value = ''; });
+const dz = $('drop');
+['dragenter', 'dragover'].forEach(x => dz.addEventListener(x, e => { e.preventDefault(); dz.classList.add('on'); }));
+['dragleave', 'drop'].forEach(x => dz.addEventListener(x, () => dz.classList.remove('on')));
+dz.addEventListener('drop', e => { e.preventDefault(); readFiles([...e.dataTransfer.files]); });
+$('clear').addEventListener('click', () => { $('spec').value = ''; manual = {}; sources = []; $('srcinfo').textContent = ''; run(); });
+$('sample').addEventListener('click', () => { $('spec').value = SAMPLE; manual = {}; sources = []; $('srcinfo').textContent = 'Exemple fictif'; run(); });
+$('picker').addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; manual[id] = e.target.checked; if (!!last.auto[id] === e.target.checked) delete manual[id]; run(); });
+$('copymd').addEventListener('click', () => copy(markdown(last), 'Markdown copié'));
+$('copytxt').addEventListener('click', () => copy(last.res.map(r => '- ' + r.t.name).join('\n'), 'Liste copiée'));
+
+const h = self.claude?.hot;
+h?.snapshot(() => ({spec: $('spec').value, manual, sources}));
+const start = d => { if (d && d.spec != null) { $('spec').value = d.spec; manual = d.manual || {}; sources = d.sources || []; } else if (!$('spec').value) { $('spec').value = SAMPLE; $('srcinfo').textContent = 'Exemple fictif : remplacez-le par les spécifications du client'; } run(); };
+h?.ready ? h.ready(start) : start(h?.data);
+}
+</script>
+</body>
+</html>
