@@ -93,6 +93,7 @@ def analyse(text, add=(), remove=()):
         for ro in chosen:
             url = BASE + ro["path"]
             r["routes"].append({"name": ro["name"], "url": url, "matched": bool(ro["keywords"] and find(ro["keywords"], text)),
+                                "support": ro.get("support"), "note": ro.get("note"),
                                 "sections": [{"title": s[0], "url": f"{url}#{s[1]}"} for s in ro["sections"] if cond_ok(s[2], text, detected)]})
         for name, kws, path in t.get("frameworks", []):
             hits = find(kws, text)
@@ -126,7 +127,10 @@ def to_markdown(results, uncovered, sources):
             out += ["**À livrer :** pas de section dédiée sur la page de packaging ; suivre les principes généraux et la documentation ci-dessous.", ""]
         for ro in r["routes"]:
             tag = "" if ro["matched"] else " (route par défaut, à confirmer avec le client)"
-            out += [f"**Guide de livraison : [{ro['name']}]({ro['url']})**{tag}", ""]
+            sup = f" (support {ro['support']})" if ro.get("support") else ""
+            out += [f"**Guide de livraison : [{ro['name']}]({ro['url']})**{sup}{tag}", ""]
+            if ro.get("note"):
+                out += [f"> {ro['note']}", ""]
             out += [f"- [{s['title']}]({s['url']})" for s in ro["sections"]] + [""]
         out += ["**Documentation :**", ""]
         out += [f"- {d['type']} : [{d['title']}]({d['url']})" for d in r["docs"]]

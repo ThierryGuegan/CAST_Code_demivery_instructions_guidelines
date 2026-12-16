@@ -6,7 +6,8 @@
     "prerequis": "Prérequis",
     "config": "Configuration d'analyse",
     "couverture": "Technologies couvertes",
-    "extension": "Extension / analyseur"
+    "extension": "Extension / analyseur",
+    "ecosysteme": "Vue d'ensemble"
   },
   "technologies": [
     {
@@ -40,6 +41,11 @@
           "livraison",
           "JEE source delivery (Expected Input)",
           "/technologies/jee/expected-input/"
+        ],
+        [
+          "ecosysteme",
+          "Écosystème JEE",
+          "/technologies/jee/ecosystem/"
         ],
         [
           "config",
@@ -229,6 +235,11 @@
           "path": "/technologies/jee/expected-input/maven/",
           "sections": [
             [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
               "Maven build files",
               "maven-build-files",
               []
@@ -304,6 +315,16 @@
               "Check before handover",
               "6-check-before-handover",
               []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
             ]
           ]
         },
@@ -314,6 +335,11 @@
           ],
           "path": "/technologies/jee/expected-input/gradle/",
           "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
             [
               "Gradle build files",
               "gradle-build-files",
@@ -390,6 +416,16 @@
               "Check before handover",
               "6-check-before-handover",
               []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
             ]
           ]
         },
@@ -404,6 +440,11 @@
           ],
           "path": "/technologies/jee/expected-input/other-builds/",
           "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
             [
               "Project files and plain source layouts",
               "project-files-and-plain-source-layouts",
@@ -479,6 +520,16 @@
             [
               "Check before handover",
               "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
               []
             ]
           ],
@@ -788,13 +839,20 @@
         "cobol-it",
         "iscobol",
         "netcobol",
-        "rm/?cobol"
+        "rm/?cobol",
+        "\\bgcos\\b",
+        "unix system services"
       ],
       "docs": [
         [
           "livraison",
           "Mainframe source delivery (Expected Input)",
           "/technologies/mainframe/expected-input/"
+        ],
+        [
+          "ecosysteme",
+          "Écosystème Mainframe (langages, moniteurs, bases, services)",
+          "/technologies/mainframe/ecosystem/"
         ],
         [
           "config",
@@ -891,6 +949,11 @@
           "path": "/technologies/mainframe/expected-input/zos/",
           "sections": [
             [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
               "COBOL",
               "cobol",
               [
@@ -942,6 +1005,20 @@
               "JCL / PROC",
               "jcl--proc",
               []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
             ],
             [
               "CICS",
@@ -1029,9 +1106,20 @@
               "Checklist par langage",
               "route-checklist-by-language-and-technology",
               []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
             ]
           ],
-          "default": true
+          "default": true,
+          "support": "étendu"
         },
         {
           "name": "MVS / OS/390",
@@ -1040,7 +1128,148 @@
             "os/390"
           ],
           "path": "/technologies/mainframe/expected-input/mvs-os390/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              [
+                "cobol"
+              ]
+            ],
+            [
+              "PL/I",
+              "pli",
+              [
+                "pl/?1\\b",
+                "pl/i\\b"
+              ]
+            ],
+            [
+              "Assembler / HLASM",
+              "assembler--hlasm",
+              [
+                "assembl",
+                "hlasm"
+              ]
+            ],
+            [
+              "REXX et CLIST",
+              "rexx-and-clist",
+              [
+                "rexx",
+                "clist"
+              ]
+            ],
+            [
+              "Natural, SAS, FOCUS, NOMAD",
+              "natural-sas-focus-nomad-and-other-reporting-languages",
+              [
+                "natural",
+                "\\bsas\\b",
+                "focus",
+                "nomad"
+              ]
+            ],
+            [
+              "JCL / PROC",
+              "jcl--proc",
+              []
+            ],
+            [
+              "CICS",
+              "cics",
+              [
+                "cics"
+              ]
+            ],
+            [
+              "IMS DB",
+              "ims-db",
+              [
+                "\\bims\\b"
+              ]
+            ],
+            [
+              "IMS TM / IMS DC / MFS",
+              "ims-tm--ims-dc-and-mfs",
+              [
+                "\\bims\\b",
+                "\\bmfs\\b"
+              ]
+            ],
+            [
+              "DB2",
+              "db2-for-zos",
+              [
+                "db2",
+                "@sql"
+              ]
+            ],
+            [
+              "Autres bases",
+              "other-databases",
+              [
+                "idms",
+                "datacom",
+                "adabas"
+              ]
+            ],
+            [
+              "VSAM, fichiers séquentiels, GDG",
+              "vsam-sequential-datasets-and-gdgs",
+              [
+                "vsam",
+                "\\bgdg",
+                "s[ée]quentiel"
+              ]
+            ],
+            [
+              "MQ et messaging",
+              "mq-and-messaging",
+              [
+                "\\bmq\\b",
+                "mqseries"
+              ]
+            ],
+            [
+              "Ordonnanceurs et transferts",
+              "schedulers-transfers-and-output-services",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\btws\\b",
+                "\\bopc\\b",
+                "\\$universe"
+              ]
+            ],
+            [
+              "Extraction et transfert des sources",
+              "4-extract-and-transfer-source",
+              []
+            ],
+            [
+              "Package and check the delivery",
+              "5-package-and-check-the-delivery",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "étendu"
         },
         {
           "name": "Micro Focus Visual COBOL",
@@ -1053,6 +1282,11 @@
           "path": "/technologies/mainframe/expected-input/visual-cobol/",
           "sections": [
             [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
               "COBOL",
               "cobol",
               []
@@ -1062,10 +1296,19 @@
               "shell-batch-powershell-and-other-scripts",
               [
                 "shell",
+                "\\bksh\\b",
+                "bash",
                 "batch",
                 "powershell",
-                "\\.bat\\b"
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
               ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
             ],
             [
               "Bases de données et SQL",
@@ -1096,7 +1339,8 @@
                 "ordonnanc",
                 "scheduler",
                 "control-?m",
-                "\\$universe"
+                "\\$universe",
+                "cron"
               ]
             ],
             [
@@ -1108,8 +1352,20 @@
               "Check before handover",
               "6-check-before-handover",
               []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
             ]
-          ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "ACUCOBOL-GT",
@@ -1117,7 +1373,97 @@
             "acucobol"
           ],
           "path": "/technologies/mainframe/expected-input/acucobol-gt/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Écrans, états et composants générés",
+              "screens-reports-and-generated-application-components",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "GnuCOBOL",
@@ -1126,7 +1472,92 @@
             "open ?cobol"
           ],
           "path": "/technologies/mainframe/expected-input/gnucobol/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "COBOL-IT",
@@ -1134,7 +1565,92 @@
             "cobol-it"
           ],
           "path": "/technologies/mainframe/expected-input/cobol-it/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "isCOBOL",
@@ -1142,7 +1658,97 @@
             "iscobol"
           ],
           "path": "/technologies/mainframe/expected-input/iscobol/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Écrans, états et composants générés",
+              "screens-reports-and-generated-application-components",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "NetCOBOL",
@@ -1151,7 +1757,97 @@
             "fujitsu"
           ],
           "path": "/technologies/mainframe/expected-input/netcobol/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Écrans, états et composants générés",
+              "screens-reports-and-generated-application-components",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         },
         {
           "name": "RM/COBOL",
@@ -1159,13 +1855,117 @@
             "rm/?cobol"
           ],
           "path": "/technologies/mainframe/expected-input/rm-cobol/",
-          "sections": []
+          "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
+            [
+              "COBOL",
+              "cobol",
+              []
+            ],
+            [
+              "Écrans, états et composants générés",
+              "screens-reports-and-generated-application-components",
+              []
+            ],
+            [
+              "Scripts shell, batch, PowerShell",
+              "shell-batch-powershell-and-other-scripts",
+              [
+                "shell",
+                "\\bksh\\b",
+                "bash",
+                "batch",
+                "powershell",
+                "\\.bat\\b",
+                "\\buss\\b",
+                "unix system services"
+              ]
+            ],
+            [
+              "Extraction des sources et contexte de build",
+              "3-extract-source-and-build-context",
+              []
+            ],
+            [
+              "Bases de données et SQL",
+              "databases-and-sql-interfaces",
+              [
+                "@sql"
+              ]
+            ],
+            [
+              "Fichiers indexés/séquentiels",
+              "indexedsequential-files-and-runtime-mappings",
+              []
+            ],
+            [
+              "Messaging et services externes",
+              "messaging-and-external-services",
+              [
+                "\\bmq\\b",
+                "messag",
+                "soap",
+                "\\brest\\b"
+              ]
+            ],
+            [
+              "Ordonnanceurs et lancements",
+              "schedulers-transfers-and-launch-operations",
+              [
+                "ordonnanc",
+                "scheduler",
+                "control-?m",
+                "\\$universe",
+                "cron"
+              ]
+            ],
+            [
+              "Package the delivery",
+              "5-package-the-delivery",
+              []
+            ],
+            [
+              "Check before handover",
+              "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
+              []
+            ]
+          ],
+          "support": "limité",
+          "note": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète."
         }
       ],
       "packaging": [
         [
           "ibm-mainframe",
-          [],
+          [
+            "z/os",
+            "\\bzos\\b",
+            "\\bmvs\\b",
+            "os/390",
+            "\\bcics\\b",
+            "\\bims\\b",
+            "\\bjcl\\b",
+            "\\bpds\\b",
+            "\\btso\\b",
+            "endevor",
+            "changeman",
+            "mainframe",
+            "^(?![\\s\\S]*(micro ?focus|visual cobol|net express|server express|acucobol|gnucobol|open ?cobol|cobol-it|iscobol|netcobol|rm/?cobol|\\bgcos\\b|\\bvms\\b))"
+          ],
           [
             "Suivre la page détaillée Mainframe expected input : qualification de la plateforme, types d'artefacts, extraction (PDS dump, CSD CICS), structure de dossiers"
           ]
@@ -1223,6 +2023,11 @@
           "/technologies/midrange/expected-input/"
         ],
         [
+          "ecosysteme",
+          "Écosystème Midrange",
+          "/technologies/midrange/ecosystem/"
+        ],
+        [
           "extension",
           "Extension RPG",
           "/technologies/rpg/com.castsoftware.rpg/"
@@ -1240,6 +2045,11 @@
           "path": "/technologies/midrange/expected-input/ibmi/",
           "default": true,
           "sections": [
+            [
+              "Entretien et workflow de collecte",
+              "consultant-interview-and-collection-workflow",
+              []
+            ],
             [
               "RPG",
               "rpg",
@@ -1298,6 +2108,16 @@
             [
               "Check before handover",
               "6-check-before-handover",
+              []
+            ],
+            [
+              "Maintenir la livraison à jour (livraisons suivantes)",
+              "keep-delivery-current",
+              []
+            ],
+            [
+              "Inventaire de livraison",
+              "delivery-inventory-purpose",
               []
             ]
           ]

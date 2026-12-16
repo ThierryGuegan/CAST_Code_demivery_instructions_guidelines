@@ -39,6 +39,7 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 **Guide de livraison : [Maven](https://doc.castsoftware.com/technologies/jee/expected-input/maven/)**
 
+- [Entretien et workflow de collecte](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#consultant-interview-and-collection-workflow)
 - [Maven build files](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#maven-build-files)
 - [Java source](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#java-source)
 - [XML and properties configuration](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#xml-and-properties-configuration)
@@ -47,10 +48,13 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - [Messaging and service contracts](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#messaging-and-service-contracts)
 - [Package the delivery](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#5-package-the-delivery)
 - [Check before handover](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#6-check-before-handover)
+- [Maintenir la livraison à jour (livraisons suivantes)](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#keep-delivery-current)
+- [Inventaire de livraison](https://doc.castsoftware.com/technologies/jee/expected-input/maven/#delivery-inventory-purpose)
 
 **Documentation :**
 
 - Instructions de livraison : [JEE source delivery (Expected Input)](https://doc.castsoftware.com/technologies/jee/expected-input/)
+- Vue d'ensemble : [Écosystème JEE](https://doc.castsoftware.com/technologies/jee/ecosystem/)
 - Configuration d'analyse : [Configuration d'analyse JEE](https://doc.castsoftware.com/technologies/jee/analysis-config/)
 - Technologies couvertes : [JEE Covered Technologies](https://doc.castsoftware.com/technologies/jee/covered-technos/)
 
@@ -69,10 +73,12 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Suivre la page détaillée Mainframe expected input : qualification de la plateforme, types d'artefacts, extraction (PDS dump, CSD CICS), structure de dossiers
 - Section de référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#ibm-mainframe
 
-**Guide de livraison : [IBM z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/)**
+**Guide de livraison : [IBM z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/)** (support étendu)
 
+- [Entretien et workflow de collecte](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#consultant-interview-and-collection-workflow)
 - [COBOL](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#cobol)
 - [JCL / PROC](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#jcl--proc)
+- [Scripts shell, batch, PowerShell](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#shell-batch-powershell-and-other-scripts)
 - [CICS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#cics)
 - [DB2 for z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#db2-for-zos)
 - [MQ et messaging](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#mq-and-messaging)
@@ -81,10 +87,13 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - [Package the delivery](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#6-package-the-delivery)
 - [Check before handover](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#7-check-the-delivery-before-handover)
 - [Checklist par langage](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#route-checklist-by-language-and-technology)
+- [Maintenir la livraison à jour (livraisons suivantes)](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#keep-delivery-current)
+- [Inventaire de livraison](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#delivery-inventory-purpose)
 
 **Documentation :**
 
 - Instructions de livraison : [Mainframe source delivery (Expected Input)](https://doc.castsoftware.com/technologies/mainframe/expected-input/)
+- Vue d'ensemble : [Écosystème Mainframe (langages, moniteurs, bases, services)](https://doc.castsoftware.com/technologies/mainframe/ecosystem/)
 - Configuration d'analyse : [Configuration d'analyse Mainframe](https://doc.castsoftware.com/technologies/mainframe/analysis-config/)
 - Technologies couvertes : [Mainframe Covered Technologies](https://doc.castsoftware.com/technologies/mainframe/covered-technos/)
 
