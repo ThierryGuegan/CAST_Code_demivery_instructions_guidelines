@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <script>
-try { const t = localStorage.getItem('castdg.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+try { const t = localStorage.getItem('castdg.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.mode = t; } catch {}
 </script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5350,#b9aca6);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--line:light-dark(#e9c7bd,#3e302a);--on:light-dark(#fff,#10181a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
@@ -140,7 +141,7 @@ const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
     route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
-    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export a échoué", pdfNA: "Téléchargement indisponible ici : utilisez « Copier la liste »", copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
+    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export a échoué", pdfNA: 'Téléchargement indisponible ici', copiedNA: 'Téléchargement indisponible ici : contenu copié dans le presse-papiers', copytxt: 'Exporter la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
     legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
@@ -151,7 +152,7 @@ const I = {
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
     route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
-    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here: use “Copy the list”', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
+    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here', copiedNA: 'Downloads are not available here: content copied to the clipboard', copytxt: 'Export the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
     legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
@@ -317,13 +318,15 @@ function renderStatic() {
   $('themeTxt').textContent = dark ? l.themeOn : l.themeOff;
 }
 const mq = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+const isDark = () => (document.documentElement.dataset.mode || document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
 function toggleTheme() {
   const k = isDark() ? 'light' : 'dark';
-  store.set('castdg.theme', k); document.documentElement.dataset.theme = k;
+  store.set('castdg.theme', k); document.documentElement.dataset.mode = k;
   renderStatic();
 }
 mq.addEventListener?.('change', () => renderStatic());
+const themeObs = new MutationObserver(() => renderStatic());
+themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
 function render() { renderPicker(); renderOut(); save(); }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
@@ -427,28 +430,35 @@ function buildPdf(JsPDF, md) {
   }
   return doc.output('blob');
 }
-const fileName = ext => { const d = new Date(), pad = x => String(x).padStart(2, '0'); return `${S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
+const fileName = (ext, list) => { const d = new Date(), pad = x => String(x).padStart(2, '0'); return `${list ? (S.lang === 'fr' ? 'technologies-cast' : 'cast-technologies') : S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
+// Renvoie false si le téléchargement est impossible dans cette vue (le texte est alors copié par l'appelant).
 async function saveFile(name, blob) {
-  const l = L(), dl = await dlP;
+  const dl = await dlP;
   if (dl) {
     try { await dl.save({filename: name, data: blob}); }
-    catch (e) { if (e?.code !== 'declined') toast(e?.code === 'host_unavailable' || e?.code === 'unavailable' ? l.pdfNA : l.pdfFail); }
+    catch (e) {
+      if (e?.code === 'declined') return true;
+      if (['host_unavailable', 'unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e?.code)) return false;
+      throw e;
+    }
   } else if (!self.claude) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  } else toast(l.pdfNA);
+  } else return false;
+  return true;
 }
 async function exportPdf() {
   const b = $('pdf'), l = L();
   b.disabled = true; b.textContent = l.pdfWait;
-  try { await saveFile(fileName('pdf'), buildPdf(await loadPdf(), markdown())); }
+  try { if (!(await saveFile(fileName('pdf'), buildPdf(await loadPdf(), markdown())))) toast(l.pdfNA); }
   catch { toast(l.pdfFail); }
   finally { b.disabled = false; b.textContent = l.pdf; }
 }
-async function exportMd() {
-  try { await saveFile(fileName('md'), new Blob([markdown()], {type: 'text/markdown'})); } catch { toast(L().pdfFail); }
+async function exportText(txt, ext, list) {
+  try { if (!(await saveFile(fileName(ext, list), new Blob([txt], {type: 'text/plain'})))) copy(txt, L().copiedNA); } catch { toast(L().pdfFail); }
 }
-async function copy(s) { try { await navigator.clipboard.writeText(s); toast(L().copied); } catch { toast(L().refused); } }
+const exportMd = () => exportText(markdown(), 'md');
+async function copy(s, msg) { try { await navigator.clipboard.writeText(s); toast(msg || L().copied); } catch { toast(L().refused); } }
 
 // ---------- Événements ----------
 $('picker').addEventListener('change', e => {
@@ -473,7 +483,8 @@ $('langs').addEventListener('click', e => { const b = e.target.closest('button')
 $('themes').addEventListener('click', toggleTheme);
 $('copymd').addEventListener('click', exportMd);
 $('pdf').addEventListener('click', exportPdf);
-$('copytxt').addEventListener('click', () => copy(results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')));
+const listText = () => (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
+$('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true));
 
 const h = self.claude?.hot;
 h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q}));

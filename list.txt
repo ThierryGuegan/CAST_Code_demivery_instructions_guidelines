@@ -1,0 +1,7 @@
+- Java / JEE (Maven · Interface web (JSP, JSF, HTML/JS) · Accès base de données (JDBC, JPA…) · Services et messaging (REST, SOAP, JMS…) · Spring Boot · Hibernate)
+- TypeScript / JavaScript moderne (Angular, React, Vue.js)
+- Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) (IBM z/OS · CICS · Db2 / base SQL · Ordonnanceur (Control-M, TWS, $Universe…))
+- Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.)
+- Scripts Shell (sh, bash, ksh)
+- Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)
+- Delphi / Pascal (?)
