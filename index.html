@@ -140,7 +140,7 @@ const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
     route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
-    copymd: 'Copier en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export PDF a échoué", pdfNA: "Export PDF indisponible ici : utilisez « Copier en Markdown »", copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
+    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export a échoué", pdfNA: "Téléchargement indisponible ici : utilisez « Copier la liste »", copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
     legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
@@ -151,7 +151,7 @@ const I = {
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
     route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
-    copymd: 'Copy as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The PDF export failed', pdfNA: 'PDF export is not available here: use “Copy as Markdown”', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
+    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here: use “Copy the list”', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
     legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
@@ -427,22 +427,26 @@ function buildPdf(JsPDF, md) {
   }
   return doc.output('blob');
 }
+const fileName = ext => { const d = new Date(), pad = x => String(x).padStart(2, '0'); return `${S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
+async function saveFile(name, blob) {
+  const l = L(), dl = await dlP;
+  if (dl) {
+    try { await dl.save({filename: name, data: blob}); }
+    catch (e) { if (e?.code !== 'declined') toast(e?.code === 'host_unavailable' || e?.code === 'unavailable' ? l.pdfNA : l.pdfFail); }
+  } else if (!self.claude) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } else toast(l.pdfNA);
+}
 async function exportPdf() {
-  const b = $('pdf'), l = L(), d = new Date(), pad = x => String(x).padStart(2, '0');
-  const name = `${S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.pdf`;
+  const b = $('pdf'), l = L();
   b.disabled = true; b.textContent = l.pdfWait;
-  try {
-    const blob = buildPdf(await loadPdf(), markdown());
-    const dl = await dlP;
-    if (dl) {
-      try { await dl.save({filename: name, data: blob}); }
-      catch (e) { if (e?.code !== 'declined') toast(e?.code === 'host_unavailable' || e?.code === 'unavailable' ? l.pdfNA : l.pdfFail); }
-    } else if (!self.claude) {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    } else toast(l.pdfNA);
-  } catch { toast(l.pdfFail); }
+  try { await saveFile(fileName('pdf'), buildPdf(await loadPdf(), markdown())); }
+  catch { toast(l.pdfFail); }
   finally { b.disabled = false; b.textContent = l.pdf; }
+}
+async function exportMd() {
+  try { await saveFile(fileName('md'), new Blob([markdown()], {type: 'text/markdown'})); } catch { toast(L().pdfFail); }
 }
 async function copy(s) { try { await navigator.clipboard.writeText(s); toast(L().copied); } catch { toast(L().refused); } }
 
@@ -467,7 +471,7 @@ $('none').addEventListener('click', () => { S.sel = {}; S.nc = []; render(); });
 $('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi / Pascal']; render(); });
 $('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
 $('themes').addEventListener('click', toggleTheme);
-$('copymd').addEventListener('click', () => copy(markdown()));
+$('copymd').addEventListener('click', exportMd);
 $('pdf').addEventListener('click', exportPdf);
 $('copytxt').addEventListener('click', () => copy(results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')));
 

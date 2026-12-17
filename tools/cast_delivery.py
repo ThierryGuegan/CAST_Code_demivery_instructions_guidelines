@@ -9,7 +9,8 @@ Sélection / selection :  --select ID[:ROUTE][+OPTION,OPTION...]   (répétable 
 Technologie sans analyseur dédié / technology with no dedicated analyzer :
     --not-covered "Delphi / Pascal"   (répétable ; valeurs : voir --list)
 
-Options : --lang fr|en, --format md|json, -o fichier.md
+Options : --lang fr|en, --format md|pdf|json, -o fichier.md|fichier.pdf
+    (le format est déduit de l'extension de -o si --format est absent ; pdf : voir tools/md2pdf.py)
 """
 import argparse
 import json
@@ -146,7 +147,7 @@ def main():
     ap.add_argument("--select", action="append", default=[], metavar="ID[:ROUTE][+OPT,...]")
     ap.add_argument("--not-covered", action="append", default=[], metavar="NOM")
     ap.add_argument("--lang", choices=["fr", "en"], default="fr")
-    ap.add_argument("--format", choices=["md", "json"], default="md")
+    ap.add_argument("--format", choices=["md", "pdf", "json"])
     ap.add_argument("-o", "--output")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--list-options", metavar="ID", help="toutes les options d'une technologie")
@@ -181,7 +182,18 @@ def main():
         parse_select(s, sel, ap)
     if not sel and not nc:
         ap.error("rien de sélectionné : utilisez --select (voir --list)")
-    if a.format == "json":
+    fmt = a.format or (Path(a.output).suffix.lower().lstrip(".") if a.output else "md")
+    fmt = fmt if fmt in ("md", "pdf", "json") else "md"
+    if fmt == "pdf":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from md2pdf import md_to_pdf
+        pdf = md_to_pdf(markdown(results(sel), nc, a.lang), a.lang)
+        if a.output:
+            Path(a.output).write_bytes(pdf)
+        else:
+            sys.stdout.buffer.write(pdf)
+        return
+    if fmt == "json":
         out = json.dumps({"selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
     else:
         out = markdown(results(sel), nc, a.lang)

@@ -19,7 +19,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
 - La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
-- **Copier en Markdown** pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
+- **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter en PDF** : le même rapport en PDF A4 (texte sélectionnable, liens cliquables, numéros de page), généré dans le navigateur avec jsPDF (chargé depuis cdnjs au premier export).
 - La sélection, la langue et le thème sont mémorisés dans le navigateur.
 
@@ -34,10 +34,14 @@ python3 tools/cast_delivery.py --select jee:maven+web,db,hibernate --select sql 
 ```
 
 ```bash
+python3 tools/cast_delivery.py --select jee:maven+web,db,hibernate --select sql -o livraison.pdf
+```
+
+```bash
 python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lang en
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|json`, `-o fichier`. Python 3.8+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|pdf|json` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le PDF est identique à celui de la page (A4, liens cliquables, numéros de page). Python 3.8+, sans dépendance.
 
 ## Structure
 
@@ -48,6 +52,7 @@ Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-option
 | `index.html` | Page autonome générée (catalogue intégré) |
 | `tools/build.py` | Régénère `index.html` après modification du catalogue ou de `src/app.html` |
 | `tools/cast_delivery.py` | Version ligne de commande |
+| `tools/md2pdf.py` | Conversion du rapport Markdown en PDF, sans dépendance (utilisé par `--format pdf`, utilisable seul : `python3 tools/md2pdf.py rapport.md -o rapport.pdf`) |
 | `examples/` | Rapports générés pour une sélection d'exemple (FR et EN) |
 
 ## Mettre à jour le catalogue
