@@ -4,55 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide de livraison CAST</title>
-<meta name="claude:search" content="Outil qui lit des spécifications client collées ou déposées (texte, Word, Excel, PowerPoint), détecte les technologies (Java, .NET, COBOL, SQL, Angular...) et liste pour chacune les instructions de livraison du code source CAST Imaging avec les liens vers la documentation officielle. Les résultats se copient en Markdown pour un e-mail ou un ticket. Mise en page type rubrique de journal sur fond rose pâle.">
+<meta name="claude:search" content="Outil de préparation de livraison de code source pour CAST Imaging : on coche les technologies de l'application (Java, .NET, COBOL, SQL, Angular...), on choisit la route de build ou la plateforme et les options, et l'outil liste ce qu'il faut livrer avec les liens vers la documentation CAST. Interface en français et en anglais, thème clair ou sombre, export Markdown ou PDF. Delivery checklist, source code packaging guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<script>
+try { const t = localStorage.getItem('castdg.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.mode = t; } catch {}
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5350,#b9aca6);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--line:light-dark(#e9c7bd,#3e302a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5350,#b9aca6);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--line:light-dark(#e9c7bd,#3e302a);--on:light-dark(#fff,#10181a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light!important}html:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--teal)}a:hover{color:var(--claret)}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{padding-bottom:8px}
+header.band{padding-bottom:6px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px}
 h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:800}
 h3{font-size:16px;margin:16px 0 6px}
 p.lead{max-width:70ch;margin:0;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--teal);min-height:44px;padding:0 12px}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 6px;border:1px solid var(--teal);border-radius:999px;background:transparent;color:var(--teal);font-weight:600;cursor:pointer}
+.switch .knob{position:relative;width:46px;height:26px;border-radius:999px;background:var(--line);flex:none}
+.switch .knob::after{content:'☀';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--claret);display:grid;place-items:center;font-size:14px;line-height:1;transition:transform .2s}
+.switch[aria-checked=true] .knob{background:var(--teal)}
+.switch[aria-checked=true] .knob::after{content:'☾';transform:translateX(20px);color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.switch .knob::after{transition:none}}
+.og{margin:4px 0 6px}.og>.ogl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--claret);margin:8px 0 0;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-textarea{width:100%;min-height:260px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
-textarea,button,input,label.btn{font-size:16px}
-button,label.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
-button.ghost,label.btn{background:transparent;color:var(--teal)}
-button:focus-visible,label.btn:focus-within,textarea:focus-visible,input:focus-visible+span,a:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+input[type=search]{width:100%;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--on);font:600 16px "Libre Franklin",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:transparent;color:var(--teal)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.drop{border:2px dashed var(--line);border-radius:8px;padding:10px;text-align:center;color:var(--mute);margin-top:12px;font-size:14px}
-.drop.on{border-color:var(--teal);color:var(--teal)}
-#file{position:absolute;opacity:0;width:1px;height:1px}
 .small{font-size:13px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0}
-.chip span{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;cursor:pointer;background:var(--bg)}
-.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
-.chip.auto input:checked+span{background:var(--claret);border-color:var(--claret)}
-details.fam summary{cursor:pointer;font-weight:600;margin-top:10px;min-height:32px}
+details.fam{border-top:1px solid var(--line);padding:4px 0}
+details.fam>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}
+details.fam>summary .n{font-weight:600;font-size:13px;color:var(--on);background:var(--claret);border-radius:999px;padding:0 8px}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 4px;cursor:pointer;border-radius:6px}
+.check:hover{background:var(--bg)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.cfg{margin:0 0 8px 34px;padding:8px 12px;border-left:3px solid var(--teal);background:var(--bg);border-radius:0 8px 8px 0}
+.cfg .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:6px 0 2px}
+.cfg .check{min-height:40px;padding:7px 4px;font-size:15px}
+.cfg .check input{width:18px;height:18px}
+.hint{margin:-6px 0 6px 34px}
+details.all{margin-top:6px}
+details.all>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px;display:flex;align-items:center;font-size:15px}
+.optf{margin:4px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
 .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .summary a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--claret);border-radius:8px;padding:8px 12px;color:var(--ink);font-weight:600;font-size:14px}
 .summary a small{display:block;font-weight:400;color:var(--mute)}
 .tech{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
-.tech header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-.ev{font-size:13px;color:var(--mute)}
+.tech>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ev{font-size:14px;color:var(--mute)}
 .ev b{color:var(--claret);font-weight:600}
-ul{margin:4px 0;padding-left:20px}li{margin:2px 0}
+ul,ol{margin:4px 0;padding-left:20px}li{margin:2px 0}
 .route{border-left:4px solid var(--teal);padding:2px 0 2px 12px;margin:10px 0}
-.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .warn{border-left:6px solid var(--claret)}
-.principles ol{padding-left:20px}
+.warnline{color:var(--claret);font-weight:600}
+details.more>summary{cursor:pointer;font-weight:600;min-height:40px;color:var(--teal)}
+details.principles>summary{cursor:pointer;min-height:44px}
 .empty{color:var(--mute);padding:30px 10px;text-align:center}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
@@ -61,40 +83,42 @@ footer{color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <h1>Guide de livraison CAST</h1>
-  <p class="lead">Collez ou déposez les spécifications du client. L'outil liste les technologies trouvées et, pour chacune, ce qu'il faut livrer et la documentation CAST à suivre.</p>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="t-title">Guide de livraison CAST</h1>
+    <p class="lead" id="t-lead"></p>
+  </div>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Langue / Language" id="langs">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="switch" role="switch" id="themes"><span class="knob" aria-hidden="true"></span><span id="themeTxt"></span></button>
+  </div>
 </div></header>
 
 <main class="band"><div class="wrap grid">
-  <section class="panel" aria-label="Spécifications client">
-    <h2>Spécifications client</h2>
-    <label for="spec" class="small">Texte du cahier des charges, d'un questionnaire, d'un e-mail ou une liste de fichiers</label>
-    <textarea id="spec" spellcheck="false"></textarea>
-    <div class="drop" id="drop">Déposez un fichier ici (.txt, .md, .csv, .docx, .xlsx, .pptx…)</div>
-    <div class="row">
-      <label class="btn" for="file">Ouvrir un fichier<input type="file" id="file" multiple accept=".txt,.md,.csv,.json,.xml,.html,.htm,.docx,.xlsx,.pptx,.log"></label>
-      <button class="ghost" id="clear" type="button">Effacer</button>
-      <button class="ghost" id="sample" type="button">Exemple</button>
+  <section class="panel" aria-labelledby="t-pick">
+    <h2 id="t-pick"></h2>
+    <input type="search" id="q">
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="none" type="button"></button>
+      <button class="ghost" id="sample" type="button"></button>
     </div>
-    <p class="small" id="srcinfo"></p>
-    <h3>Ajuster la liste</h3>
-    <p class="small">En rouge : technologies détectées. Cliquez pour en ajouter ou en retirer.</p>
-    <div id="picker"></div>
+    <div id="picker" style="margin-top:8px"></div>
   </section>
 
-  <section aria-label="Résultats">
+  <section aria-label="Résultats / Results">
     <div class="row" style="margin-top:0;margin-bottom:14px">
-      <button id="copymd" type="button">Copier en Markdown</button>
-      <button class="ghost" id="copytxt" type="button">Copier la liste des technos</button>
+      <button id="copymd" type="button"></button>
+      <button class="ghost" id="copytxt" type="button"></button>
+      <button class="ghost" id="pdf" type="button"></button>
     </div>
     <div id="out"></div>
   </section>
 </div></main>
 
-<footer class="band"><div class="wrap">
-  Sources : <a href="https://doc.castsoftware.com/imaging/onboard/packaging-instructions/">Step 1 - Package the source code</a> et <a href="https://doc.castsoftware.com/technologies/">CAST Technologies</a> (doc.castsoftware.com). La détection repose sur des mots-clés : vérifiez la liste avec le client.
-</div></footer>
+<footer class="band"><div class="wrap" id="t-foot"></div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -102,163 +126,374 @@ const CATALOG = /*__CATALOG__*/null;
 </script>
 <script>
 {
-const C = CATALOG, BASE = C.base_url, PACK = BASE + C.packaging_page;
+const C = CATALOG, BASE = C.base_url, PACK = BASE + C.packaging_page, LEG = BASE + C.legacy_page.path;
+const CATS = C.option_categories || [];
+const fwHtml = list => { const g = byCat(list), a = o => link(BASE + o.path, tr(o.label));
+  return g.length < 2 ? `<ul>${list.map(o => `<li>${a(o)}</li>`).join('')}</ul>` : `<ul>${g.map(([c, os]) => `<li><strong>${esc(tr(c))}</strong>${K()} ${os.map(a).join(', ')}</li>`).join('')}</ul>`; };
+const byCat = list => CATS.map(c => [c, list.filter(o => (o.cat || 'general') === c.id)]).filter(([, os]) => os.length);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rx = p => new RegExp(p, 'i');
-const find = (pats, text) => pats.map(p => (text.match(rx(p)) || [])[0]).filter(Boolean).map(s => s.trim().toLowerCase());
-const uniq = a => [...new Set(a)].sort();
-const condOk = (conds, text, det) => !conds.length || conds.some(c => c[0] === '@' ? det.has(c.slice(1)) : rx(c).test(text));
-const SAMPLE = `Cahier des charges - application de gestion des contrats (exemple)
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
+};
+const I = {
+  fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
+    pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
+    route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
+    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export a échoué", pdfNA: 'Téléchargement indisponible ici', copiedNA: 'Téléchargement indisponible ici : contenu copié dans le presse-papiers', copytxt: 'Exporter la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
+    count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
+    deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
+    legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
+    guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
+    selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
+    foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
+    mdTitle: 'Instructions de livraison CAST', mdTable: '| Technologie | Route / plateforme | Options |', mdDetail: 'détail', mdComp: 'Compléments', mdGeneral: 'Principes généraux'},
+  en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
+    pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
+    route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
+    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here', copiedNA: 'Downloads are not available here: content copied to the clipboard', copytxt: 'Export the list', copied: 'Copied', refused: 'The browser refused to copy',
+    count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
+    deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
+    legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
+    guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
+    selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
+    foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
+    mdTitle: 'CAST source code delivery instructions', mdTable: '| Technology | Route / platform | Options |', mdDetail: 'details', mdComp: 'More details', mdGeneral: 'General principles'}
+};
+const SUPPORT = {fr: {'étendu': 'étendu', 'limité': 'limité'}, en: {'étendu': 'extended', 'limité': 'limited'}};
+const SAMPLE = {jee: {route: 'maven', opts: ['web', 'db', 'services', 'spring-boot', 'hibernate']}, typescript: {}, sql: {}, mainframe: {route: 'zos', opts: ['cics', 'db2', 'sched']}, mq: {}, shell: {}};
 
-Back-end Java 17 / Spring Boot, build Maven (pom parent + 12 modules), Hibernate/JPA.
-API REST (JAX-RS) et appels de services SOAP (WSDL fournis). Échanges via IBM MQ.
-Front-end Angular 16 en TypeScript, dépendances npm.
-Base Oracle 19c (PL/SQL, ~300 procédures stockées) et une base DB2.
-Batchs COBOL / JCL sur z/OS, transactions CICS, ordonnancement Control-M.
-Scripts ksh d'exploitation. Un ancien module Delphi.`;
+const T = id => C.technologies.find(t => t.id === id);
+const defRoute = t => (t.routes || []).find(r => r.default) || (t.routes || [])[0];
+const newSel = t => ({route: defRoute(t)?.id, opts: (t.options || []).filter(o => o.default).map(o => o.id)});
+const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel(T(id)), ...SAMPLE[id]}; return s; };
 
-let manual = {}; // id -> true (ajout) / false (retrait)
-let sources = [];
+let stored = null;
+try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
+let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: ''};
+if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)).map(([id, v]) => [id, {...v, opts: (v.opts || []).filter(o => (T(id).options || []).some(x => x.id === o))}]))};
+S.f = {}; S.open = {};
+const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc}));
 
-function analyse(text) {
-  const auto = {};
-  for (const t of C.technologies) { const h = find(t.keywords, text); if (h.length) auto[t.id] = uniq(h); }
-  const det = new Set(Object.keys(auto));
-  for (const [id, on] of Object.entries(manual)) on ? det.add(id) : det.delete(id);
-  const res = C.technologies.filter(t => det.has(t.id)).map(t => {
-    const routes = t.routes || [];
-    let chosen = routes.filter(r => r.keywords.length && find(r.keywords, text).length);
-    const matched = chosen.length > 0;
-    if (routes.length && !matched) chosen = routes.filter(r => r.default);
-    return {
-      t, evidence: auto[t.id] || ['ajout manuel'], manual: !auto[t.id],
-      packaging: (t.packaging || []).filter(p => condOk(p[1], text, det)).map(p => ({url: PACK + '#' + p[0], bullets: p[2]})),
-      routes: chosen.map(r => ({name: r.name, url: BASE + r.path, matched,
-        sections: r.sections.filter(s => condOk(s[2], text, det)).map(s => ({title: s[0], url: BASE + r.path + '#' + s[1]}))})),
-      frameworks: (t.frameworks || []).map(f => ({name: f[0], url: BASE + f[2], ev: uniq(find(f[1], text))})).filter(f => f.ev.length)
-    };
-  });
-  const nc = C.not_covered.map(([n, k]) => ({name: n, ev: uniq(find(k, text))})).filter(x => x.ev.length);
-  return {res, nc, auto};
-}
-
-function renderPicker(auto) {
-  const fams = {};
-  C.technologies.forEach(t => (fams[t.family] = fams[t.family] || []).push(t));
-  $('picker').innerHTML = Object.entries(fams).map(([f, ts]) => `<details class="fam" open><summary>${esc(f)}</summary><div class="chips">${
-    ts.map(t => { const on = t.id in manual ? manual[t.id] : !!auto[t.id];
-      return `<label class="chip ${auto[t.id] && on ? 'auto' : ''}"><input type="checkbox" id="pick-${t.id}" data-id="${t.id}" ${on ? 'checked' : ''}><span>${esc(t.name)}</span></label>`; }).join('')
-  }</div></details>`).join('');
-}
-
+const L = () => I[S.lang];
+const K = () => S.lang === 'fr' ? ' :' : ':';
+const Q = x => S.lang === 'fr' ? `« ${x} »` : `“${x}”`;
+const tr = x => x == null ? '' : typeof x === 'string' ? x : (x[S.lang] || x.fr);
 const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const condOk = (conds, sel) => !conds.length || conds.some(c =>
+  c[0] === '@' ? !!S.sel[c.slice(1)] : c[0] === '#' ? (sel.opts || []).includes(c.slice(1)) : c.startsWith('route:') ? sel.route === c.slice(6) : false);
 
-function renderOut({res, nc}) {
-  const text = $('spec').value.trim();
-  if (!res.length && !nc.length) {
-    $('out').innerHTML = `<div class="tech empty">${text ? 'Aucune technologie reconnue. Ajoutez-les à la main dans la liste.' : 'Collez des spécifications à gauche pour commencer.'}</div>` + principles();
-    return;
+function results() {
+  return C.technologies.filter(t => S.sel[t.id]).map(t => {
+    const sel = S.sel[t.id], route = (t.routes || []).find(r => r.id === sel.route);
+    return {t, sel, route,
+      packaging: (t.packaging || []).filter(p => condOk(p[1], sel)),
+      sections: route ? route.sections.filter(s => condOk(s[2], sel)) : [],
+      options: (t.options || []).filter(o => (sel.opts || []).includes(o.id))};
+  });
+}
+
+// ---------- Sélecteur ----------
+function renderPicker() {
+  const q = S.q.trim().toLowerCase(), l = L(), fams = {};
+  C.technologies.forEach(t => {
+    const hay = [tr(t.name), tr(t.family), ...(t.options || []).map(o => tr(o.label))].join(' ').toLowerCase();
+    if (!q || hay.includes(q) || S.sel[t.id]) (fams[tr(t.family)] = fams[tr(t.family)] || []).push(t);
+  });
+  const ncList = C.not_covered.filter(n => !q || n.toLowerCase().includes(q) || S.nc.includes(n));
+  $('picker').innerHTML = Object.entries(fams).map(([f, ts]) => {
+    const n = ts.filter(t => S.sel[t.id]).length;
+    return `<details class="fam" open><summary>${esc(f)}${n ? `<span class="n">${n}</span>` : ''}</summary>${ts.map(techRow).join('')}</details>`;
+  }).join('') + (ncList.length ? `<details class="fam" ${S.nc.length || q ? 'open' : ''}><summary>${esc(l.nc)}${S.nc.length ? `<span class="n">${S.nc.length}</span>` : ''}</summary>${
+    ncList.map((n, i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
+}
+const optBox = (t, o, sel) => `<label class="check"><input type="checkbox" id="o-${t.id}-${o.id}" data-t="${t.id}" data-opt="${o.id}" ${(sel.opts || []).includes(o.id) ? 'checked' : ''}><span>${esc(tr(o.label))}</span></label>`;
+const optGroups = (t, list, sel) => {
+  const g = CATS.map(c => [c, list.filter(o => (o.cat || 'general') === c.id)]).filter(([, os]) => os.length);
+  if (g.length < 2) return `<div class="opts">${list.map(o => optBox(t, o, sel)).join('')}</div>`;
+  return g.map(([c, os]) => `<div class="og"><div class="ogl">${esc(tr(c))} (${os.length})</div><div class="opts">${os.map(o => optBox(t, o, sel)).join('')}</div></div>`).join('');
+};
+const optMatch = (o, q) => tr(o.label).toLowerCase().includes(q);
+function techRow(t) {
+  const sel = S.sel[t.id], l = L(), q = S.q.trim().toLowerCase(), opts = t.options || [];
+  let cfg = '', hint = '';
+  if (!sel && q && !tr(t.name).toLowerCase().includes(q)) {
+    const m = opts.filter(o => optMatch(o, q)).slice(0, 6).map(o => tr(o.label));
+    if (m.length) hint = `<div class="small hint">${esc(l.contains)} ${esc(m.join(', '))}</div>`;
   }
+  if (sel && ((t.routes || []).length > 1 || opts.length)) {
+    const shown = opts.filter(o => o.main || sel.opts.includes(o.id)), rest = opts.filter(o => !shown.includes(o));
+    const f = (S.f[t.id] ?? q).trim().toLowerCase(), restShown = f ? rest.filter(o => optMatch(o, f)) : rest;
+    cfg = `<div class="cfg">` +
+      ((t.routes || []).length > 1 ? `<div class="lbl">${esc(l.route)}</div>` + t.routes.map(r =>
+        `<label class="check"><input type="radio" name="route-${t.id}" id="r-${t.id}-${r.id}" data-t="${t.id}" data-route="${r.id}" ${sel.route === r.id ? 'checked' : ''}><span>${esc(tr(r.name))}${r.support ? ` <span class="tag">${esc(l.support)} ${esc(SUPPORT[S.lang][r.support])}</span>` : ''}</span></label>`).join('') : '') +
+      (shown.length ? `<div class="lbl">${esc(l.options)}</div>${optGroups(t, shown, sel)}` : '') +
+      (rest.length ? `<details class="all" id="all-${t.id}" ${S.open[t.id] || S.f[t.id] || (f && restShown.length) ? 'open' : ''}><summary>${esc(l.allCovered(rest.length))}</summary>
+        <input type="search" class="optf" id="f-${t.id}" data-f="${t.id}" value="${esc(S.f[t.id] ?? '')}" placeholder="${esc(l.filterOpts)}" aria-label="${esc(l.filterOpts)}">
+        ${restShown.length ? optGroups(t, restShown, sel) : `<p class="small">${esc(l.noMatch)}</p>`}</details>` : '') +
+      `</div>`;
+  }
+  return `<div><label class="check"><input type="checkbox" id="t-${t.id}" data-tech="${t.id}" ${sel ? 'checked' : ''}><span>${esc(tr(t.name))}</span></label>${hint}${cfg}</div>`;
+}
+
+// ---------- Résultats ----------
+function principles() {
+  const l = L();
+  return `<details class="tech principles"><summary><h2 style="display:inline">${esc(l.principles)}</h2></summary>
+    <p class="small">${esc(l.source)}${K()} ${link(PACK, 'Step 1 - Package the source code')}</p>
+    <ol>${C.general_principles.map(([a, x]) => `<li>${esc(tr(x))} ${link(PACK + '#' + a, l.mdDetail)}</li>`).join('')}</ol></details>`;
+}
+function legacy(r) {
+  const l = L(), [sec, bullets] = r.t.legacy;
+  const body = `<ul>${bullets.map(b => `<li>${esc(tr(b))}</li>`).join('')}</ul><div class="small">${esc(l.ref)}${K()} ${link(LEG, tr(C.legacy_page.title))}, ${esc(l.section)} ${esc(Q(tr(sec)))}. ${esc(tr(C.legacy_page.note))}</div>`;
+  return r.packaging.length ? `<details class="more"><summary>${esc(l.legacyMore)}</summary>${body}</details>` : `<p class="small">${esc(l.legacyOnly)}</p>${body}`;
+}
+const selLine = r => [r.route && r.t.routes.length > 1 ? tr(r.route.name) : '', ...r.options.map(o => tr(o.label))].filter(Boolean).join(' · ');
+function renderOut() {
+  const l = L(), res = results();
+  if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles(); return; }
   $('out').innerHTML =
-    `<h2>${res.length} technologie${res.length > 1 ? 's' : ''} à livrer</h2>` +
-    `<nav class="summary" aria-label="Technologies détectées">${res.map(r => `<a href="#t-${r.t.id}">${esc(r.t.name)}<small>${esc(r.t.family)}</small></a>`).join('')}</nav>` +
-    (nc.length ? `<div class="tech warn"><h2>Sans analyseur dédié : à valider avec CAST</h2><ul>${nc.map(x => `<li>${esc(x.name)} <span class="ev">(trouvé : <b>${esc(x.ev.join(', '))}</b>)</span></li>`).join('')}</ul></div>` : '') +
+    `<h2>${esc(l.count(res.length))}</h2>` +
+    `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
+    (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
     principles() +
-    res.map(r => `<article class="tech" id="t-${r.t.id}">
-      <header><h2>${esc(r.t.name)}</h2><span class="tag">${esc(r.t.family)}</span></header>
-      <div class="ev">${r.manual ? 'Ajoutée à la main' : 'Trouvé : <b>' + esc(r.evidence.join(', ')) + '</b>'}</div>
-      <h3>À livrer</h3>
-      ${r.packaging.length ? r.packaging.map(p => `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><div class="small">Référence : ${link(p.url, 'Package the source code, section ' + p.url.split('#')[1])}</div>`).join('')
-        : `<p class="small">Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.</p>`}
-      ${r.routes.map(ro => `<div class="route"><h3>Guide de livraison : ${link(ro.url, ro.name)} ${ro.matched ? '' : '<span class="tag">route par défaut, à confirmer</span>'}</h3>
-        ${ro.sections.length ? `<ul>${ro.sections.map(s => `<li>${link(s.url, s.title)}</li>`).join('')}</ul>` : ''}</div>`).join('')}
-      <h3>Documentation</h3>
-      <ul>${r.t.docs.map(([k, title, p]) => `<li><span class="small">${esc(C.doc_types[k])} :</span> ${link(BASE + p, title)}</li>`).join('')}</ul>
-      ${r.frameworks.length ? `<h3>Frameworks détectés</h3><ul>${r.frameworks.map(f => `<li>${link(f.url, f.name)} <span class="ev">(${esc(f.ev.join(', '))})</span></li>`).join('')}</ul>` : ''}
+    res.map(r => `<article class="tech" id="card-${r.t.id}">
+      <header><h2>${esc(tr(r.t.name))}</h2><span class="tag">${esc(tr(r.t.family))}</span></header>
+      ${selLine(r) ? `<div class="ev">${esc(l.selected)}${K()} <b>${esc(selLine(r))}</b></div>` : ''}
+      ${r.t.versions ? `<div class="small">${esc(l.versions)}${K()} ${esc(r.t.versions.map(([a, b]) => a + K() + ' ' + b).join(' ; '))}</div>` : ''}
+      <h3>${esc(l.deliver)}</h3>
+      ${r.packaging.map(p => `<ul>${p[2].map(b => `<li>${esc(tr(b))}</li>`).join('')}</ul><div class="small">${esc(l.ref)}${K()} ${link(PACK + '#' + p[0], l.packSec + ' ' + p[0])}</div>`).join('')}
+      ${!r.packaging.length && !r.t.legacy ? `<p class="small">${esc(l.noPack)}</p>` : ''}
+      ${r.t.legacy ? legacy(r) : ''}
+      ${r.route ? `<div class="route"><h3>${esc(l.guide)}${K()} ${link(BASE + r.route.path, tr(r.route.name))} ${r.route.support ? `<span class="tag">${esc(l.support)} ${esc(SUPPORT[S.lang][r.route.support])}</span>` : ''}</h3>
+        ${r.route.note ? `<p class="small warnline">${esc(tr(r.route.note))}</p>` : ''}
+        <ul>${r.sections.map(s => `<li>${link(BASE + r.route.path + '#' + s[1], tr(s[0]))}</li>`).join('')}</ul></div>` : ''}
+      <h3>${esc(l.docs)}</h3>
+      <ul>${r.t.docs.map(([k, title, p]) => `<li><span class="small">${esc(tr(C.doc_types[k]))}${K()}</span> ${link(BASE + p, tr(title))}</li>`).join('')}</ul>
+      ${r.options.some(o => o.path) ? `<h3>${esc(l.fw)}</h3>${fwHtml(r.options.filter(o => o.path))}` : ''}
     </article>`).join('');
 }
 
-function principles() {
-  return `<details class="tech principles"><summary><h2 style="display:inline">Principes généraux (toutes technologies)</h2></summary>
-    <p class="small">Source : ${link(PACK, 'Step 1 - Package the source code')}</p>
-    <ol>${C.general_principles.map(([a, t]) => `<li>${esc(t)} ${link(PACK + '#' + a, 'détail')}</li>`).join('')}</ol></details>`;
-}
-
-function markdown({res, nc}) {
-  const o = ['# Instructions de livraison CAST', ''];
-  if (sources.length) o.push('Sources analysées : ' + sources.join(', '), '');
-  o.push('## Technologies à livrer', '', '| Technologie | Famille | Indices |', '|---|---|---|');
-  res.forEach(r => o.push(`| ${r.t.name} | ${r.t.family} | ${r.evidence.join(', ')} |`));
-  o.push('', '## Principes généraux', '', `Référence : [Step 1 - Package the source code](${PACK})`, '');
-  C.general_principles.forEach(([a, t]) => o.push(`- ${t} ([détail](${PACK}#${a}))`));
+function markdown() {
+  const l = L(), res = results(), o = ['# ' + l.mdTitle, ''];
+  o.push(l.mdTable, '|---|---|---|');
+  res.forEach(r => o.push(`| ${tr(r.t.name)} | ${r.route ? tr(r.route.name) : ''} | ${r.options.map(x => tr(x.label)).join(', ')} |`));
+  o.push('', '## ' + l.mdGeneral, '', `${l.ref}${K()} [Step 1 - Package the source code](${PACK})`, '');
+  C.general_principles.forEach(([a, x]) => o.push(`- ${tr(x)} ([${l.mdDetail}](${PACK}#${a}))`));
   res.forEach(r => {
-    o.push('', `## ${r.t.name}`, '');
-    if (r.packaging.length) { o.push('**À livrer :**', ''); r.packaging.forEach(p => { p.bullets.forEach(b => o.push('- ' + b)); o.push('- Référence : ' + p.url); }); o.push(''); }
-    else o.push('**À livrer :** pas de section dédiée ; suivre les principes généraux et la documentation ci-dessous.', '');
-    r.routes.forEach(ro => { o.push(`**Guide de livraison : [${ro.name}](${ro.url})**${ro.matched ? '' : ' (route par défaut, à confirmer)'}`, ''); ro.sections.forEach(s => o.push(`- [${s.title}](${s.url})`)); o.push(''); });
-    o.push('**Documentation :**', '');
-    r.t.docs.forEach(([k, title, p]) => o.push(`- ${C.doc_types[k]} : [${title}](${BASE + p})`));
-    if (r.frameworks.length) { o.push('', '**Frameworks détectés :**', ''); r.frameworks.forEach(f => o.push(`- [${f.name}](${f.url}) (${f.ev.join(', ')})`)); }
+    o.push('', '## ' + tr(r.t.name), '');
+    if (r.t.versions) o.push(`_${l.versions}${K()} ${r.t.versions.map(([a, b]) => a + K() + ' ' + b).join(' ; ')}_`, '');
+    if (r.packaging.length) { o.push(`**${l.deliver}${K()}**`, ''); r.packaging.forEach(p => { p[2].forEach(b => o.push('- ' + tr(b))); o.push(`- ${l.ref}${K()} ${PACK}#${p[0]}`); }); o.push(''); }
+    else if (!r.t.legacy) o.push(`**${l.deliver}${K()}** ${l.noPack}`, '');
+    if (r.t.legacy) { o.push(`**${r.packaging.length ? l.mdComp : l.deliver} (2022, ${l.section} ${Q(tr(r.t.legacy[0]))})${K()}**`, ''); r.t.legacy[1].forEach(b => o.push('- ' + tr(b))); o.push(`- ${l.ref}${K()} [${tr(C.legacy_page.title)}](${LEG})`, ''); }
+    if (r.route) {
+      o.push(`**${l.guide}${K()} [${tr(r.route.name)}](${BASE + r.route.path})**${r.route.support ? ` (${l.support} ${SUPPORT[S.lang][r.route.support]})` : ''}`, '');
+      if (r.route.note) o.push('> ' + tr(r.route.note), '');
+      r.sections.forEach(s => o.push(`- [${tr(s[0])}](${BASE + r.route.path}#${s[1]})`)); o.push('');
+    }
+    o.push(`**${l.docs}${K()}**`, '');
+    r.t.docs.forEach(([k, title, p]) => o.push(`- ${tr(C.doc_types[k])}${K()} [${tr(title)}](${BASE + p})`));
+    const fw = r.options.filter(x => x.path);
+    if (fw.length) { o.push('', `**${l.fw}${K()}**`, ''); const g = byCat(fw), mdl = x => `[${tr(x.label)}](${BASE + x.path})`;
+      if (g.length < 2) fw.forEach(x => o.push('- ' + mdl(x))); else g.forEach(([c, os]) => o.push(`- ${tr(c)}${K()} ${os.map(mdl).join(', ')}`)); }
   });
-  if (nc.length) { o.push('', '## Sans analyseur dédié (à valider avec CAST)', ''); nc.forEach(x => o.push(`- ${x.name} (${x.ev.join(', ')})`)); }
+  if (S.nc.length) { o.push('', '## ' + l.nc, ''); S.nc.forEach(n => o.push('- ' + n)); }
   return o.join('\n') + '\n';
 }
 
-let last;
-function run() { last = analyse($('spec').value); renderPicker(last.auto); renderOut(last); }
+// ---------- Textes fixes, langue, thème ----------
+function renderStatic() {
+  const l = L();
+  document.documentElement.lang = S.lang;
+  document.title = l.title;
+  $('t-title').textContent = l.title;
+  $('t-lead').textContent = l.lead; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
+  $('none').textContent = l.none; $('sample').textContent = l.sample;
+  $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
+  $('t-foot').innerHTML = l.foot;
+  document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
+  const dark = isDark();
+  $('themes').setAttribute('aria-label', l.themeLabel); $('themes').setAttribute('aria-checked', dark);
+  $('themeTxt').textContent = dark ? l.themeOn : l.themeOff;
+}
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (document.documentElement.dataset.mode || document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+function toggleTheme() {
+  const k = isDark() ? 'light' : 'dark';
+  store.set('castdg.theme', k); document.documentElement.dataset.mode = k;
+  renderStatic();
+}
+mq.addEventListener?.('change', () => renderStatic());
+const themeObs = new MutationObserver(() => renderStatic());
+themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 
+function render() { renderPicker(); renderOut(); save(); }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
-async function copy(s, m) { try { await navigator.clipboard.writeText(s); toast(m); } catch { toast('Copie refusée par le navigateur'); } }
-
-// Lecture des fichiers : texte brut, ou Office (zip) décompressé dans le navigateur
-async function unzipXml(buf) {
-  const v = new DataView(buf), u8 = new Uint8Array(buf), out = [];
-  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
-  if (e < 0) throw new Error('zip');
-  let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true);
-  for (let i = 0; i < n; i++) {
-    const meth = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
-    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
-    if (!/^(word\/(document|header\d*|footer\d*|comments)|xl\/(sharedStrings|worksheets\/sheet\d+)|ppt\/slides\/slide\d+)\.xml$/.test(name)) continue;
-    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), data = u8.subarray(start, start + csize);
-    const raw = meth === 0 ? data : new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-    const xml = new TextDecoder().decode(raw).replace(/<\/(w:p|a:p|si|row)>/g, '\n').replace(/<[^>]+>/g, ' ');
-    const d = document.createElement('textarea'); d.innerHTML = xml; out.push(d.value);
+// ---------- Export PDF (jsPDF, texte sélectionnable et liens cliquables) ----------
+const dlP = self.claude?.use ? self.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+let jsp = null;
+const loadPdf = () => jsp || (jsp = new Promise((ok, ko) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { jsp = null; ko(new Error('jsPDF')); };
+  document.head.appendChild(s);
+}));
+const pdfSafe = s => s.replace(/→/g, '->').replace(/≥/g, '>=').replace(/[\u202f\u2009]/g, ' ').replace(/[^\x00-\xff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/g, '?');
+function inline(s) {
+  const out = [], re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s)]+)/g;
+  let i = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > i) out.push({t: s.slice(i, m.index)});
+    if (m[1] != null) out.push(...inline(m[1]).map(x => ({...x, b: true})));
+    else if (m[2]) out.push({t: m[2], u: m[3]}); else out.push({t: m[4], u: m[4]});
+    i = re.lastIndex;
   }
-  return out.join('\n');
+  if (i < s.length) out.push({t: s.slice(i)});
+  return out;
 }
-async function readFiles(files) {
-  const parts = [];
-  for (const f of files) {
-    try {
-      const t = /\.(docx|xlsx|pptx)$/i.test(f.name) ? await unzipXml(await f.arrayBuffer()) : await f.text();
-      parts.push(`--- ${f.name} ---\n` + t.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n'));
-      sources.push(f.name);
-    } catch { toast('Impossible de lire ' + f.name); }
+function buildPdf(JsPDF, md) {
+  const doc = new JsPDF({unit: 'pt', format: 'a4'}), M = 48, PW = 595.28, PH = 841.89, W = PW - 2 * M;
+  const INK = [26, 24, 23], MUTE = [91, 83, 80], TEAL = [13, 118, 128], CLARET = [153, 15, 61], LINE = [233, 199, 189];
+  let y = M;
+  const need = h => { if (y + h > PH - M) { doc.addPage(); y = M; } };
+  const font = (b, i) => doc.setFont('helvetica', b && i ? 'bolditalic' : b ? 'bold' : i ? 'italic' : 'normal');
+  const flow = (segs, x, w, size, o = {}) => {
+    const lh = size * 1.4; let cx = x; need(lh); doc.setFontSize(size);
+    const draw = (t, wd) => {
+      doc.setTextColor(...(wd.u ? TEAL : o.color || INK));
+      if (wd.u) doc.textWithLink(t, cx, y + size, {url: wd.u}); else doc.text(t, cx, y + size);
+    };
+    const nl = () => { cx = x; y += lh; need(lh); };
+    let sp = false;
+    segs.forEach(sg => pdfSafe(sg.t).split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      font(sg.b || o.b, o.i);
+      if (/^\s+$/.test(t)) { sp = true; return; }
+      let tw = doc.getTextWidth(t);
+      if (sp && cx > x) {
+        const sw = doc.getTextWidth(' ');
+        if (cx + sw + tw > x + w) nl(); else { t = ' ' + t; tw += sw; }
+      } else if (cx + tw > x + w && cx > x) nl();
+      sp = false;
+      while (tw > w) {
+        let n = t.length; while (n > 1 && doc.getTextWidth(t.slice(0, n)) > w) n--;
+        draw(t.slice(0, n), sg); nl(); t = t.slice(n); tw = doc.getTextWidth(t);
+      }
+      draw(t, sg); cx += tw;
+    }));
+    y += lh;
+  };
+  const table = rows => {
+    const cw = [0.36, 0.2, 0.44].map(f => f * W), pad = 4, size = 8.5, lh = size * 1.3;
+    rows.forEach((r, ri) => {
+      font(ri === 0, false); doc.setFontSize(size);
+      const cells = r.map((c, i) => doc.splitTextToSize(pdfSafe(c), cw[i] - 2 * pad));
+      const h = Math.max(1, ...cells.map(c => c.length)) * lh + 2 * pad;
+      need(h);
+      if (ri === 0) { doc.setFillColor(...LINE); doc.rect(M, y, W, h, 'F'); }
+      doc.setDrawColor(...LINE); doc.line(M, y + h, M + W, y + h);
+      let x = M; doc.setTextColor(...INK);
+      cells.forEach((c, i) => { doc.text(c, x + pad, y + pad + size); x += cw[i]; });
+      y += h;
+    });
+    y += 6;
+  };
+  const lines = md.split('\n');
+  for (let k = 0; k < lines.length; k++) {
+    const s = lines[k];
+    if (s.startsWith('|')) {
+      const rows = [];
+      for (; k < lines.length && lines[k].startsWith('|'); k++) if (!/^\|[-| ]+\|$/.test(lines[k])) rows.push(lines[k].slice(1, -1).split(' | ').map(c => c.trim()));
+      k--; table(rows); continue;
+    }
+    if (s.startsWith('# ')) {
+      flow([{t: s.slice(2)}], M, W, 20, {b: true, color: CLARET});
+      flow([{t: `${L().pdfDate} ${new Date().toLocaleDateString(S.lang === 'fr' ? 'fr-FR' : 'en-GB')} · `}, {t: 'doc.castsoftware.com', u: BASE}], M, W, 9, {color: MUTE});
+      y += 6;
+    } else if (s.startsWith('## ')) {
+      y += 10; need(60);
+      flow([{t: s.slice(3)}], M, W, 14, {b: true, color: TEAL});
+      doc.setDrawColor(...TEAL); doc.setLineWidth(0.8); doc.line(M, y, M + W, y); doc.setLineWidth(0.2); y += 6;
+    } else if (s.startsWith('- ')) {
+      need(14); doc.setFontSize(10); doc.setTextColor(...CLARET); font(true); doc.text('•', M + 2, y + 10);
+      flow(inline(s.slice(2)), M + 14, W - 14, 10);
+    } else if (s.startsWith('> ')) flow(inline(s.slice(2)), M + 10, W - 10, 9.5, {i: true, color: MUTE});
+    else if (/^_.*_$/.test(s)) flow(inline(s.slice(1, -1)), M, W, 9, {i: true, color: MUTE});
+    else if (!s.trim()) y += 4;
+    else flow(inline(s), M, W, 10);
   }
-  if (parts.length) { $('spec').value = ($('spec').value.trim() ? $('spec').value + '\n\n' : '') + parts.join('\n\n'); }
-  $('srcinfo').textContent = sources.length ? 'Fichiers lus : ' + sources.join(', ') : '';
-  run();
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i); font(false); doc.setFontSize(8); doc.setTextColor(...MUTE);
+    doc.text(pdfSafe(L().mdTitle), M, PH - 24); doc.text(`${i} / ${n}`, PW - M, PH - 24, {align: 'right'});
+  }
+  return doc.output('blob');
 }
+const fileName = (ext, list) => { const d = new Date(), pad = x => String(x).padStart(2, '0'); return `${list ? (S.lang === 'fr' ? 'technologies-cast' : 'cast-technologies') : S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
+// Renvoie false si le téléchargement est impossible dans cette vue (le texte est alors copié par l'appelant).
+async function saveFile(name, blob) {
+  const dl = await dlP;
+  if (dl) {
+    try { await dl.save({filename: name, data: blob}); }
+    catch (e) {
+      if (e?.code === 'declined') return true;
+      if (['host_unavailable', 'unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e?.code)) return false;
+      throw e;
+    }
+  } else if (!self.claude) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  } else return false;
+  return true;
+}
+async function exportPdf() {
+  const b = $('pdf'), l = L();
+  b.disabled = true; b.textContent = l.pdfWait;
+  try { if (!(await saveFile(fileName('pdf'), buildPdf(await loadPdf(), markdown())))) toast(l.pdfNA); }
+  catch { toast(l.pdfFail); }
+  finally { b.disabled = false; b.textContent = l.pdf; }
+}
+async function exportText(txt, ext, list) {
+  try { if (!(await saveFile(fileName(ext, list), new Blob([txt], {type: 'text/plain'})))) copy(txt, L().copiedNA); } catch { toast(L().pdfFail); }
+}
+const exportMd = () => exportText(markdown(), 'md');
+async function copy(s, msg) { try { await navigator.clipboard.writeText(s); toast(msg || L().copied); } catch { toast(L().refused); } }
 
-let tm;
-$('spec').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 250); });
-$('file').addEventListener('change', e => { readFiles([...e.target.files]); e.target.value = ''; });
-const dz = $('drop');
-['dragenter', 'dragover'].forEach(x => dz.addEventListener(x, e => { e.preventDefault(); dz.classList.add('on'); }));
-['dragleave', 'drop'].forEach(x => dz.addEventListener(x, () => dz.classList.remove('on')));
-dz.addEventListener('drop', e => { e.preventDefault(); readFiles([...e.dataTransfer.files]); });
-$('clear').addEventListener('click', () => { $('spec').value = ''; manual = {}; sources = []; $('srcinfo').textContent = ''; run(); });
-$('sample').addEventListener('click', () => { $('spec').value = SAMPLE; manual = {}; sources = []; $('srcinfo').textContent = 'Exemple fictif'; run(); });
-$('picker').addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; manual[id] = e.target.checked; if (!!last.auto[id] === e.target.checked) delete manual[id]; run(); });
-$('copymd').addEventListener('click', () => copy(markdown(last), 'Markdown copié'));
-$('copytxt').addEventListener('click', () => copy(last.res.map(r => '- ' + r.t.name).join('\n'), 'Liste copiée'));
+// ---------- Événements ----------
+$('picker').addEventListener('change', e => {
+  const x = e.target, d = x.dataset;
+  if (d.f) return;
+  if (d.tech) { if (x.checked) S.sel[d.tech] = newSel(T(d.tech)); else delete S.sel[d.tech]; }
+  else if (d.route) S.sel[d.t].route = d.route;
+  else if (d.opt) { const o = S.sel[d.t].opts; x.checked ? o.push(d.opt) : o.splice(o.indexOf(d.opt), 1); }
+  else if (d.nc) { x.checked ? S.nc.push(d.nc) : S.nc.splice(S.nc.indexOf(d.nc), 1); }
+  const id = x.id; render(); $(id)?.focus();
+});
+$('q').addEventListener('input', e => { S.q = e.target.value; S.f = {}; renderPicker(); });
+$('picker').addEventListener('input', e => {
+  const id = e.target.dataset.f; if (!id) return;
+  S.f[id] = e.target.value; const pos = e.target.selectionStart; renderPicker();
+  const el = $('f-' + id); el.focus(); el.setSelectionRange(pos, pos);
+});
+$('picker').addEventListener('toggle', e => { if (e.target.classList?.contains('all')) S.open[e.target.id.slice(4)] = e.target.open; }, true);
+$('none').addEventListener('click', () => { S.sel = {}; S.nc = []; render(); });
+$('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi / Pascal']; render(); });
+$('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
+$('themes').addEventListener('click', toggleTheme);
+$('copymd').addEventListener('click', exportMd);
+$('pdf').addEventListener('click', exportPdf);
+const listText = () => (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
+$('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true));
 
 const h = self.claude?.hot;
-h?.snapshot(() => ({spec: $('spec').value, manual, sources}));
-const start = d => { if (d && d.spec != null) { $('spec').value = d.spec; manual = d.manual || {}; sources = d.sources || []; } else if (!$('spec').value) { $('spec').value = SAMPLE; $('srcinfo').textContent = 'Exemple fictif : remplacez-le par les spécifications du client'; } run(); };
-h?.ready ? h.ready(start) : start(h?.data);
+h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q}));
+const start = d => {
+  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: d.nc || [], q: d.q || ''}; $('q').value = d.q || ''; }
+  else if (!stored) { S.sel = sample(); }
+  renderStatic(); render();
+};
+if (h?.ready) h.ready(start); else start(h?.data);
 }
 </script>
 </body>
