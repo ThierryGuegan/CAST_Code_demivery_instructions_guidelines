@@ -114,28 +114,6 @@
         "fr": "Langages objet",
         "en": "Object-oriented languages"
       },
-      "keywords": [
-        "\\bjava\\b",
-        "\\bj2ee\\b",
-        "\\bjee\\b",
-        "jakarta ee",
-        "\\bjdk\\b",
-        "\\bjre\\b",
-        "spring",
-        "\\bmaven\\b",
-        "\\bgradle\\b",
-        "\\bjsp\\b",
-        "servlet",
-        "tomcat",
-        "websphere",
-        "weblogic",
-        "jboss",
-        "wildfly",
-        "\\bpom\\.xml\\b",
-        "\\.jar\\b",
-        "\\.war\\b",
-        "\\.ear\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -169,10 +147,6 @@
           "id": "maven",
           "name": "Maven",
           "path": "/technologies/jee/expected-input/maven/",
-          "keywords": [
-            "maven",
-            "pom\\.xml"
-          ],
           "sections": [
             [
               {
@@ -274,9 +248,6 @@
           "id": "gradle",
           "name": "Gradle",
           "path": "/technologies/jee/expected-input/gradle/",
-          "keywords": [
-            "gradle"
-          ],
           "sections": [
             [
               {
@@ -381,13 +352,6 @@
             "en": "Ant, Eclipse, NetBeans or no build"
           },
           "path": "/technologies/jee/expected-input/other-builds/",
-          "keywords": [
-            "\\bant\\b",
-            "build\\.xml",
-            "eclipse",
-            "netbeans",
-            "manifest\\.mf"
-          ],
           "default": true,
           "sections": [
             [
@@ -493,225 +457,125 @@
           "label": {
             "fr": "Interface web (JSP, JSF, HTML/JS)",
             "en": "Web UI (JSP, JSF, HTML/JS)"
-          },
-          "keywords": [
-            "\\bjsp\\b",
-            "\\bjsf\\b",
-            "html",
-            "javascript"
-          ]
+          }
         },
         {
           "id": "db",
           "label": {
             "fr": "Accès base de données (JDBC, JPA…)",
             "en": "Database access (JDBC, JPA…)"
-          },
-          "keywords": [
-            "jdbc",
-            "\\bjpa\\b"
-          ]
+          }
         },
         {
           "id": "services",
           "label": {
             "fr": "Services et messaging (REST, SOAP, JMS…)",
             "en": "Services and messaging (REST, SOAP, JMS…)"
-          },
-          "keywords": [
-            "\\brest\\b",
-            "soap",
-            "wsdl",
-            "\\bjms\\b",
-            "kafka",
-            "\\bmq\\b",
-            "grpc"
-          ]
+          }
         },
         {
           "id": "spring-mvc-spring-boot",
           "label": "Spring MVC / Spring Boot",
-          "keywords": [
-            "spring mvc",
-            "spring boot",
-            "spring web"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.springmvc/"
         },
         {
           "id": "spring-data",
           "label": "Spring Data",
-          "keywords": [
-            "spring data",
-            "\\bjpa\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
         },
         {
           "id": "spring-batch",
           "label": "Spring Batch",
-          "keywords": [
-            "spring batch"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.springbatch/"
         },
         {
           "id": "spring-security",
           "label": "Spring Security",
-          "keywords": [
-            "spring security"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.springsecurity/"
         },
         {
           "id": "hibernate",
           "label": "Hibernate",
-          "keywords": [
-            "hibernate"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
         },
         {
           "id": "mybatis-ibatis",
           "label": "MyBatis / iBatis",
-          "keywords": [
-            "mybatis",
-            "ibatis"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.ibatis/"
         },
         {
           "id": "struts",
           "label": "Struts",
-          "keywords": [
-            "struts"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.struts/"
         },
         {
           "id": "ejb",
           "label": "EJB",
-          "keywords": [
-            "\\bejb\\b",
-            "enterprise java ?beans"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.ejb/"
         },
         {
           "id": "jax-rs-rest",
           "label": "JAX-RS (REST)",
-          "keywords": [
-            "jax-?rs",
-            "jersey",
-            "resteasy"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.jaxrs/"
         },
         {
           "id": "jax-ws-soap",
           "label": "JAX-WS (SOAP)",
-          "keywords": [
-            "jax-?ws",
-            "apache cxf",
-            "axis2?"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
         },
         {
           "id": "apache-camel",
           "label": "Apache Camel",
-          "keywords": [
-            "apache camel",
-            "\\bcamel\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.camel/"
         },
         {
           "id": "jms-kafka-rabbitmq-java",
           "label": "JMS / Kafka / RabbitMQ (Java)",
-          "keywords": [
-            "\\bjms\\b",
-            "kafka",
-            "rabbitmq",
-            "activemq",
-            "ibm mq",
-            "websphere mq"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
         },
         {
           "id": "gwt",
           "label": "GWT",
-          "keywords": [
-            "\\bgwt\\b",
-            "google web toolkit"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.gwt/"
         },
         {
           "id": "vaadin",
           "label": "Vaadin",
-          "keywords": [
-            "vaadin"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.vaadin/"
         },
         {
           "id": "swing",
           "label": "Swing",
-          "keywords": [
-            "\\bswing\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.swing/"
         },
         {
           "id": "thymeleaf",
           "label": "Thymeleaf",
-          "keywords": [
-            "thymeleaf"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.java.thymeleaf/"
         },
         {
           "id": "freemarker-velocity",
           "label": "Freemarker / Velocity",
-          "keywords": [
-            "freemarker",
-            "velocity"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/"
         },
         {
           "id": "jooq",
           "label": "jOOQ",
-          "keywords": [
-            "\\bjooq\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.jooq/"
         },
         {
           "id": "birt",
           "label": "BIRT",
-          "keywords": [
-            "\\bbirt\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.birt/"
         },
         {
           "id": "sap-hybris",
           "label": "SAP Hybris",
-          "keywords": [
-            "hybris",
-            "sap commerce"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.sap.hybris/"
         },
         {
           "id": "grpc-java",
           "label": "gRPC (Java)",
-          "keywords": [
-            "\\bgrpc\\b"
-          ],
           "path": "/technologies/jee/extensions/com.castsoftware.grpcjava/"
         }
       ],
@@ -755,10 +619,6 @@
         "fr": "Langages objet",
         "en": "Object-oriented languages"
       },
-      "keywords": [
-        "kotlin",
-        "\\.kt\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -797,22 +657,6 @@
         "fr": "Langages objet",
         "en": "Object-oriented languages"
       },
-      "keywords": [
-        "\\.net\\b",
-        "dotnet",
-        "c#",
-        "csharp",
-        "vb\\.net",
-        "asp\\.net",
-        "\\.net core",
-        "blazor",
-        "razor",
-        "\\.csproj",
-        "\\.sln\\b",
-        "nuget",
-        "visual studio",
-        "\\biis\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -842,125 +686,76 @@
         {
           "id": "entity-framework",
           "label": "Entity Framework",
-          "keywords": [
-            "entity ?framework",
-            "\\bef core\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.entity/"
         },
         {
           "id": "nhibernate",
           "label": "NHibernate",
-          "keywords": [
-            "nhibernate"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nhibernate/"
         },
         {
           "id": "dapper",
           "label": "Dapper",
-          "keywords": [
-            "\\bdapper\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
         },
         {
           "id": "ado-net",
           "label": "ADO.NET",
-          "keywords": [
-            "ado\\.net"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
         },
         {
           "id": "wcf",
           "label": "WCF",
-          "keywords": [
-            "\\bwcf\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.wcf/"
         },
         {
           "id": "wpf",
           "label": "WPF",
-          "keywords": [
-            "\\bwpf\\b",
-            "\\bxaml\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.wpf/"
         },
         {
           "id": "silverlight",
           "label": "Silverlight",
-          "keywords": [
-            "silverlight"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.silverlight/"
         },
         {
           "id": "asp-net-web-mvc-web-api",
           "label": "ASP.NET Web / MVC / Web API",
-          "keywords": [
-            "asp\\.net (mvc|core|web ?api)",
-            "web ?api"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/"
         },
         {
           "id": "kafka-net",
           "label": "Kafka (.NET)",
-          "keywords": [
-            "kafka"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.kafka/"
         },
         {
           "id": "rabbitmq-net",
           "label": "RabbitMQ (.NET)",
-          "keywords": [
-            "rabbitmq"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
         },
         {
           "id": "ibm-mq-net",
           "label": "IBM MQ (.NET)",
-          "keywords": [
-            "ibm mq",
-            "websphere mq"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ibmmq/"
         },
         {
           "id": "msmq",
           "label": "MSMQ",
-          "keywords": [
-            "\\bmsmq\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/"
         },
         {
           "id": "grpc-net",
           "label": "gRPC (.NET)",
-          "keywords": [
-            "\\bgrpc\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.grpc/"
         },
         {
           "id": "odata",
           "label": "OData",
-          "keywords": [
-            "\\bodata\\b"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/"
         },
         {
           "id": "mediatr",
           "label": "MediatR",
-          "keywords": [
-            "mediatr"
-          ],
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.mediatr/"
         }
       ],
@@ -1021,19 +816,6 @@
         "fr": "Langages objet",
         "en": "Object-oriented languages"
       },
-      "keywords": [
-        "c\\+\\+",
-        "\\bc/c\\+\\+",
-        "\\bcpp\\b",
-        "langage c\\b",
-        "ansi c\\b",
-        "\\bc ansi\\b",
-        "pro\\*c",
-        "visual c\\+\\+",
-        "cmake",
-        "makefile",
-        "\\.vcxproj"
-      ],
       "docs": [
         [
           "livraison",
@@ -1110,38 +892,6 @@
       "id": "mainframe",
       "name": "Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)",
       "family": "Mainframe & Midrange",
-      "keywords": [
-        "cobol",
-        "\\bjcl\\b",
-        "\\bcics\\b",
-        "\\bims\\b",
-        "z/os",
-        "\\bzos\\b",
-        "\\bmvs\\b",
-        "os/390",
-        "mainframe",
-        "copybook",
-        "\\bpds\\b",
-        "pl/?1\\b",
-        "pl/i\\b",
-        "assembl(er|eur) (z/os|ibm|mainframe)",
-        "\\bhlasm\\b",
-        "easytrieve",
-        "\\brexx\\b",
-        "\\bclist\\b",
-        "\\bvsam\\b",
-        "micro ?focus",
-        "visual cobol",
-        "acucobol",
-        "gnucobol",
-        "cobol-it",
-        "iscobol",
-        "netcobol",
-        "rm/?cobol",
-        "\\bgcos\\b",
-        "unix system services",
-        "\\begl\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -1175,16 +925,6 @@
           "id": "zos",
           "name": "IBM z/OS",
           "path": "/technologies/mainframe/expected-input/zos/",
-          "keywords": [
-            "z/os",
-            "\\bzos\\b",
-            "\\bcics\\b",
-            "\\bims\\b",
-            "\\btso\\b",
-            "\\bispf\\b",
-            "endevor",
-            "changeman"
-          ],
           "support": "étendu",
           "default": true,
           "sections": [
@@ -1373,10 +1113,6 @@
           "id": "mvs-os390",
           "name": "MVS / OS/390",
           "path": "/technologies/mainframe/expected-input/mvs-os390/",
-          "keywords": [
-            "\\bmvs\\b",
-            "os/390"
-          ],
           "support": "étendu",
           "sections": [
             [
@@ -1534,12 +1270,6 @@
           "id": "visual-cobol",
           "name": "Micro Focus Visual COBOL",
           "path": "/technologies/mainframe/expected-input/visual-cobol/",
-          "keywords": [
-            "micro ?focus",
-            "visual cobol",
-            "net express",
-            "server express"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -1649,9 +1379,6 @@
           "id": "acucobol-gt",
           "name": "ACUCOBOL-GT",
           "path": "/technologies/mainframe/expected-input/acucobol-gt/",
-          "keywords": [
-            "acucobol"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -1769,10 +1496,6 @@
           "id": "gnucobol",
           "name": "GnuCOBOL",
           "path": "/technologies/mainframe/expected-input/gnucobol/",
-          "keywords": [
-            "gnucobol",
-            "open ?cobol"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -1882,9 +1605,6 @@
           "id": "cobol-it",
           "name": "COBOL-IT",
           "path": "/technologies/mainframe/expected-input/cobol-it/",
-          "keywords": [
-            "cobol-it"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -1994,9 +1714,6 @@
           "id": "iscobol",
           "name": "isCOBOL",
           "path": "/technologies/mainframe/expected-input/iscobol/",
-          "keywords": [
-            "iscobol"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -2114,10 +1831,6 @@
           "id": "netcobol",
           "name": "NetCOBOL",
           "path": "/technologies/mainframe/expected-input/netcobol/",
-          "keywords": [
-            "netcobol",
-            "fujitsu"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -2235,9 +1948,6 @@
           "id": "rm-cobol",
           "name": "RM/COBOL",
           "path": "/technologies/mainframe/expected-input/rm-cobol/",
-          "keywords": [
-            "rm/?cobol"
-          ],
           "support": "limité",
           "note": {
             "fr": "Support limité : qualifier un échantillon représentatif, les options de compilation et les dépendances d'exécution avant d'accepter la livraison complète.",
@@ -2356,17 +2066,11 @@
         {
           "id": "cics",
           "label": "CICS",
-          "keywords": [
-            "\\bcics\\b"
-          ],
           "default": true
         },
         {
           "id": "ims",
           "label": "IMS (DB, TM/DC, MFS)",
-          "keywords": [
-            "\\bims\\b"
-          ],
           "path": "/technologies/mainframe/ims-dc/"
         },
         {
@@ -2375,9 +2079,6 @@
             "fr": "Db2 / base SQL",
             "en": "Db2 / SQL database"
           },
-          "keywords": [
-            "db2"
-          ],
           "default": true
         },
         {
@@ -2385,48 +2086,28 @@
           "label": {
             "fr": "VSAM, fichiers séquentiels, GDG",
             "en": "VSAM, sequential datasets, GDGs"
-          },
-          "keywords": [
-            "vsam",
-            "\\bgdg"
-          ]
+          }
         },
         {
           "id": "otherdb",
           "label": {
             "fr": "Autres bases (IDMS, Datacom, Adabas…)",
             "en": "Other databases (IDMS, Datacom, Adabas…)"
-          },
-          "keywords": [
-            "idms",
-            "datacom",
-            "adabas"
-          ]
+          }
         },
         {
           "id": "pli",
           "label": "PL/I",
-          "keywords": [
-            "pl/?1\\b",
-            "pl/i\\b"
-          ],
           "path": "/technologies/mainframe/extensions/com.castsoftware.pl1/"
         },
         {
           "id": "asm",
           "label": "Assembler / HLASM",
-          "keywords": [
-            "assembl",
-            "hlasm"
-          ],
           "path": "/technologies/mainframe/extensions/com.castsoftware.asmzos/"
         },
         {
           "id": "easytrieve",
           "label": "Easytrieve",
-          "keywords": [
-            "easytrieve"
-          ],
           "path": "/technologies/mainframe/extensions/com.castsoftware.easytrieve/"
         },
         {
@@ -2435,28 +2116,15 @@
             "fr": "REXX et CLIST",
             "en": "REXX and CLIST"
           },
-          "keywords": [
-            "\\brexx\\b",
-            "\\bclist\\b"
-          ],
           "path": "/technologies/mainframe/extensions/com.castsoftware.rexx/"
         },
         {
           "id": "reporting",
-          "label": "Natural, SAS, FOCUS, NOMAD",
-          "keywords": [
-            "natural",
-            "\\bsas\\b",
-            "webfocus",
-            "nomad"
-          ]
+          "label": "Natural, SAS, FOCUS, NOMAD"
         },
         {
           "id": "egl",
           "label": "EGL",
-          "keywords": [
-            "\\begl\\b"
-          ],
           "path": "/technologies/mainframe/extensions/com.castsoftware.egl/"
         },
         {
@@ -2464,46 +2132,25 @@
           "label": {
             "fr": "Scripts shell, batch, PowerShell, USS",
             "en": "Shell, batch, PowerShell, USS scripts"
-          },
-          "keywords": [
-            "shell",
-            "\\bksh\\b",
-            "bash",
-            "powershell",
-            "\\buss\\b"
-          ]
+          }
         },
         {
           "id": "mq",
-          "label": "MQ / messaging",
-          "keywords": [
-            "\\bmq\\b",
-            "mqseries"
-          ]
+          "label": "MQ / messaging"
         },
         {
           "id": "sched",
           "label": {
             "fr": "Ordonnanceur (Control-M, TWS, $Universe…)",
             "en": "Scheduler (Control-M, TWS, $Universe…)"
-          },
-          "keywords": [
-            "ordonnanc",
-            "scheduler",
-            "control-?m",
-            "\\btws\\b",
-            "\\$universe"
-          ]
+          }
         },
         {
           "id": "pds",
           "label": {
             "fr": "Livraison par PDS dump",
             "en": "Delivery as PDS dumps"
-          },
-          "keywords": [
-            "\\bpds\\b"
-          ]
+          }
         }
       ],
       "packaging": [
@@ -2577,18 +2224,6 @@
       "id": "midrange",
       "name": "IBM i (AS/400) : RPG, CL, DDS",
       "family": "Mainframe & Midrange",
-      "keywords": [
-        "as/?400",
-        "iseries",
-        "ibm i\\b",
-        "\\bos/400\\b",
-        "\\brpg(le|iv|ile)?\\b",
-        "\\bcl(le)?\\b (as/?400|ibm i)",
-        "\\bdds\\b",
-        "\\bpower ?i\\b",
-        "datastage",
-        "\\.dsx\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -2622,7 +2257,6 @@
           "id": "ibmi",
           "name": "IBM i",
           "path": "/technologies/midrange/expected-input/ibmi/",
-          "keywords": [],
           "default": true,
           "sections": [
             [
@@ -2724,54 +2358,34 @@
         {
           "id": "rpg",
           "label": "RPG",
-          "keywords": [
-            "\\brpg"
-          ],
           "default": true,
           "path": "/technologies/rpg/com.castsoftware.rpg/"
         },
         {
           "id": "cobol400",
-          "label": "COBOL/400 / ILE COBOL",
-          "keywords": [
-            "cobol"
-          ]
+          "label": "COBOL/400 / ILE COBOL"
         },
         {
           "id": "datastage",
-          "label": "DataStage",
-          "keywords": [
-            "datastage",
-            "\\.dsx\\b"
-          ]
+          "label": "DataStage"
         },
         {
           "id": "ifs",
           "label": {
             "fr": "Scripts dans l'IFS",
             "en": "Scripts in the IFS"
-          },
-          "keywords": [
-            "\\bifs\\b",
-            "qsh"
-          ]
+          }
         },
         {
           "id": "ile",
           "label": {
             "fr": "ILE (liaison, runtime)",
             "en": "ILE (linkage, runtime)"
-          },
-          "keywords": [
-            "\\bile\\b"
-          ]
+          }
         },
         {
           "id": "mq",
-          "label": "MQ / messaging",
-          "keywords": [
-            "\\bmq\\b"
-          ]
+          "label": "MQ / messaging"
         }
       ],
       "packaging": [
@@ -2826,28 +2440,6 @@
         "fr": "Données",
         "en": "Data"
       },
-      "keywords": [
-        "\\bsql\\b",
-        "pl/sql",
-        "plsql",
-        "t-sql",
-        "tsql",
-        "oracle( database| db|\\s?\\d{1,2}[cgi])?\\b",
-        "sql server",
-        "mssql",
-        "\\bdb2\\b",
-        "sybase",
-        "postgre(s|sql)",
-        "mysql",
-        "mariadb",
-        "teradata",
-        "informix",
-        "\\bddl\\b",
-        "proc[ée]dures? stock[ée]es?",
-        "stored procedures?",
-        "base de donn[ée]es",
-        "sgbd|rdbms"
-      ],
       "docs": [
         [
           "livraison",
@@ -2933,22 +2525,6 @@
         "fr": "Données",
         "en": "Data"
       },
-      "keywords": [
-        "nosql",
-        "mongo ?db",
-        "\\bredis\\b",
-        "cassandra",
-        "elastic ?search",
-        "couchbase",
-        "couchdb",
-        "dynamodb",
-        "cosmos ?db",
-        "documentdb",
-        "marklogic",
-        "memcached",
-        "\\bsolr\\b",
-        "lucene"
-      ],
       "docs": [
         [
           "livraison",
@@ -2997,20 +2573,6 @@
       "id": "web",
       "name": "Web front-end (HTML5, JavaScript)",
       "family": "Web",
-      "keywords": [
-        "html5?",
-        "javascript",
-        "\\bjs\\b",
-        "\\bcss\\b",
-        "jquery",
-        "angularjs",
-        "angular\\.js",
-        "\\bdwr\\b",
-        "wicket",
-        "sapui5",
-        "openui5",
-        "vbscript"
-      ],
       "docs": [
         [
           "livraison",
@@ -3035,47 +2597,26 @@
         {
           "id": "jquery",
           "label": "jQuery",
-          "keywords": [
-            "jquery"
-          ],
           "path": "/technologies/web/jquery/com.castsoftware.jquery/"
         },
         {
           "id": "angularjs-1-x",
           "label": "AngularJS (1.x)",
-          "keywords": [
-            "angularjs",
-            "angular\\.js",
-            "angular ?1(\\.\\d+)?\\b(?!\\d)",
-            "angular 1\\.x"
-          ],
           "path": "/technologies/web/angularjs/com.castsoftware.angularjs/"
         },
         {
           "id": "dwr",
           "label": "DWR",
-          "keywords": [
-            "\\bdwr\\b",
-            "direct web remoting"
-          ],
           "path": "/technologies/web/dwr/com.castsoftware.dwr/"
         },
         {
           "id": "apache-wicket",
           "label": "Apache Wicket",
-          "keywords": [
-            "wicket"
-          ],
           "path": "/technologies/web/apache-wicket/com.castsoftware.wicket/"
         },
         {
           "id": "sapui5-openui5",
           "label": "SAPUI5 / OpenUI5",
-          "keywords": [
-            "sapui5",
-            "openui5",
-            "\\bfiori\\b"
-          ],
           "path": "/technologies/web/sapui5/com.castsoftware.sapui5/"
         }
       ],
@@ -3104,20 +2645,6 @@
       "id": "typescript",
       "name": "TypeScript, Angular, React, Vue.js",
       "family": "Web",
-      "keywords": [
-        "typescript",
-        "\\.tsx?\\b",
-        "\\bangular\\b(?!js)",
-        "angular \\d+",
-        "react(\\.js|js)?\\b",
-        "next\\.js",
-        "vue\\.?js",
-        "vue \\d",
-        "nuxt",
-        "\\bnpm\\b",
-        "package\\.json",
-        "\\byarn\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3169,12 +2696,6 @@
       "id": "nodejs",
       "name": "Node.js",
       "family": "Web",
-      "keywords": [
-        "node\\.?js",
-        "\\bexpress(\\.js)?\\b",
-        "nestjs",
-        "\\bkoa\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3219,15 +2740,6 @@
         "fr": "Langages de script",
         "en": "Scripting languages"
       },
-      "keywords": [
-        "python",
-        "\\bdjango\\b",
-        "\\bflask\\b",
-        "fastapi",
-        "\\.py\\b",
-        "requirements\\.txt",
-        "pyproject"
-      ],
       "docs": [
         [
           "livraison",
@@ -3260,14 +2772,6 @@
         "fr": "Langages de script",
         "en": "Scripting languages"
       },
-      "keywords": [
-        "\\bphp\\b",
-        "symfony",
-        "laravel",
-        "drupal",
-        "wordpress",
-        "composer\\.json"
-      ],
       "docs": [
         [
           "livraison",
@@ -3304,13 +2808,6 @@
         "fr": "Langages objet",
         "en": "Object-oriented languages"
       },
-      "keywords": [
-        "golang",
-        "\\bgo lang\\b",
-        "langage go\\b",
-        "\\bgo\\s?1\\.\\d+",
-        "go\\.mod"
-      ],
       "docs": [
         [
           "livraison",
@@ -3334,15 +2831,6 @@
         "fr": "Langages de script",
         "en": "Scripting languages"
       },
-      "keywords": [
-        "\\bshell\\b",
-        "\\bbash\\b",
-        "\\bksh\\b",
-        "korn shell",
-        "\\bcsh\\b",
-        "scripts? unix",
-        "\\.sh\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3375,9 +2863,6 @@
         "fr": "Langages procéduraux",
         "en": "Procedural languages"
       },
-      "keywords": [
-        "fortran"
-      ],
       "docs": [
         [
           "livraison",
@@ -3414,13 +2899,6 @@
         "fr": "Client/serveur",
         "en": "Client/server"
       },
-      "keywords": [
-        "visual basic 6",
-        "\\bvb ?6\\b",
-        "\\bvba?\\b(?!\\.net)",
-        "visual basic(?! \\.net)",
-        "\\.vbp\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3478,12 +2956,6 @@
         "en": "Classic ASP"
       },
       "family": "Web",
-      "keywords": [
-        "asp classique",
-        "classic asp",
-        "\\basp\\b(?!\\.net)",
-        "\\.asp\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3539,12 +3011,6 @@
         "fr": "Client/serveur",
         "en": "Client/server"
       },
-      "keywords": [
-        "powerbuilder",
-        "power builder",
-        "\\.pbl\\b",
-        "\\bpbl\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3598,16 +3064,6 @@
         "fr": "Progiciels",
         "en": "Packaged applications"
       },
-      "keywords": [
-        "oracle forms",
-        "oracle reports",
-        "\\bforms ?6i?\\b",
-        "\\.fmb\\b",
-        "\\.rdf\\b",
-        "\\.pll\\b",
-        "\\.mmb\\b",
-        "\\.olb\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3662,11 +3118,6 @@
         "fr": "Progiciels",
         "en": "Packaged applications"
       },
-      "keywords": [
-        "peoplesoft",
-        "peoplecode",
-        "people ?tools"
-      ],
       "docs": [
         [
           "livraison",
@@ -3707,9 +3158,6 @@
         "fr": "Progiciels",
         "en": "Packaged applications"
       },
-      "keywords": [
-        "siebel"
-      ],
       "docs": [
         [
           "livraison",
@@ -3737,12 +3185,6 @@
         "fr": "Progiciels",
         "en": "Packaged applications"
       },
-      "keywords": [
-        "\\babap\\b",
-        "sap ?(ecc|r/3|s/4 ?hana|erp|netweaver)",
-        "\\bs/4 ?hana\\b",
-        "\\bsap\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3800,13 +3242,6 @@
         "fr": "Progiciels",
         "en": "Packaged applications"
       },
-      "keywords": [
-        "business ?objects",
-        "\\bsap bo\\b",
-        "\\bbobj\\b",
-        "\\.unv\\b",
-        "\\.unx\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3837,17 +3272,6 @@
         "fr": "Intégration",
         "en": "Integration"
       },
-      "keywords": [
-        "\\bjms\\b",
-        "ibm mq",
-        "websphere mq",
-        "mqseries",
-        "rabbitmq",
-        "activemq",
-        "kafka",
-        "spring amqp",
-        "\\bamqp\\b"
-      ],
       "docs": [
         [
           "extension",
@@ -3878,10 +3302,6 @@
         "fr": "Intégration",
         "en": "Integration"
       },
-      "keywords": [
-        "tibco",
-        "businessworks"
-      ],
       "docs": [
         [
           "livraison",
@@ -3917,10 +3337,6 @@
         "fr": "Intégration",
         "en": "Integration"
       },
-      "keywords": [
-        "\\bbpel\\b",
-        "oracle soa suite"
-      ],
       "docs": [
         [
           "livraison",
@@ -3945,12 +3361,6 @@
       "id": "flex",
       "name": "Adobe Flex / ActionScript",
       "family": "Web",
-      "keywords": [
-        "adobe flex",
-        "apache flex",
-        "actionscript",
-        "\\.mxml\\b"
-      ],
       "docs": [
         [
           "livraison",
@@ -3976,11 +3386,6 @@
       "id": "android",
       "name": "Mobile Android, Ionic, React Native",
       "family": "Mobile",
-      "keywords": [
-        "android",
-        "ionic",
-        "react native"
-      ],
       "docs": [
         [
           "livraison",
@@ -4018,17 +3423,6 @@
       "id": "ios",
       "name": "iOS (Swift, Objective-C)",
       "family": "Mobile",
-      "keywords": [
-        "\\bios\\b",
-        "swift ?ui",
-        "langage swift",
-        "\\bswift \\d",
-        "\\.swift\\b",
-        "objective-?c",
-        "xcode",
-        "cocoapods",
-        "iphone|ipad"
-      ],
       "docs": [
         [
           "livraison",
@@ -4074,16 +3468,6 @@
         "en": "AWS cloud services"
       },
       "family": "Cloud",
-      "keywords": [
-        "\\baws\\b",
-        "amazon web services",
-        "aws lambda",
-        "\\bs3\\b",
-        "\\bsqs\\b",
-        "\\bsns\\b",
-        "kinesis",
-        "api gateway"
-      ],
       "docs": [
         [
           "livraison",
@@ -4118,13 +3502,6 @@
         "en": "Microsoft Azure cloud services"
       },
       "family": "Cloud",
-      "keywords": [
-        "azure",
-        "service ?bus",
-        "event ?hubs?",
-        "azure functions",
-        "signalr"
-      ],
       "docs": [
         [
           "livraison",
@@ -4159,13 +3536,6 @@
         "en": "Google cloud services (GCP)"
       },
       "family": "Cloud",
-      "keywords": [
-        "\\bgcp\\b",
-        "google cloud",
-        "pub/?sub",
-        "bigtable",
-        "cloud storage"
-      ],
       "docs": [
         [
           "livraison",
@@ -4187,97 +3557,19 @@
     }
   ],
   "not_covered": [
-    [
-      "Ruby / Rails",
-      [
-        "\\bruby\\b",
-        "\\brails\\b"
-      ]
-    ],
-    [
-      "Rust",
-      [
-        "\\brust\\b"
-      ]
-    ],
-    [
-      "Scala",
-      [
-        "\\bscala\\b"
-      ]
-    ],
-    [
-      "Perl",
-      [
-        "\\bperl\\b"
-      ]
-    ],
-    [
-      "Delphi / Pascal",
-      [
-        "delphi",
-        "\\bpascal\\b"
-      ]
-    ],
-    [
-      "Natural / Adabas",
-      [
-        "software ag natural",
-        "natural ?/ ?adabas",
-        "adabas"
-      ]
-    ],
-    [
-      "Progress OpenEdge (4GL)",
-      [
-        "progress 4gl",
-        "progress openedge",
-        "openedge",
-        "\\b4gl\\b"
-      ]
-    ],
-    [
-      "Uniface",
-      [
-        "uniface"
-      ]
-    ],
-    [
-      "Magic / uniPaaS",
-      [
-        "magic xpa",
-        "unipaas"
-      ]
-    ],
-    [
-      "WinDev / WLangage",
-      [
-        "windev",
-        "wlangage"
-      ]
-    ],
-    [
-      "Dart / Flutter",
-      [
-        "\\bdart\\b",
-        "flutter"
-      ]
-    ],
-    [
-      "R",
-      [
-        "langage r\\b",
-        "\\bR\\s?studio"
-      ]
-    ],
-    [
-      "Informatica / ETL",
-      [
-        "informatica",
-        "talend",
-        "\\bssis\\b"
-      ]
-    ]
+    "Ruby / Rails",
+    "Rust",
+    "Scala",
+    "Perl",
+    "Delphi / Pascal",
+    "Natural / Adabas",
+    "Progress OpenEdge (4GL)",
+    "Uniface",
+    "Magic / uniPaaS",
+    "WinDev / WLangage",
+    "Dart / Flutter",
+    "R",
+    "Informatica / ETL"
   ],
-  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. keywords : utilisés seulement pour le pré-remplissage depuis un texte."
+  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie."
 }

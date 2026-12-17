@@ -17,7 +17,6 @@ Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>
 Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options.
-- Facultatif : « Pré-cocher depuis des spécifications » coche ce qui est reconnu par mots-clés dans un texte ou un fichier (.txt, .docx, .xlsx, .pptx…). La sélection reste à vérifier.
 - **Copier en Markdown** pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - La sélection, la langue et le thème sont mémorisés dans le navigateur.
 
@@ -32,21 +31,21 @@ python3 tools/cast_delivery.py --select jee:maven+web,db,hibernate --select sql 
 ```
 
 ```bash
-python3 tools/cast_delivery.py --from-spec cahier-des-charges.docx --lang en
+python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lang en
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). Autres options : `--from-spec FICHIER`, `--lang fr|en`, `--format md|json`, `-o fichier`. Python 3.8+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). Autres options : `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|json`, `-o fichier`. Python 3.8+, sans dépendance.
 
 ## Structure
 
 | Fichier | Rôle |
 |---|---|
-| `data/technologies.json` | Catalogue : technologies, routes et sections, options, résumés « à livrer », liens, mots-clés de pré-cochage |
+| `data/technologies.json` | Catalogue : technologies, routes et sections, options, résumés « à livrer », liens |
 | `src/app.html` | Source de la page web |
 | `index.html` | Page autonome générée (catalogue intégré) |
 | `tools/build.py` | Régénère `index.html` après modification du catalogue ou de `src/app.html` |
 | `tools/cast_delivery.py` | Version ligne de commande |
-| `examples/` | Spécification fictive et rapport généré |
+| `examples/` | Rapports générés pour une sélection d'exemple (FR et EN) |
 
 ## Mettre à jour le catalogue
 
@@ -55,9 +54,8 @@ Les textes sont soit une chaîne (identique dans les deux langues), soit `{"fr":
 - `docs` : `[type, titre, chemin]`, chemin relatif à `https://doc.castsoftware.com` ;
 - `packaging` : `[ancre, conditions, points à livrer]`, ancre de la page *packaging-instructions* ;
 - `legacy` (optionnel) : `[section, points]` du document 2022 ;
-- `routes` (optionnel) : `{id, name, path, support, note, default, keywords, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
-- `options` (optionnel) : `{id, label, keywords, path, default}` ; `path` = page de l'extension CAST ;
-- `keywords` : expressions régulières utilisées seulement pour le pré-cochage.
+- `routes` (optionnel) : `{id, name, path, support, note, default, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
+- `options` (optionnel) : `{id, label, path, default}` ; `path` = page de l'extension CAST ;
 
 Conditions : liste vide = toujours ; `@id` = technologie cochée ; `#id` = option cochée de la même technologie ; `route:id` = route choisie.
 

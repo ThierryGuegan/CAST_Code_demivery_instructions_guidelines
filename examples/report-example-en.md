@@ -2,8 +2,8 @@
 
 | Technology | Route / platform | Options |
 |---|---|---|
-| Java / JEE | Maven | Database access (JDBC, JPA…), Services and messaging (REST, SOAP, JMS…), Spring MVC / Spring Boot, Spring Data, Hibernate, JAX-RS (REST), JMS / Kafka / RabbitMQ (Java) |
-| Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) | IBM z/OS | CICS, Db2 / SQL database, Shell, batch, PowerShell, USS scripts, MQ / messaging, Scheduler (Control-M, TWS, $Universe…) |
+| Java / JEE | Maven | Web UI (JSP, JSF, HTML/JS), Database access (JDBC, JPA…), Services and messaging (REST, SOAP, JMS…), Spring MVC / Spring Boot, Hibernate |
+| Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) | IBM z/OS | CICS, Db2 / SQL database, Scheduler (Control-M, TWS, $Universe…) |
 | Databases / SQL (PL/SQL, T-SQL, Db2, etc.) |  |  |
 | TypeScript, Angular, React, Vue.js |  |  |
 | Shell scripts (sh, bash, ksh) |  |  |
@@ -58,10 +58,7 @@ Reference: [Step 1 - Package the source code](https://doc.castsoftware.com/imagi
 **Extensions for the ticked options:**
 
 - [Spring MVC / Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springmvc/)
-- [Spring Data](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springdata/)
 - [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
-- [JAX-RS (REST)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jaxrs/)
-- [JMS / Kafka / RabbitMQ (Java)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.mqe/)
 
 ## Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)
 
@@ -83,7 +80,6 @@ Reference: [Step 1 - Package the source code](https://doc.castsoftware.com/imagi
 - [Interview and collection workflow](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#consultant-interview-and-collection-workflow)
 - [COBOL](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#cobol)
 - [JCL / PROC](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#jcl--proc)
-- [Shell, batch and PowerShell scripts](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#shell-batch-powershell-and-other-scripts)
 - [CICS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#cics)
 - [DB2 for z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#db2-for-zos)
 - [MQ and messaging](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/#mq-and-messaging)

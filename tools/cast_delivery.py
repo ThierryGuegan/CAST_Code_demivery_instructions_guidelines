@@ -6,18 +6,15 @@ Sélection / selection :  --select ID[:ROUTE][+OPTION,OPTION...]   (répétable 
     python3 tools/cast_delivery.py --select jee:maven+web,db,hibernate --select sql --select mainframe:zos+cics,db2
     python3 tools/cast_delivery.py --list            # ids, routes et options disponibles
 
-Pré-cochage facultatif depuis des spécifications / optional pre-selection from specifications :
-    python3 tools/cast_delivery.py --from-spec cahier.docx [--select ...]
+Technologie sans analyseur dédié / technology with no dedicated analyzer :
+    --not-covered "Delphi / Pascal"   (répétable ; valeurs : voir --list)
 
 Options : --lang fr|en, --format md|json, -o fichier.md
-Formats lus par --from-spec : .txt, .md, .csv, .json, .xml, .html, .docx, .xlsx, .pptx
 """
 import argparse
-import html
 import json
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,35 +44,6 @@ def new_sel(t):
     routes = t.get("routes", [])
     r = next((r for r in routes if r.get("default")), routes[0] if routes else None)
     return {"route": r["id"] if r else None, "opts": [o["id"] for o in t.get("options", []) if o.get("default")]}
-
-
-def read_spec(path: Path) -> str:
-    if path.suffix.lower() in (".docx", ".xlsx", ".pptx"):
-        parts = []
-        with zipfile.ZipFile(path) as z:
-            for name in z.namelist():
-                if re.match(r"(word/(document|header\d*|footer\d*|comments)|xl/(sharedStrings|worksheets/sheet\d+)|ppt/slides/slide\d+)\.xml$", name):
-                    xml = re.sub(r"</(w:p|a:p|si|row)>", "\n", z.read(name).decode("utf-8", "replace"))
-                    parts.append(html.unescape(re.sub(r"<[^>]+>", " ", xml)))
-        return "\n".join(parts)
-    text = path.read_text(encoding="utf-8", errors="replace")
-    return html.unescape(re.sub(r"<[^>]+>", " ", text)) if path.suffix.lower() in (".html", ".htm", ".xml") else text
-
-
-def hit(patterns, text):
-    return any(re.search(p, text, re.IGNORECASE) for p in patterns or [])
-
-
-def prefill(text, sel, nc):
-    for t in C["technologies"]:
-        if not hit(t["keywords"], text):
-            continue
-        s = sel.setdefault(t["id"], new_sel(t))
-        r = next((r for r in t.get("routes", []) if r["keywords"] and hit(r["keywords"], text)), None)
-        if r:
-            s["route"] = r["id"]
-        s["opts"] += [o["id"] for o in t.get("options", []) if o["id"] not in s["opts"] and hit(o["keywords"], text)]
-    nc += [n for n, k in C["not_covered"] if n not in nc and hit(k, text)]
 
 
 def parse_select(spec, sel, ap):
@@ -161,7 +129,7 @@ def markdown(res, nc, lang):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--select", action="append", default=[], metavar="ID[:ROUTE][+OPT,...]")
-    ap.add_argument("--from-spec", action="append", default=[], metavar="FICHIER")
+    ap.add_argument("--not-covered", action="append", default=[], metavar="NOM")
     ap.add_argument("--lang", choices=["fr", "en"], default="fr")
     ap.add_argument("--format", choices=["md", "json"], default="md")
     ap.add_argument("-o", "--output")
@@ -175,14 +143,17 @@ def main():
                 print(f"{'':13}   routes  : " + ", ".join(r["id"] + ("*" if r.get("default") else "") for r in t["routes"]))
             if t.get("options"):
                 print(f"{'':13}   options : " + ", ".join(o["id"] for o in t["options"]))
+        print("\n--not-covered : " + " | ".join(C["not_covered"]))
         return
     sel, nc = {}, []
-    for f in a.from_spec:
-        prefill(sys.stdin.read() if f == "-" else read_spec(Path(f)), sel, nc)
+    for n in a.not_covered:
+        if n not in C["not_covered"]:
+            ap.error(f"technologie inconnue : {n} (voir --list)")
+        nc.append(n)
     for s in a.select:
         parse_select(s, sel, ap)
     if not sel and not nc:
-        ap.error("rien de sélectionné : utilisez --select ou --from-spec (voir --list)")
+        ap.error("rien de sélectionné : utilisez --select (voir --list)")
     if a.format == "json":
         out = json.dumps({"selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
     else:

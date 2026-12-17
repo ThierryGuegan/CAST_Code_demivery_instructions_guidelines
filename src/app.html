@@ -32,14 +32,11 @@ p.lead{max-width:70ch;margin:0;color:var(--mute)}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-textarea,input[type=search]{width:100%;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-textarea{min-height:160px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;resize:vertical}
-button,label.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--on);font:600 16px "Libre Franklin",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-button.ghost,label.btn{background:transparent;color:var(--teal)}
+input[type=search]{width:100%;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:var(--on);font:600 16px "Libre Franklin",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:transparent;color:var(--teal)}
 :focus-visible{outline:3px solid var(--claret);outline-offset:2px}
-label.btn:focus-within{outline:3px solid var(--claret);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-#file{position:absolute;opacity:0;width:1px;height:1px}
 .small{font-size:13px;color:var(--mute)}
 details.fam{border-top:1px solid var(--line);padding:4px 0}
 details.fam>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}
@@ -52,8 +49,6 @@ details.fam>summary .n{font-weight:600;font-size:13px;color:var(--on);background
 .cfg .check{min-height:40px;padding:7px 4px;font-size:15px}
 .cfg .check input{width:18px;height:18px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
-.prefill{margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
-.prefill>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center}
 .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .summary a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--claret);border-radius:8px;padding:8px 12px;color:var(--ink);font-weight:600;font-size:14px}
 .summary a small{display:block;font-weight:400;color:var(--mute)}
@@ -99,16 +94,6 @@ footer{color:var(--mute);font-size:13px}
       <button class="ghost" id="sample" type="button"></button>
     </div>
     <div id="picker" style="margin-top:8px"></div>
-    <details class="prefill" id="prefill">
-      <summary id="t-prefill"></summary>
-      <p class="small" id="t-prefill-help"></p>
-      <textarea id="spec" spellcheck="false"></textarea>
-      <div class="row">
-        <button id="detect" type="button"></button>
-        <label class="btn" for="file"><span id="t-open"></span><input type="file" id="file" multiple accept=".txt,.md,.csv,.json,.xml,.html,.htm,.docx,.xlsx,.pptx,.log"></label>
-      </div>
-      <p class="small" id="srcinfo"></p>
-    </details>
   </section>
 
   <section aria-label="Résultats / Results">
@@ -139,8 +124,6 @@ const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
     route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', nc: 'Sans analyseur dédié (à valider avec CAST)',
-    prefill: 'Pré-cocher depuis des spécifications (facultatif)', prefillHelp: 'Collez un texte ou ouvrez un fichier (.txt, .docx, .xlsx, .pptx…). Les technologies reconnues par mots-clés sont cochées ; vérifiez ensuite la sélection.',
-    detect: 'Pré-cocher', open: 'Ouvrir un fichier', read: 'Fichiers lus : ', found: n => `${n} élément(s) coché(s) depuis le texte`, nothing: 'Aucune technologie reconnue dans le texte',
     copymd: 'Copier en Markdown', copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
@@ -152,8 +135,6 @@ const I = {
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
     route: 'Build route / platform', options: 'Options and frameworks used', nc: 'No dedicated analyzer (check with CAST)',
-    prefill: 'Pre-select from specifications (optional)', prefillHelp: 'Paste text or open a file (.txt, .docx, .xlsx, .pptx…). Technologies recognized by keywords are ticked; then check the selection.',
-    detect: 'Pre-select', open: 'Open a file', read: 'Files read: ', found: n => `${n} item(s) ticked from the text`, nothing: 'No technology recognized in the text',
     copymd: 'Copy as Markdown', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
@@ -173,7 +154,7 @@ const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel
 
 let stored = null;
 try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
-let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: '', sources: []};
+let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: ''};
 if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)))};
 const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc}));
 
@@ -202,12 +183,12 @@ function renderPicker() {
     const hay = [tr(t.name), tr(t.family), ...(t.options || []).map(o => tr(o.label))].join(' ').toLowerCase();
     if (!q || hay.includes(q) || S.sel[t.id]) (fams[tr(t.family)] = fams[tr(t.family)] || []).push(t);
   });
-  const ncList = C.not_covered.filter(([n]) => !q || n.toLowerCase().includes(q) || S.nc.includes(n));
+  const ncList = C.not_covered.filter(n => !q || n.toLowerCase().includes(q) || S.nc.includes(n));
   $('picker').innerHTML = Object.entries(fams).map(([f, ts]) => {
     const n = ts.filter(t => S.sel[t.id]).length;
     return `<details class="fam" open><summary>${esc(f)}${n ? `<span class="n">${n}</span>` : ''}</summary>${ts.map(techRow).join('')}</details>`;
   }).join('') + (ncList.length ? `<details class="fam" ${S.nc.length || q ? 'open' : ''}><summary>${esc(l.nc)}${S.nc.length ? `<span class="n">${S.nc.length}</span>` : ''}</summary>${
-    ncList.map(([n], i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
+    ncList.map((n, i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
 }
 function techRow(t) {
   const sel = S.sel[t.id], l = L();
@@ -292,10 +273,9 @@ function renderStatic() {
   document.title = l.title;
   $('t-title').textContent = l.title;
   $('t-lead').textContent = l.lead; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
-  $('none').textContent = l.none; $('sample').textContent = l.sample; $('t-prefill').textContent = l.prefill; $('t-prefill-help').textContent = l.prefillHelp;
-  $('detect').textContent = l.detect; $('t-open').textContent = l.open; $('copymd').textContent = l.copymd; $('copytxt').textContent = l.copytxt;
+  $('none').textContent = l.none; $('sample').textContent = l.sample;
+  $('copymd').textContent = l.copymd; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = l.foot;
-  $('srcinfo').textContent = S.sources.length ? l.read + S.sources.join(', ') : '';
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   const th = store.get('castdg.theme') || 'auto';
   $('themes').setAttribute('aria-label', l.themeLabel);
@@ -311,53 +291,6 @@ function render() { renderPicker(); renderOut(); save(); }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
 async function copy(s) { try { await navigator.clipboard.writeText(s); toast(L().copied); } catch { toast(L().refused); } }
 
-// ---------- Pré-cochage depuis un texte (facultatif) ----------
-const hit = (pats, text) => (pats || []).some(p => new RegExp(p, 'i').test(text));
-function prefill() {
-  const text = $('spec').value; let n = 0;
-  C.technologies.forEach(t => {
-    if (!hit(t.keywords, text)) return;
-    n++;
-    const sel = S.sel[t.id] || newSel(t);
-    const r = (t.routes || []).find(r => r.keywords.length && hit(r.keywords, text));
-    if (r) sel.route = r.id;
-    (t.options || []).forEach(o => { if (hit(o.keywords, text) && !sel.opts.includes(o.id)) sel.opts.push(o.id); });
-    S.sel[t.id] = sel;
-  });
-  C.not_covered.forEach(([nm, k]) => { if (hit(k, text) && !S.nc.includes(nm)) { S.nc.push(nm); n++; } });
-  toast(n ? L().found(n) : L().nothing);
-  render();
-}
-async function unzipXml(buf) {
-  const v = new DataView(buf), u8 = new Uint8Array(buf), out = [];
-  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
-  if (e < 0) throw new Error('zip');
-  let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true);
-  for (let i = 0; i < n; i++) {
-    const meth = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
-    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
-    if (!/^(word\/(document|header\d*|footer\d*|comments)|xl\/(sharedStrings|worksheets\/sheet\d+)|ppt\/slides\/slide\d+)\.xml$/.test(name)) continue;
-    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), data = u8.subarray(start, start + csize);
-    const raw = meth === 0 ? data : new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-    const xml = new TextDecoder().decode(raw).replace(/<\/(w:p|a:p|si|row)>/g, '\n').replace(/<[^>]+>/g, ' ');
-    const d = document.createElement('textarea'); d.innerHTML = xml; out.push(d.value);
-  }
-  return out.join('\n');
-}
-async function readFiles(files) {
-  const parts = [];
-  for (const f of files) {
-    try {
-      const t = /\.(docx|xlsx|pptx)$/i.test(f.name) ? await unzipXml(await f.arrayBuffer()) : await f.text();
-      parts.push(`--- ${f.name} ---\n` + t.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n'));
-      S.sources.push(f.name);
-    } catch { toast('✗ ' + f.name); }
-  }
-  if (parts.length) $('spec').value = ($('spec').value.trim() ? $('spec').value + '\n\n' : '') + parts.join('\n\n');
-  $('srcinfo').textContent = S.sources.length ? L().read + S.sources.join(', ') : '';
-  prefill();
-}
-
 // ---------- Événements ----------
 $('picker').addEventListener('change', e => {
   const x = e.target, d = x.dataset;
@@ -370,17 +303,15 @@ $('picker').addEventListener('change', e => {
 $('q').addEventListener('input', e => { S.q = e.target.value; renderPicker(); });
 $('none').addEventListener('click', () => { S.sel = {}; S.nc = []; render(); });
 $('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi / Pascal']; render(); });
-$('detect').addEventListener('click', prefill);
-$('file').addEventListener('change', e => { readFiles([...e.target.files]); e.target.value = ''; });
 $('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
 $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.themeSet); });
 $('copymd').addEventListener('click', () => copy(markdown()));
 $('copytxt').addEventListener('click', () => copy(results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')));
 
 const h = self.claude?.hot;
-h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q, spec: $('spec').value, sources: S.sources}));
+h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q}));
 const start = d => {
-  if (d && d.sel) { S = {...S, ...d}; $('spec').value = d.spec || ''; $('q').value = d.q || ''; }
+  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: d.nc || [], q: d.q || ''}; $('q').value = d.q || ''; }
   else if (!stored) { S.sel = sample(); }
   renderStatic(); render();
 };
