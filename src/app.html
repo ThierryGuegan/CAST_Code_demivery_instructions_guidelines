@@ -13,7 +13,7 @@ try { const t = localStorage.getItem('castdg.theme'); if (t === 'light' || t ===
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mute:light-dark(#5b5350,#b9aca6);--teal:light-dark(#0d7680,#4fc0c9);--claret:light-dark(#990f3d,#ff7aa5);--line:light-dark(#e9c7bd,#3e302a);--on:light-dark(#fff,#10181a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light!important}html:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
