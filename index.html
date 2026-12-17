@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide de livraison CAST</title>
-<meta name="claude:search" content="Outil de préparation de livraison de code source pour CAST Imaging : on coche les technologies de l'application (Java, .NET, COBOL, SQL, Angular...), on choisit la route de build ou la plateforme et les options, et l'outil liste ce qu'il faut livrer avec les liens vers la documentation CAST. Interface en français et en anglais, thème clair ou sombre, export Markdown. Delivery checklist, source code packaging guide.">
+<meta name="claude:search" content="Outil de préparation de livraison de code source pour CAST Imaging : on coche les technologies de l'application (Java, .NET, COBOL, SQL, Angular...), on choisit la route de build ou la plateforme et les options, et l'outil liste ce qu'il faut livrer avec les liens vers la documentation CAST. Interface en français et en anglais, thème clair ou sombre, export Markdown ou PDF. Delivery checklist, source code packaging guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <script>
@@ -111,6 +111,7 @@ footer{color:var(--mute);font-size:13px}
     <div class="row" style="margin-top:0;margin-bottom:14px">
       <button id="copymd" type="button"></button>
       <button class="ghost" id="copytxt" type="button"></button>
+      <button class="ghost" id="pdf" type="button"></button>
     </div>
     <div id="out"></div>
   </section>
@@ -139,7 +140,7 @@ const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
     route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
-    copymd: 'Copier en Markdown', copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
+    copymd: 'Copier en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export PDF a échoué", pdfNA: "Export PDF indisponible ici : utilisez « Copier en Markdown »", copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
     legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
@@ -150,7 +151,7 @@ const I = {
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
     route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
-    copymd: 'Copy as Markdown', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
+    copymd: 'Copy as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The PDF export failed', pdfNA: 'PDF export is not available here: use “Copy as Markdown”', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
     legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
@@ -308,7 +309,7 @@ function renderStatic() {
   $('t-title').textContent = l.title;
   $('t-lead').textContent = l.lead; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
   $('none').textContent = l.none; $('sample').textContent = l.sample;
-  $('copymd').textContent = l.copymd; $('copytxt').textContent = l.copytxt;
+  $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = l.foot;
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   const dark = isDark();
@@ -326,6 +327,123 @@ mq.addEventListener?.('change', () => renderStatic());
 
 function render() { renderPicker(); renderOut(); save(); }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
+// ---------- Export PDF (jsPDF, texte sélectionnable et liens cliquables) ----------
+const dlP = self.claude?.use ? self.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+let jsp = null;
+const loadPdf = () => jsp || (jsp = new Promise((ok, ko) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { jsp = null; ko(new Error('jsPDF')); };
+  document.head.appendChild(s);
+}));
+const pdfSafe = s => s.replace(/→/g, '->').replace(/≥/g, '>=').replace(/[\u202f\u2009]/g, ' ').replace(/[^\x00-\xff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/g, '?');
+function inline(s) {
+  const out = [], re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s)]+)/g;
+  let i = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > i) out.push({t: s.slice(i, m.index)});
+    if (m[1] != null) out.push(...inline(m[1]).map(x => ({...x, b: true})));
+    else if (m[2]) out.push({t: m[2], u: m[3]}); else out.push({t: m[4], u: m[4]});
+    i = re.lastIndex;
+  }
+  if (i < s.length) out.push({t: s.slice(i)});
+  return out;
+}
+function buildPdf(JsPDF, md) {
+  const doc = new JsPDF({unit: 'pt', format: 'a4'}), M = 48, PW = 595.28, PH = 841.89, W = PW - 2 * M;
+  const INK = [26, 24, 23], MUTE = [91, 83, 80], TEAL = [13, 118, 128], CLARET = [153, 15, 61], LINE = [233, 199, 189];
+  let y = M;
+  const need = h => { if (y + h > PH - M) { doc.addPage(); y = M; } };
+  const font = (b, i) => doc.setFont('helvetica', b && i ? 'bolditalic' : b ? 'bold' : i ? 'italic' : 'normal');
+  const flow = (segs, x, w, size, o = {}) => {
+    const lh = size * 1.4; let cx = x; need(lh); doc.setFontSize(size);
+    const draw = (t, wd) => {
+      doc.setTextColor(...(wd.u ? TEAL : o.color || INK));
+      if (wd.u) doc.textWithLink(t, cx, y + size, {url: wd.u}); else doc.text(t, cx, y + size);
+    };
+    const nl = () => { cx = x; y += lh; need(lh); };
+    let sp = false;
+    segs.forEach(sg => pdfSafe(sg.t).split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      font(sg.b || o.b, o.i);
+      if (/^\s+$/.test(t)) { sp = true; return; }
+      let tw = doc.getTextWidth(t);
+      if (sp && cx > x) {
+        const sw = doc.getTextWidth(' ');
+        if (cx + sw + tw > x + w) nl(); else { t = ' ' + t; tw += sw; }
+      } else if (cx + tw > x + w && cx > x) nl();
+      sp = false;
+      while (tw > w) {
+        let n = t.length; while (n > 1 && doc.getTextWidth(t.slice(0, n)) > w) n--;
+        draw(t.slice(0, n), sg); nl(); t = t.slice(n); tw = doc.getTextWidth(t);
+      }
+      draw(t, sg); cx += tw;
+    }));
+    y += lh;
+  };
+  const table = rows => {
+    const cw = [0.36, 0.2, 0.44].map(f => f * W), pad = 4, size = 8.5, lh = size * 1.3;
+    rows.forEach((r, ri) => {
+      font(ri === 0, false); doc.setFontSize(size);
+      const cells = r.map((c, i) => doc.splitTextToSize(pdfSafe(c), cw[i] - 2 * pad));
+      const h = Math.max(1, ...cells.map(c => c.length)) * lh + 2 * pad;
+      need(h);
+      if (ri === 0) { doc.setFillColor(...LINE); doc.rect(M, y, W, h, 'F'); }
+      doc.setDrawColor(...LINE); doc.line(M, y + h, M + W, y + h);
+      let x = M; doc.setTextColor(...INK);
+      cells.forEach((c, i) => { doc.text(c, x + pad, y + pad + size); x += cw[i]; });
+      y += h;
+    });
+    y += 6;
+  };
+  const lines = md.split('\n');
+  for (let k = 0; k < lines.length; k++) {
+    const s = lines[k];
+    if (s.startsWith('|')) {
+      const rows = [];
+      for (; k < lines.length && lines[k].startsWith('|'); k++) if (!/^\|[-| ]+\|$/.test(lines[k])) rows.push(lines[k].slice(1, -1).split(' | ').map(c => c.trim()));
+      k--; table(rows); continue;
+    }
+    if (s.startsWith('# ')) {
+      flow([{t: s.slice(2)}], M, W, 20, {b: true, color: CLARET});
+      flow([{t: `${L().pdfDate} ${new Date().toLocaleDateString(S.lang === 'fr' ? 'fr-FR' : 'en-GB')} · `}, {t: 'doc.castsoftware.com', u: BASE}], M, W, 9, {color: MUTE});
+      y += 6;
+    } else if (s.startsWith('## ')) {
+      y += 10; need(60);
+      flow([{t: s.slice(3)}], M, W, 14, {b: true, color: TEAL});
+      doc.setDrawColor(...TEAL); doc.setLineWidth(0.8); doc.line(M, y, M + W, y); doc.setLineWidth(0.2); y += 6;
+    } else if (s.startsWith('- ')) {
+      need(14); doc.setFontSize(10); doc.setTextColor(...CLARET); font(true); doc.text('•', M + 2, y + 10);
+      flow(inline(s.slice(2)), M + 14, W - 14, 10);
+    } else if (s.startsWith('> ')) flow(inline(s.slice(2)), M + 10, W - 10, 9.5, {i: true, color: MUTE});
+    else if (/^_.*_$/.test(s)) flow(inline(s.slice(1, -1)), M, W, 9, {i: true, color: MUTE});
+    else if (!s.trim()) y += 4;
+    else flow(inline(s), M, W, 10);
+  }
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i); font(false); doc.setFontSize(8); doc.setTextColor(...MUTE);
+    doc.text(pdfSafe(L().mdTitle), M, PH - 24); doc.text(`${i} / ${n}`, PW - M, PH - 24, {align: 'right'});
+  }
+  return doc.output('blob');
+}
+async function exportPdf() {
+  const b = $('pdf'), l = L(), d = new Date(), pad = x => String(x).padStart(2, '0');
+  const name = `${S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.pdf`;
+  b.disabled = true; b.textContent = l.pdfWait;
+  try {
+    const blob = buildPdf(await loadPdf(), markdown());
+    const dl = await dlP;
+    if (dl) {
+      try { await dl.save({filename: name, data: blob}); }
+      catch (e) { if (e?.code !== 'declined') toast(e?.code === 'host_unavailable' || e?.code === 'unavailable' ? l.pdfNA : l.pdfFail); }
+    } else if (!self.claude) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } else toast(l.pdfNA);
+  } catch { toast(l.pdfFail); }
+  finally { b.disabled = false; b.textContent = l.pdf; }
+}
 async function copy(s) { try { await navigator.clipboard.writeText(s); toast(L().copied); } catch { toast(L().refused); } }
 
 // ---------- Événements ----------
@@ -350,6 +468,7 @@ $('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi 
 $('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
 $('themes').addEventListener('click', toggleTheme);
 $('copymd').addEventListener('click', () => copy(markdown()));
+$('pdf').addEventListener('click', exportPdf);
 $('copytxt').addEventListener('click', () => copy(results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')));
 
 const h = self.claude?.hot;

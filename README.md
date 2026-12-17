@@ -20,6 +20,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
 - La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
 - **Copier en Markdown** pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
+- **Exporter en PDF** : le même rapport en PDF A4 (texte sélectionnable, liens cliquables, numéros de page), généré dans le navigateur avec jsPDF (chargé depuis cdnjs au premier export).
 - La sélection, la langue et le thème sont mémorisés dans le navigateur.
 
 ## Ligne de commande
