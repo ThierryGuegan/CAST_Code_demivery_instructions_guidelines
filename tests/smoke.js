@@ -42,8 +42,8 @@ async function download(page, button, name) {
   check(await page.$$eval('#card-mainframe details.more', e => e.every(d => !d.textContent.includes('2022'))), 'no 2022 guidance when current guidance exists');
   await page.click('#gqBlock summary');
   await page.fill('#gq', 'Faut-il un accord de confidentialité ?\n\nAccès VPN nécessaire ?');
-  check(await page.$$eval('#out ol.qs li', e => e.map(x => x.textContent).includes('Accès VPN nécessaire ?')), 'typed general questions shown in the report');
-  check(await page.evaluate(() => document.activeElement.id === 'gq' && document.getElementById('gqBlock').open), 'questions field keeps focus, placed after the general questions');
+  check(await page.$eval('#gqBlock label.gq', e => e.textContent.startsWith('Réponse aux questions')), 'field labelled "Réponse aux questions"');
+  check(await page.evaluate(() => document.activeElement.id === 'gq' && document.getElementById('gqBlock').open), 'answers field keeps focus, placed after the general questions');
   await page.click('[data-tech="web"]').catch(() => {});
   check(await page.$eval('#gqBlock', d => d.open && d.querySelector('ol + label textarea')?.value.includes('VPN')), 'block stays open after a selection change');
 

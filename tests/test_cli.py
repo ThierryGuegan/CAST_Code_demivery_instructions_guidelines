@@ -64,12 +64,12 @@ class Cli(unittest.TestCase):
         self.assertEqual(md.count("AIP V2, 2022"), 1)
         self.assertEqual(run(*SAMPLE, "--product", "v2", ok=False).returncode, 2)
 
-    def test_extra_general_questions(self):
-        q = run(*SAMPLE, "--format", "questions", "--question", "Faut-il un accord NDA ?",
-                "--question", "Accès VPN ?").stdout.decode()
+    def test_answers_to_general_questions(self):
+        q = run(*SAMPLE, "--format", "questions", "--answers", "Git interne\nContact : J. Martin").stdout.decode()
         general = q.split("## Questions générales")[1].split("\n## ")[0]
-        self.assertIn("- Faut-il un accord NDA ?\n- Accès VPN ?", general)
-        self.assertIn("- Accès VPN ?", run(*SAMPLE, "--question", "Accès VPN ?").stdout.decode())
+        self.assertIn("**Réponse aux questions :**\n\n> Git interne\n> Contact : J. Martin", general)
+        md = run(*SAMPLE, "--answers", "Git interne").stdout.decode()
+        self.assertIn("> Git interne", md.split("## Questions générales")[1].split("\n## ")[0])
 
     def test_questions(self):
         q = run(*SAMPLE, "--format", "questions").stdout.decode()
@@ -99,13 +99,13 @@ class Cli(unittest.TestCase):
 
     def test_json_round_trip(self):
         sel = self.dir / "sel.json"
-        run(*SAMPLE, "--question", "Accès VPN ?", "--tech-note", "jee=JDK 17", "-o", str(sel))
+        run(*SAMPLE, "--answers", "Accès VPN ?", "--tech-note", "jee=JDK 17", "-o", str(sel))
         d = json.loads(sel.read_text("utf-8"))
         self.assertEqual(d["tool"], "cast-delivery-guide")
-        self.assertEqual(d["questions"], "Accès VPN ?")
+        self.assertEqual(d["answers"], "Accès VPN ?")
         self.assertNotIn("product", d)
         self.assertEqual(d["selection"]["jee"]["route"], "maven")
-        direct = run(*SAMPLE, "--question", "Accès VPN ?", "--tech-note", "jee=JDK 17").stdout
+        direct = run(*SAMPLE, "--answers", "Accès VPN ?", "--tech-note", "jee=JDK 17").stdout
         self.assertEqual(run("--from", str(sel)).stdout, direct)
 
     def test_bad_selection_file(self):

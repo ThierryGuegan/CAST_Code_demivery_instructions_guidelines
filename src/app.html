@@ -181,7 +181,7 @@ const I = {
     guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
     selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
     foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLine: 'Produit', gqLbl: 'Ajouter des questions (une par ligne)',
+    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLine: 'Produit', gqLbl: 'Réponse aux questions',
     v2only: 'Seule consigne disponible : document AIP V2 (2022).', questions: 'Questions à poser au client', genQuestions: 'Questions générales à poser au client',
     zip: 'Arborescence de livraison (.zip)', saveSel: 'Enregistrer la sélection', openSel: 'Ouvrir une sélection', opened: 'Sélection chargée', badFile: "Ce fichier n'est pas une sélection du guide",
     zipReadme: 'Déposer ici les sources de cette technologie, telles que décrites ci-dessous.', zipRoot: "Un dossier de premier niveau par technologie. Le rapport complet est dans LIVRAISON.md, les questions dans QUESTIONS.md.",
@@ -197,7 +197,7 @@ const I = {
     guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
     selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
     foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLine: 'Product', gqLbl: 'Add questions (one per line)',
+    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLine: 'Product', gqLbl: 'Answers to the questions',
     v2only: 'Only guidance available: AIP V2 document (2022).', questions: 'Questions to ask the client', genQuestions: 'General questions to ask the client',
     zip: 'Delivery folder structure (.zip)', saveSel: 'Save the selection', openSel: 'Open a selection', opened: 'Selection loaded', badFile: 'This file is not a selection of the guide',
     zipReadme: 'Put the source files of this technology here, as described below.', zipRoot: 'One top-level folder per technology. The full report is in DELIVERY.md, the questions in QUESTIONS.md.',
@@ -249,7 +249,9 @@ const note = id => (S.notes[id] || '').trim();
 const showLegacy = r => !!r.t.legacy && !r.packaging.length;
 const productName = () => 'CAST Imaging (V3)';
 // Questions générales : celles du catalogue, puis celles saisies (une par ligne).
-const genQuestions = () => [...C.general_questions.map(tr), ...S.gq.split('\n').map(x => x.trim()).filter(Boolean)];
+const genQuestions = () => C.general_questions.map(tr);
+// Réponse aux questions générales (texte libre), reprise sous les questions dans les exports.
+const answersMd = () => S.gq.trim() ? ['', `**${L().gqLbl}${K()}**`, '', ...S.gq.trim().split('\n').map(x => '> ' + x)] : [];
 
 function results() {
   return C.technologies.filter(t => S.sel[t.id]).map(t => {
@@ -312,7 +314,7 @@ const gqItems = () => genQuestions().map(x => `<li>${esc(x)}</li>`).join('');
 function genQBlock() {
   const l = L();
   return `<details class="tech principles" id="gqBlock"${S.gqOpen ? ' open' : ''}><summary><h2 style="display:inline">${esc(l.genQuestions)}</h2></summary>` +
-    `<ol class="qs" id="gqList">${gqItems()}</ol>` +
+    `<ol class="qs">${gqItems()}</ol>` +
     `<label class="gq">${esc(l.gqLbl)}<textarea id="gq" rows="3" maxlength="4000">${esc(S.gq)}</textarea></label></details>`;
 }
 function principles() {
@@ -392,7 +394,7 @@ function questionsMd() {
   const l = L(), o = ['# ' + l.questions, ''];
   if (who().length) o.push(who().map(([k, v]) => `**${k}${K()}** ${v}`).join(' · '), '');
   o.push(`_${genLine()}_`, '', '## ' + l.genQuestions, '');
-  genQuestions().forEach(x => o.push('- ' + x));
+  genQuestions().forEach(x => o.push('- ' + x)); o.push(...answersMd());
   results().forEach(r => { if ((r.t.questions || []).length) { o.push('', '## ' + tr(r.t.name), ''); r.t.questions.forEach(x => o.push('- ' + tr(x))); } });
   return o.join('\n') + '\n';
 }
@@ -403,7 +405,7 @@ function markdown() {
   o.push('', '## ' + l.mdGeneral, '', `${l.ref}${K()} [Step 1 - Package the source code](${PACK})`, '');
   C.general_principles.forEach(([a, x]) => o.push(`- ${tr(x)} ([${l.mdDetail}](${PACK}#${a}))`));
   o.push('', '## ' + l.genQuestions, '');
-  genQuestions().forEach(x => o.push('- ' + x));
+  genQuestions().forEach(x => o.push('- ' + x)); o.push(...answersMd());
   res.forEach(r => o.push('', '## ' + tr(r.t.name), '', ...techMd(r)));
   if (S.nc.length) { o.push('', '## ' + l.nc, '', tr(C.not_covered_note), ''); S.nc.forEach(n => o.push('- ' + n)); }
   return o.join('\n') + '\n';
@@ -571,7 +573,7 @@ const exportMd = () => exportText(markdown(), 'md');
 // ---------- Sélection enregistrée (même format que tools/cast_delivery.py --format json) ----------
 const isoToday = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const selJson = () => JSON.stringify({tool: 'cast-delivery-guide', version: VERSION, generated: isoToday(), lang: S.lang,
-  client: S.client, project: S.project, selection: S.sel, not_covered: S.nc, notes: S.notes, questions: S.gq}, null, 2) + '\n';
+  client: S.client, project: S.project, selection: S.sel, not_covered: S.nc, notes: S.notes, answers: S.gq}, null, 2) + '\n';
 async function saveSelection() {
   try { if (!(await saveFile(fileName('json', false, S.lang === 'fr' ? 'selection-cast' : 'cast-selection'), new Blob([selJson()], {type: 'application/json'})))) copy(selJson(), L().copiedNA); }
   catch { toast(L().pdfFail); }
@@ -580,7 +582,7 @@ function loadSelection(text) {
   let d; try { d = JSON.parse(text); } catch { d = null; }
   if (!d || typeof d !== 'object' || typeof d.selection !== 'object') { toast(L().badFile); return; }
   S = {...S, lang: d.lang === 'en' || d.lang === 'fr' ? d.lang : S.lang, sel: cleanSel(d.selection), nc: (Array.isArray(d.not_covered) ? d.not_covered : []).filter(n => NC.includes(n)),
-    client: d.client, project: d.project, notes: d.notes, gq: d.questions};
+    client: d.client, project: d.project, notes: d.notes, gq: typeof d.answers === 'string' ? d.answers : d.questions};
   fixState(); fillFields(); renderStatic(); render(); toast(L().opened);
 }
 
@@ -634,8 +636,8 @@ $('picker').addEventListener('change', e => {
 for (const k of ['client', 'project']) $(k).addEventListener('input', e => { S[k] = e.target.value; renderOut(); save(); });
 $('notes').addEventListener('input', e => { S.notes[''] = e.target.value; renderOut(); save(); });
 $('only').addEventListener('change', e => { S.only = e.target.checked; renderPicker(); save(); });
-// La zone est dans le rapport : on ne met à jour que la liste, pour garder le focus et le curseur.
-$('out').addEventListener('input', e => { if (e.target.id !== 'gq') return; S.gq = e.target.value; $('gqList').innerHTML = gqItems(); save(); });
+// La zone est dans le rapport : pas de nouveau rendu pendant la saisie, pour garder le focus et le curseur.
+$('out').addEventListener('input', e => { if (e.target.id !== 'gq') return; S.gq = e.target.value; save(); });
 $('out').addEventListener('toggle', e => { if (e.target.id === 'gqBlock') S.gqOpen = e.target.open; }, true);
 $('zip').addEventListener('click', exportZip);
 $('saveSel').addEventListener('click', saveSelection);

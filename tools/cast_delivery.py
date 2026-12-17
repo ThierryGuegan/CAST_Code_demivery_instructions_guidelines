@@ -12,7 +12,7 @@ Technologie sans analyseur dédié / technology with no dedicated analyzer :
 Sélection enregistrée par la page (« Enregistrer la sélection ») :
     python3 tools/cast_delivery.py --from selection-cast-acme.json -o livraison.pdf
 
-Options : --client NOM, --project NOM, --question TEXTE, --note TEXTE, --tech-note ID=TEXTE, --lang fr|en,
+Options : --client NOM, --project NOM, --answers TEXTE, --note TEXTE, --tech-note ID=TEXTE, --lang fr|en,
     --format md|pdf|json|zip|questions, -o fichier
     (le format est déduit de l'extension de -o si --format est absent ;
      zip = arborescence de livraison, questions = questionnaire client, json = sélection réutilisable)
@@ -58,14 +58,14 @@ I = {
                ref="Référence", detail="détail", deliver="À livrer", comp="Compléments", section="section", guide="Guide de livraison",
                support="support", docs="Documentation", fw="Extensions des options cochées", nc="Sans analyseur dédié (à valider avec CAST)", versions="Versions couvertes",
                nopack="Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.",
-               product="Produit", notes="Notes", selected="Sélection", questions="Questions à poser au client", gen_questions="Questions générales à poser au client",
+               product="Produit", notes="Notes", selected="Sélection", questions="Questions à poser au client", gen_questions="Questions générales à poser au client", answers="Réponse aux questions",
                zip_readme="Déposer ici les sources de cette technologie, telles que décrites ci-dessous.",
                zip_root="Un dossier de premier niveau par technologie. Le rapport complet est dans LIVRAISON.md, les questions dans QUESTIONS.md."),
     "en": dict(title="CAST source code delivery instructions", client="Client", project="Project", generated="Generated on", tool="CAST delivery guide", table="| Technology | Route / platform | Options |", general="General principles",
                ref="Reference", detail="details", deliver="What to deliver", comp="More details", section="section", guide="Delivery guide",
                support="support", docs="Documentation", fw="Extensions for the ticked options", nc="No dedicated analyzer (check with CAST)", versions="Covered versions",
                nopack="No dedicated section on the packaging page: follow the general principles and the documentation below.",
-               product="Product", notes="Notes", selected="Selection", questions="Questions to ask the client", gen_questions="General questions to ask the client",
+               product="Product", notes="Notes", selected="Selection", questions="Questions to ask the client", gen_questions="General questions to ask the client", answers="Answers to the questions",
                zip_readme="Put the source files of this technology here, as described below.",
                zip_root="One top-level folder per technology. The full report is in DELIVERY.md, the questions in QUESTIONS.md."),
 }
@@ -124,11 +124,11 @@ def results(sel):
 class Report:
     """Une sélection et tout ce qui l'accompagne ; produit les mêmes textes que la page."""
 
-    def __init__(self, sel, nc, lang="fr", client="", project="", notes=None, questions=""):
+    def __init__(self, sel, nc, lang="fr", client="", project="", notes=None, answers=""):
         self.sel, self.nc, self.lang = sel, nc, lang
         self.client, self.project = (client or "").strip(), (project or "").strip()
         self.notes = {k: v.strip() for k, v in (notes or {}).items() if isinstance(v, str) and v.strip()}
-        self.extra = questions if isinstance(questions, str) else ""
+        self.answers = answers.strip() if isinstance(answers, str) else ""
         self.l, self.k = I[lang], (" :" if lang == "fr" else ":")
         self.res = results(sel)
 
@@ -146,16 +146,19 @@ class Report:
         return bool(r["t"].get("legacy")) and not r["packaging"]
 
     def gen_questions(self):
-        """Questions générales du catalogue, puis celles saisies (une par ligne)."""
-        return [tr(x, self.lang) for x in C["general_questions"]] + [x.strip() for x in self.extra.split("\n") if x.strip()]
+        """Questions générales du catalogue, suivies de la réponse saisie (texte libre)."""
+        o = [f"- {tr(x, self.lang)}" for x in C["general_questions"]]
+        if self.answers:
+            o += ["", f"**{self.l['answers']}{self.k}**", "", *self.quote(self.answers)]
+        return o
+
+    def quote(self, text):
+        return [f"> {x}" for x in text.split("\n")]
 
     def sel_line(self, r):
         t, lang = r["t"], self.lang
         parts = [tr(r["route"]["name"], lang)] if r["route"] and len(t.get("routes", [])) > 1 else []
         return " · ".join(parts + [tr(o["label"], lang) for o in r["options"]])
-
-    def quote(self, text):
-        return [f"> {x}" for x in text.split("\n")]
 
     def head(self):
         l, k = self.l, self.k
@@ -216,7 +219,7 @@ class Report:
             o.append(f"| {tr(r['t']['name'], lang)} | {tr(r['route']['name'], lang) if r['route'] else ''} | {', '.join(tr(x['label'], lang) for x in r['options'])} |")
         o += ["", f"## {l['general']}", "", f"{l['ref']}{k} [Step 1 - Package the source code]({PACK})", ""]
         o += [f"- {tr(x, lang)} ([{l['detail']}]({PACK}#{a}))" for a, x in C["general_principles"]]
-        o += ["", f"## {l['gen_questions']}", ""] + [f"- {x}" for x in self.gen_questions()]
+        o += ["", f"## {l['gen_questions']}", ""] + self.gen_questions()
         for r in self.res:
             o += ["", f"## {tr(r['t']['name'], lang)}", ""] + self.tech(r)
         if self.nc:
@@ -228,7 +231,7 @@ class Report:
         o = [f"# {l['questions']}", ""]
         if self.who():
             o += [" · ".join(f"**{x}{k}** {v}" for x, v in self.who()), ""]
-        o += [f"_{gen_line(lang)}_", "", f"## {l['gen_questions']}", ""] + [f"- {x}" for x in self.gen_questions()]
+        o += [f"_{gen_line(lang)}_", "", f"## {l['gen_questions']}", ""] + self.gen_questions()
         for r in self.res:
             if r["t"].get("questions"):
                 o += ["", f"## {tr(r['t']['name'], lang)}", ""] + [f"- {tr(x, lang)}" for x in r["t"]["questions"]]
@@ -245,7 +248,7 @@ class Report:
     def selection_json(self):
         return json.dumps({"tool": "cast-delivery-guide", "version": VERSION, "generated": datetime.date.today().isoformat(),
                            "lang": self.lang, "client": self.client, "project": self.project,
-                           "selection": self.sel, "not_covered": self.nc, "notes": self.notes, "questions": self.extra}, ensure_ascii=False, indent=2) + "\n"
+                           "selection": self.sel, "not_covered": self.nc, "notes": self.notes, "answers": self.answers}, ensure_ascii=False, indent=2) + "\n"
 
     def skeleton(self):
         """Fichiers de l'arborescence de livraison : un dossier de premier niveau par technologie."""
@@ -303,7 +306,7 @@ def load_selection(path, ap):
         sel[tid] = s
     notes = {k: v for k, v in (d.get("notes") or {}).items() if (k == "" or k in TECH) and isinstance(v, str)}
     nc = [n for n in d.get("not_covered", []) if n in NC]
-    return sel, nc, d.get("client") or "", d.get("project") or "", notes, d.get("questions") if isinstance(d.get("questions"), str) else "", d.get("lang")
+    return sel, nc, d.get("client") or "", d.get("project") or "", notes, next((v for v in (d.get("answers"), d.get("questions")) if isinstance(v, str)), ""), d.get("lang")
 
 
 def main():
@@ -315,7 +318,7 @@ def main():
     ap.add_argument("--project", default="", metavar="NOM", help="nom du projet ou de l'application")
     ap.add_argument("--lang", choices=["fr", "en"])
     ap.add_argument("--from", dest="from_file", metavar="FICHIER.json", help="sélection enregistrée par la page (« Enregistrer la sélection ») ou par --format json")
-    ap.add_argument("--question", action="append", default=[], metavar="TEXTE", help="question générale à poser au client, ajoutée aux questions standard (répétable)")
+    ap.add_argument("--answers", metavar="TEXTE", help="réponse aux questions générales, reprise sous ces questions")
     ap.add_argument("--note", metavar="TEXTE", help="notes générales, reprises dans le rapport")
     ap.add_argument("--tech-note", action="append", default=[], metavar="ID=TEXTE", help="notes pour une technologie (répétable)")
     ap.add_argument("--format", choices=FORMATS)
@@ -347,9 +350,9 @@ def main():
         for g in C["not_covered"]:
             print(f"  [{tr(g['name'], lg)}] " + " | ".join(g["items"]))
         return
-    sel, nc, client, project, notes, questions, lang = {}, [], "", "", {}, "", None
+    sel, nc, client, project, notes, answers, lang = {}, [], "", "", {}, "", None
     if a.from_file:
-        sel, nc, client, project, notes, questions, lang = load_selection(a.from_file, ap)
+        sel, nc, client, project, notes, answers, lang = load_selection(a.from_file, ap)
     for n in a.not_covered:
         if n not in NC:
             ap.error(f"technologie inconnue : {n} (voir --list)")
@@ -367,7 +370,7 @@ def main():
     if not sel and not nc:
         ap.error("rien de sélectionné : utilisez --select ou --from (voir --list)")
     rep = Report(sel, nc, a.lang or lang if (a.lang or lang) in ("fr", "en") else "fr",
-                 a.client or client, a.project or project, notes, "\n".join(x for x in [questions] + a.question if x.strip()))
+                 a.client or client, a.project or project, notes, a.answers if a.answers is not None else answers)
     fmt = a.format or (Path(a.output).suffix.lower().lstrip(".") if a.output else "md")
     fmt = fmt if fmt in FORMATS else "md"
     if fmt == "pdf":

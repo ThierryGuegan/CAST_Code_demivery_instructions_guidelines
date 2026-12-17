@@ -24,7 +24,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 - **Client / Projet** (en haut de page) : repris en tête du rapport, dans les exports (Markdown, liste, PDF et son pied de page) et dans le nom des fichiers exportés.
 - **Produit** : CAST Imaging (V3) uniquement. Les consignes du document 2022 (AIP V2) ne sont reprises que pour les technologies qui n'ont qu'elles (PowerBuilder, VB6, Flex…), signalées comme telles.
 - **Sélection uniquement** : n'affiche que les technologies et options cochées (pratique pour relire une longue sélection, par exemple les 224 options Java).
-- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports. Sous les questions générales du rapport, la zone **Ajouter des questions** reçoit vos propres questions, une par ligne.
+- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports. Sous les questions générales du rapport, la zone **Réponse aux questions** reçoit les réponses du client ; elles sont reprises dans les exports.
 - **Notes** : notes générales (en haut de page) et notes par technologie (sous ses options), reprises dans le rapport et les exports.
 - **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter la liste** : la liste des technologies retenues (avec route et options), en fichier texte.
@@ -55,7 +55,7 @@ python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lan
 python3 tools/cast_delivery.py --from selection-cast-acme.json -o livraison-acme.zip
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--version`, `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--from FICHIER.json` (sélection enregistrée par la page), `--question TEXTE` (question générale ajoutée, répétable), `--note TEXTE`, `--tech-note ID=TEXTE` (répétable), `--lang fr|en`, `--format md|pdf|json|zip|questions` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le Markdown, le ZIP et le PDF sont les mêmes que ceux de la page. Python 3.10+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--version`, `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--from FICHIER.json` (sélection enregistrée par la page), `--answers TEXTE` (réponse aux questions générales), `--note TEXTE`, `--tech-note ID=TEXTE` (répétable), `--lang fr|en`, `--format md|pdf|json|zip|questions` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le Markdown, le ZIP et le PDF sont les mêmes que ceux de la page. Python 3.10+, sans dépendance.
 
 ## Structure
 
