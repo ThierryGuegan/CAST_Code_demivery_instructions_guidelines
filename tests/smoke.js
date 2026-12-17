@@ -29,7 +29,7 @@ async function download(page, button, name) {
   await page.fill('#client', 'ACME');
   await page.fill('#notes', 'Livraison prévue fin janvier.');
   await page.fill('#n-jee', 'JDK 17, Nexus interne');
-  check((await page.textContent('.whoLine')).includes('CAST Imaging (V3)'), 'product line in the report');
+  check(!(await page.textContent('#out')).includes('Généré le') && (await page.textContent('.whoLine')).includes('ACME'), 'no product/date line in the page report, client kept');
   check(await page.isVisible('#card-jee'), 'JEE card shown');
 
   const before = await page.$$eval('#picker input[type=checkbox]', e => e.length);

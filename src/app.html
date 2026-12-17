@@ -333,7 +333,8 @@ function renderOut() {
   const l = L(), res = results();
   if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles() + genQBlock(); return; }
   $('out').innerHTML =
-    `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).concat(`${esc(l.productLine)}${K()} <b>${esc(productName())}</b>`, esc(genLine())).join(' · ')}</p>` +
+    // Produit, date et version : seulement dans les exports (la version est déjà dans le pied de page).
+    (who().length ? `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).join(' · ')}</p>` : '') +
     (note('') ? `<div class="notes">${esc(note(''))}</div>` : '') +
     `<h2>${esc(l.count(res.length))}</h2>` +
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +

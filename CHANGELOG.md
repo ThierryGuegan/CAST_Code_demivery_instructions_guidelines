@@ -4,6 +4,7 @@ Le numéro de version est dans le fichier `VERSION`. Il est repris par la page (
 Numérotation : `MAJEUR.MINEUR.CORRECTIF`. On augmente le mineur pour un ajout (technologies, fonctions) et le correctif pour une correction.
 
 ## 1.6.0 (17/12/2026)
+- La ligne « Produit · Généré le · version » n'apparaît plus dans le rapport affiché (la version est dans le pied de page) ; elle reste dans les exports.
 - Produit unique **CAST Imaging (V3)** : suppression du choix CAST AIP (V2) (page) et de l'option `--product` (CLI). Les consignes 2022 ne sont reprises que pour les technologies qui n'ont qu'elles.
 - Zone de saisie **Réponse aux questions**, juste après les questions générales du rapport ; la réponse est reprise sous ces questions dans les exports, `QUESTIONS.md` et la sélection enregistrée. Option `--answers` du CLI.
 
