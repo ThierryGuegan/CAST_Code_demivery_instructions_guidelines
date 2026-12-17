@@ -9,7 +9,7 @@ Sélection / selection :  --select ID[:ROUTE][+OPTION,OPTION...]   (répétable 
 Technologie sans analyseur dédié / technology with no dedicated analyzer :
     --not-covered "Delphi / Pascal"   (répétable ; valeurs : voir --list)
 
-Options : --lang fr|en, --format md|pdf|json, -o fichier.md|fichier.pdf
+Options : --client NOM, --project NOM, --lang fr|en, --format md|pdf|json, -o fichier.md|fichier.pdf
     (le format est déduit de l'extension de -o si --format est absent ; pdf : voir tools/md2pdf.py)
 """
 import argparse
@@ -34,11 +34,11 @@ def by_cat(opts):
     return [(c, os) for c, os in g if os]
 SUPPORT = {"fr": {"étendu": "étendu", "limité": "limité"}, "en": {"étendu": "extended", "limité": "limited"}}
 I = {
-    "fr": dict(title="Instructions de livraison CAST", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
+    "fr": dict(title="Instructions de livraison CAST", client="Client", project="Projet", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
                ref="Référence", detail="détail", deliver="À livrer", comp="Compléments", section="section", guide="Guide de livraison",
                support="support", docs="Documentation", fw="Extensions des options cochées", nc="Sans analyseur dédié (à valider avec CAST)", versions="Versions couvertes",
                nopack="pas de section dédiée sur la page de packaging ; suivre les principes généraux et la documentation ci-dessous."),
-    "en": dict(title="CAST source code delivery instructions", table="| Technology | Route / platform | Options |", general="General principles",
+    "en": dict(title="CAST source code delivery instructions", client="Client", project="Project", table="| Technology | Route / platform | Options |", general="General principles",
                ref="Reference", detail="details", deliver="What to deliver", comp="More details", section="section", guide="Delivery guide",
                support="support", docs="Documentation", fw="Extensions for the ticked options", nc="No dedicated analyzer (check with CAST)", versions="Covered versions",
                nopack="no dedicated section on the packaging page; follow the general principles and the documentation below."),
@@ -95,11 +95,15 @@ def results(sel):
     return out
 
 
-def markdown(res, nc, lang):
+def markdown(res, nc, lang, client="", project=""):
     l = I[lang]
     k = " :" if lang == "fr" else ":"
     q = (lambda x: f"« {x} »") if lang == "fr" else (lambda x: f"“{x}”")
-    o = [f"# {l['title']}", "", l["table"], "|---|---|---|"]
+    o = [f"# {l['title']}", ""]
+    who = [(x, v.strip()) for x, v in ((l["client"], client), (l["project"], project)) if v and v.strip()]
+    if who:
+        o += [" · ".join(f"**{x}{k}** {v}" for x, v in who), ""]
+    o += [l["table"], "|---|---|---|"]
     for r in res:
         o.append(f"| {tr(r['t']['name'], lang)} | {tr(r['route']['name'], lang) if r['route'] else ''} | {', '.join(tr(x['label'], lang) for x in r['options'])} |")
     o += ["", f"## {l['general']}", "", f"{l['ref']}{k} [Step 1 - Package the source code]({PACK})", ""]
@@ -147,6 +151,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--select", action="append", default=[], metavar="ID[:ROUTE][+OPT,...]")
     ap.add_argument("--not-covered", action="append", default=[], metavar="NOM")
+    ap.add_argument("--client", default="", metavar="NOM", help="nom du client (en tête du rapport)")
+    ap.add_argument("--project", default="", metavar="NOM", help="nom du projet ou de l'application")
     ap.add_argument("--lang", choices=["fr", "en"], default="fr")
     ap.add_argument("--format", choices=["md", "pdf", "json"])
     ap.add_argument("-o", "--output")
@@ -190,16 +196,17 @@ def main():
     if fmt == "pdf":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from md2pdf import md_to_pdf
-        pdf = md_to_pdf(markdown(results(sel), nc, a.lang), a.lang)
+        pdf = md_to_pdf(markdown(results(sel), nc, a.lang, a.client, a.project), a.lang,
+                         " · ".join(x for x in (I[a.lang]["title"], a.client.strip(), a.project.strip()) if x))
         if a.output:
             Path(a.output).write_bytes(pdf)
         else:
             sys.stdout.buffer.write(pdf)
         return
     if fmt == "json":
-        out = json.dumps({"selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
+        out = json.dumps({"client": a.client, "project": a.project, "selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
     else:
-        out = markdown(results(sel), nc, a.lang)
+        out = markdown(results(sel), nc, a.lang, a.client, a.project)
     if a.output:
         Path(a.output).write_text(out, encoding="utf-8")
     else:

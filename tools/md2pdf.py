@@ -191,7 +191,7 @@ class Doc:
             self.y += h
         self.y += 6
 
-    def render(self, md, lang="fr"):
+    def render(self, md, lang="fr", footer=None):
         lines = md.split("\n")
         title, k = "", 0
         while k < len(lines):
@@ -233,9 +233,9 @@ class Doc:
         n = len(self.pages)
         for i, p in enumerate(self.pages, 1):
             r, g, b = (c / 255 for c in MUTE)
-            footer = f"{i} / {n}"
-            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {M:.2f} 24 Td {_pdfstr(safe(title))} Tj ET")
-            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {PW - M - width(footer, 8):.2f} 24 Td {_pdfstr(footer)} Tj ET")
+            num = f"{i} / {n}"
+            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {M:.2f} 24 Td {_pdfstr(safe(footer or title))} Tj ET")
+            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {PW - M - width(num, 8):.2f} 24 Td {_pdfstr(num)} Tj ET")
         return self
 
     def output(self, title=""):
@@ -258,7 +258,7 @@ class Doc:
             kids.append(add(f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {PW} {PH}] /Resources {res} /Contents {cid} 0 R{ann} >>".encode()))
         objs[pages_id - 1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
         cat = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode())
-        info = add(f"<< /Title {_pdfstr(safe(title))} /Producer (cast_delivery.py) >>".encode())
+        info = add(f"<< /Title <{(chr(0xFEFF) + title).encode('utf-16-be').hex().upper()}> /Producer (cast_delivery.py) >>".encode())
         out, offs = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"), []
         for i, body in enumerate(objs, 1):
             offs.append(len(out))
@@ -270,9 +270,10 @@ class Doc:
         return bytes(out)
 
 
-def md_to_pdf(md, lang="fr"):
+def md_to_pdf(md, lang="fr", footer=None):
+    """footer : texte du pied de page (par défaut, le titre du document)."""
     title = next((s[2:] for s in md.split("\n") if s.startswith("# ")), "")
-    return Doc().render(md, lang).output(title)
+    return Doc().render(md, lang, footer).output(footer or title)
 
 
 def main():

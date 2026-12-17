@@ -26,6 +26,11 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8p
 h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:800}
 h3{font-size:16px;margin:16px 0 6px}
 p.lead{max-width:70ch;margin:0;color:var(--mute)}
+.who{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:14px}
+.who label{display:grid;gap:2px;flex:1 1 240px;max-width:340px;font-size:13px;font-weight:600;color:var(--mute)}
+.who input{font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+.who input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+p.whoLine{margin:0 0 8px;color:var(--mute)}p.whoLine b{color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;color:var(--teal);min-height:44px;padding:0 12px}
 .seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
@@ -87,6 +92,10 @@ footer{color:var(--mute);font-size:13px}
   <div>
     <h1 id="t-title">Guide de livraison CAST</h1>
     <p class="lead" id="t-lead"></p>
+    <div class="who">
+      <label><span id="l-client"></span><input type="text" id="client" autocomplete="organization" maxlength="120"></label>
+      <label><span id="l-project"></span><input type="text" id="project" autocomplete="off" maxlength="120"></label>
+    </div>
   </div>
   <div class="ctrls">
     <div class="seg" role="group" aria-label="Langue / Language" id="langs">
@@ -149,6 +158,7 @@ const I = {
     guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
     selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
     foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
+    client: 'Client', project: 'Projet', clientPh: 'Nom du client', projectPh: "Nom du projet ou de l'application",
     mdTitle: 'Instructions de livraison CAST', mdTable: '| Technologie | Route / plateforme | Options |', mdDetail: 'détail', mdComp: 'Compléments', mdGeneral: 'Principes généraux'},
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
@@ -160,6 +170,7 @@ const I = {
     guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
     selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
     foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
+    client: 'Client', project: 'Project', clientPh: 'Client name', projectPh: 'Project or application name',
     mdTitle: 'CAST source code delivery instructions', mdTable: '| Technology | Route / platform | Options |', mdDetail: 'details', mdComp: 'More details', mdGeneral: 'General principles'}
 };
 const SUPPORT = {fr: {'étendu': 'étendu', 'limité': 'limité'}, en: {'étendu': 'extended', 'limité': 'limited'}};
@@ -172,14 +183,16 @@ const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel
 
 let stored = null;
 try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
-let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: ''};
+let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: '', client: '', project: ''};
 if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)).map(([id, v]) => [id, {...v, opts: (v.opts || []).filter(o => (T(id).options || []).some(x => x.id === o))}]))};
 S.nc = (S.nc || []).filter(n => NC.includes(n));
 S.f = {}; S.open = {};
-const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc}));
+const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc, client: S.client, project: S.project}));
 
 const L = () => I[S.lang];
 const K = () => S.lang === 'fr' ? ' :' : ':';
+const who = () => [[L().client, S.client.trim()], [L().project, S.project.trim()]].filter(([, v]) => v);
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const Q = x => S.lang === 'fr' ? `« ${x} »` : `“${x}”`;
 const tr = x => x == null ? '' : typeof x === 'string' ? x : (x[S.lang] || x.fr);
 const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
@@ -257,6 +270,7 @@ function renderOut() {
   const l = L(), res = results();
   if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles(); return; }
   $('out').innerHTML =
+    (who().length ? `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).join(' · ')}</p>` : '') +
     `<h2>${esc(l.count(res.length))}</h2>` +
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
     (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><p>${esc(tr(C.not_covered_note))}</p><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
@@ -280,6 +294,7 @@ function renderOut() {
 
 function markdown() {
   const l = L(), res = results(), o = ['# ' + l.mdTitle, ''];
+  if (who().length) o.push(who().map(([k, v]) => `**${k}${K()}** ${v}`).join(' · '), '');
   o.push(l.mdTable, '|---|---|---|');
   res.forEach(r => o.push(`| ${tr(r.t.name)} | ${r.route ? tr(r.route.name) : ''} | ${r.options.map(x => tr(x.label)).join(', ')} |`));
   o.push('', '## ' + l.mdGeneral, '', `${l.ref}${K()} [Step 1 - Package the source code](${PACK})`, '');
@@ -311,7 +326,7 @@ function renderStatic() {
   document.documentElement.lang = S.lang;
   document.title = l.title;
   $('t-title').textContent = l.title;
-  $('t-lead').textContent = l.lead; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
+  $('t-lead').textContent = l.lead; $('l-client').textContent = l.client; $('l-project').textContent = l.project; $('client').placeholder = l.clientPh; $('project').placeholder = l.projectPh; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
   $('none').textContent = l.none; $('sample').textContent = l.sample;
   $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = l.foot;
@@ -429,11 +444,12 @@ function buildPdf(JsPDF, md) {
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
     doc.setPage(i); font(false); doc.setFontSize(8); doc.setTextColor(...MUTE);
-    doc.text(pdfSafe(L().mdTitle), M, PH - 24); doc.text(`${i} / ${n}`, PW - M, PH - 24, {align: 'right'});
+    doc.text(pdfSafe([L().mdTitle, ...who().map(([, v]) => v)].join(' · ')), M, PH - 24); doc.text(`${i} / ${n}`, PW - M, PH - 24, {align: 'right'});
   }
   return doc.output('blob');
 }
-const fileName = (ext, list) => { const d = new Date(), pad = x => String(x).padStart(2, '0'); return `${list ? (S.lang === 'fr' ? 'technologies-cast' : 'cast-technologies') : S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
+const fileName = (ext, list) => { const d = new Date(), pad = x => String(x).padStart(2, '0'); const w = [S.client, S.project].map(slug).filter(Boolean).join('-');
+  return `${list ? (S.lang === 'fr' ? 'technologies-cast' : 'cast-technologies') : S.lang === 'fr' ? 'livraison-cast' : 'cast-delivery'}${w ? '-' + w : ''}-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.${ext}`; };
 // Renvoie false si le téléchargement est impossible dans cette vue (le texte est alors copié par l'appelant).
 async function saveFile(name, blob) {
   const dl = await dlP;
@@ -473,6 +489,7 @@ $('picker').addEventListener('change', e => {
   else if (d.nc) { x.checked ? S.nc.push(d.nc) : S.nc.splice(S.nc.indexOf(d.nc), 1); }
   const id = x.id; render(); $(id)?.focus();
 });
+for (const k of ['client', 'project']) $(k).addEventListener('input', e => { S[k] = e.target.value; renderOut(); save(); });
 $('q').addEventListener('input', e => { S.q = e.target.value; S.f = {}; renderPicker(); });
 $('picker').addEventListener('input', e => {
   const id = e.target.dataset.f; if (!id) return;
@@ -486,14 +503,16 @@ $('langs').addEventListener('click', e => { const b = e.target.closest('button')
 $('themes').addEventListener('click', toggleTheme);
 $('copymd').addEventListener('click', exportMd);
 $('pdf').addEventListener('click', exportPdf);
-const listText = () => (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
+const listText = () => (who().length ? who().map(([k, v]) => `${k}${K()} ${v}`).join('\n') + '\n\n' : '') + (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
 $('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true));
 
 const h = self.claude?.hot;
-h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q}));
+h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q, client: S.client, project: S.project}));
 const start = d => {
-  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: (d.nc || []).filter(n => NC.includes(n)), q: d.q || ''}; $('q').value = d.q || ''; }
+  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: (d.nc || []).filter(n => NC.includes(n)), q: d.q || '', client: d.client || '', project: d.project || ''}; $('q').value = d.q || ''; }
   else if (!stored) { S.sel = sample(); }
+  S.client = String(S.client || ''); S.project = String(S.project || '');
+  $('client').value = S.client; $('project').value = S.project;
   renderStatic(); render();
 };
 if (h?.ready) h.ready(start); else start(h?.data);
