@@ -1,6 +1,7 @@
 # Guide de livraison CAST / CAST delivery guide
 
 Outil qui aide à préparer la livraison du code source d'une application pour CAST Imaging.
+Le catalogue reprend la liste officielle des technologies couvertes par CAST Imaging V3 (542 frameworks, bibliothèques, SGBD et services, chacun relié à son extension), plus les technologies V2 (PowerBuilder, VB6, Siebel, TIBCO…).
 On **coche les technologies** de l'application, on choisit pour chacune la **route de build ou la plateforme** (Maven, Gradle, z/OS, Micro Focus, IBM i…) et les **options** utilisées (CICS, IMS, Db2, frameworks…). L'outil liste alors :
 
 1. **ce qu'il faut livrer** (résumé de la page CAST *Step 1 - Package the source code*, complété par l'ancien document *Source Code Delivery Instructions* de 2022) ;
@@ -16,7 +17,8 @@ Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>
 
 Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 
-- Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options.
+- Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
+- La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
 - **Copier en Markdown** pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - La sélection, la langue et le thème sont mémorisés dans le navigateur.
 
@@ -34,7 +36,7 @@ python3 tools/cast_delivery.py --select jee:maven+web,db,hibernate --select sql 
 python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lang en
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). Autres options : `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|json`, `-o fichier`. Python 3.8+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|json`, `-o fichier`. Python 3.8+, sans dépendance.
 
 ## Structure
 
@@ -55,10 +57,13 @@ Les textes sont soit une chaîne (identique dans les deux langues), soit `{"fr":
 - `packaging` : `[ancre, conditions, points à livrer]`, ancre de la page *packaging-instructions* ;
 - `legacy` (optionnel) : `[section, points]` du document 2022 ;
 - `routes` (optionnel) : `{id, name, path, support, note, default, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
-- `options` (optionnel) : `{id, label, path, default}` ; `path` = page de l'extension CAST ;
+- `options` (optionnel) : `{id, label, path, main, default}` ; `path` = page de l'extension CAST ; `main` = affichée directement (sinon dans « Toutes les technologies couvertes ») ;
+- `versions` (optionnel) : versions couvertes, reprises de la liste CAST ;
 
 Conditions : liste vide = toujours ; `@id` = technologie cochée ; `#id` = option cochée de la même technologie ; `route:id` = route choisie.
 
 Après modification : `python3 tools/build.py`.
+
+Liste des technologies couvertes : <https://doc.castsoftware.com/imaging/covered-technos/> (fichier de données de la page, récupéré le 17/12/2026).
 
 Les liens ont été vérifiés le 16/12/2026 contre le menu de doc.castsoftware.com et les ancres des pages *expected-input* et *packaging-instructions*.

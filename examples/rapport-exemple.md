@@ -2,10 +2,10 @@
 
 | Technologie | Route / plateforme | Options |
 |---|---|---|
-| Java / JEE | Maven | Interface web (JSP, JSF, HTML/JS), Accès base de données (JDBC, JPA…), Services et messaging (REST, SOAP, JMS…), Spring MVC / Spring Boot, Hibernate |
+| Java / JEE | Maven | Interface web (JSP, JSF, HTML/JS), Accès base de données (JDBC, JPA…), Services et messaging (REST, SOAP, JMS…), Spring Boot, Hibernate |
+| TypeScript / JavaScript moderne (Angular, React, Vue.js) |  |  |
 | Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler) | IBM z/OS | CICS, Db2 / base SQL, Ordonnanceur (Control-M, TWS, $Universe…) |
-| Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.) |  |  |
-| TypeScript, Angular, React, Vue.js |  |  |
+| Bases de données / SQL (PL/SQL, T-SQL, DB2, etc.) |  | IBM Db2 for zOS, Oracle PLSQL |
 | Scripts Shell (sh, bash, ksh) |  |  |
 | Files de messages (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka) |  |  |
 
@@ -22,6 +22,8 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Un seul ZIP (ou dossier source), un dossier de premier niveau par technologie ; zipper le contenu du dossier parent, pas le dossier lui-même. ([détail](https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#package-structure))
 
 ## Java / JEE
+
+_Versions couvertes : Java : 1.1 - 1.4 and 5 - 25 ; Eclipse Project (Java) : 3.x and more ; Java Server Pages : 1 - 2.3_
 
 **À livrer :**
 
@@ -57,8 +59,27 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 
 **Extensions des options cochées :**
 
-- [Spring MVC / Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.springmvc/)
+- [Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jee/)
 - [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
+
+## TypeScript / JavaScript moderne (Angular, React, Vue.js)
+
+_Versions couvertes : Javascript : 1 - 1.8.x to ECMA 6 ; TypeScript : 1.x - 5.x_
+
+**À livrer :**
+
+- Code source avant compilation, avec fichiers de projet et de configuration
+- Angular : .ts, .html, .css, .scss (exclure les spec.ts)
+- ReactJS : .js (exclure spec et tests)
+- package.json et package-lock.json, sans node_modules
+- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#web
+
+**Documentation :**
+
+- Instructions de livraison : [TypeScript and Frameworks (Angular, React, Node.js, etc.)](https://doc.castsoftware.com/technologies/web/typescript/com.castsoftware.typescript/)
+- Extension / analyseur : [React.js](https://doc.castsoftware.com/technologies/web/reactjs/com.castsoftware.reactjs/)
+- Extension / analyseur : [Vue.js](https://doc.castsoftware.com/technologies/web/vuejs/com.castsoftware.vuejs/)
+- Technologies couvertes : [Web Covered Technologies](https://doc.castsoftware.com/technologies/web/covered-technos/)
 
 ## Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)
 
@@ -122,22 +143,10 @@ Référence : [Step 1 - Package the source code](https://doc.castsoftware.com/im
 - Configuration d'analyse : [Configuration d'analyse SQL](https://doc.castsoftware.com/technologies/sql/analysis-config/)
 - Technologies couvertes : [SQL Covered Technologies](https://doc.castsoftware.com/technologies/sql/covered-technos/)
 
-## TypeScript, Angular, React, Vue.js
+**Extensions des options cochées :**
 
-**À livrer :**
-
-- Code source avant compilation, avec fichiers de projet et de configuration
-- Angular : .ts, .html, .css, .scss (exclure les spec.ts)
-- ReactJS : .js (exclure spec et tests)
-- package.json et package-lock.json, sans node_modules
-- Référence : https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#web
-
-**Documentation :**
-
-- Instructions de livraison : [TypeScript and Frameworks (Angular, React, Node.js, etc.)](https://doc.castsoftware.com/technologies/web/typescript/com.castsoftware.typescript/)
-- Extension / analyseur : [React.js](https://doc.castsoftware.com/technologies/web/reactjs/com.castsoftware.reactjs/)
-- Extension / analyseur : [Vue.js](https://doc.castsoftware.com/technologies/web/vuejs/com.castsoftware.vuejs/)
-- Technologies couvertes : [Web Covered Technologies](https://doc.castsoftware.com/technologies/web/covered-technos/)
+- [IBM Db2 for zOS](https://doc.castsoftware.com/technologies/sql/extensions/com.castsoftware.sql.movetocloud/)
+- [Oracle PLSQL](https://doc.castsoftware.com/technologies/sql/extensions/com.castsoftware.sql.movetocloud/)
 
 ## Scripts Shell (sh, bash, ksh)
 

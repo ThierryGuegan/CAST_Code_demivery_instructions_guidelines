@@ -27,11 +27,11 @@ SUPPORT = {"fr": {"étendu": "étendu", "limité": "limité"}, "en": {"étendu":
 I = {
     "fr": dict(title="Instructions de livraison CAST", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
                ref="Référence", detail="détail", deliver="À livrer", comp="Compléments", section="section", guide="Guide de livraison",
-               support="support", docs="Documentation", fw="Extensions des options cochées", nc="Sans analyseur dédié (à valider avec CAST)",
+               support="support", docs="Documentation", fw="Extensions des options cochées", nc="Sans analyseur dédié (à valider avec CAST)", versions="Versions couvertes",
                nopack="pas de section dédiée sur la page de packaging ; suivre les principes généraux et la documentation ci-dessous."),
     "en": dict(title="CAST source code delivery instructions", table="| Technology | Route / platform | Options |", general="General principles",
                ref="Reference", detail="details", deliver="What to deliver", comp="More details", section="section", guide="Delivery guide",
-               support="support", docs="Documentation", fw="Extensions for the ticked options", nc="No dedicated analyzer (check with CAST)",
+               support="support", docs="Documentation", fw="Extensions for the ticked options", nc="No dedicated analyzer (check with CAST)", versions="Covered versions",
                nopack="no dedicated section on the packaging page; follow the general principles and the documentation below."),
 }
 
@@ -98,6 +98,8 @@ def markdown(res, nc, lang):
     for r in res:
         t = r["t"]
         o += ["", f"## {tr(t['name'], lang)}", ""]
+        if t.get("versions"):
+            o += [f"_{l['versions']}{k} {' ; '.join(f'{x}{k} {y}' for x, y in t['versions'])}_", ""]
         if r["packaging"]:
             o += [f"**{l['deliver']}{k}**", ""]
             for a, _c, bullets in r["packaging"]:
@@ -134,15 +136,24 @@ def main():
     ap.add_argument("--format", choices=["md", "json"], default="md")
     ap.add_argument("-o", "--output")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--list-options", metavar="ID", help="toutes les options d'une technologie")
     a = ap.parse_args()
 
+    if a.list_options:
+        if a.list_options not in TECH:
+            ap.error(f"technologie inconnue : {a.list_options} (voir --list)")
+        for o in TECH[a.list_options].get("options", []):
+            print(f"{o['id']:40} {tr(o['label'], a.lang)}")
+        return
     if a.list:
         for t in C["technologies"]:
             print(f"{t['id']:13} {tr(t['name'], a.lang)}")
             if t.get("routes"):
                 print(f"{'':13}   routes  : " + ", ".join(r["id"] + ("*" if r.get("default") else "") for r in t["routes"]))
             if t.get("options"):
-                print(f"{'':13}   options : " + ", ".join(o["id"] for o in t["options"]))
+                main = [o["id"] for o in t["options"] if o.get("main")]
+                more = len(t["options"]) - len(main)
+                print(f"{'':13}   options : " + ", ".join(main) + (f" (+{more} : --list-options {t['id']})" if more else ""))
         print("\n--not-covered : " + " | ".join(C["not_covered"]))
         return
     sel, nc = {}, []

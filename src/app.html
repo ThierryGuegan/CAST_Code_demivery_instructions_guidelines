@@ -48,6 +48,10 @@ details.fam>summary .n{font-weight:600;font-size:13px;color:var(--on);background
 .cfg .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:6px 0 2px}
 .cfg .check{min-height:40px;padding:7px 4px;font-size:15px}
 .cfg .check input{width:18px;height:18px}
+.hint{margin:-6px 0 6px 34px}
+details.all{margin-top:6px}
+details.all>summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:40px;display:flex;align-items:center;font-size:15px}
+.optf{margin:4px 0 6px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px}
 .summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .summary a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--claret);border-radius:8px;padding:8px 12px;color:var(--ink);font-weight:600;font-size:14px}
@@ -123,7 +127,7 @@ const store = {
 const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
-    route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', nc: 'Sans analyseur dédié (à valider avec CAST)',
+    route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
     copymd: 'Copier en Markdown', copytxt: 'Copier la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
@@ -134,7 +138,7 @@ const I = {
     mdTitle: 'Instructions de livraison CAST', mdTable: '| Technologie | Route / plateforme | Options |', mdDetail: 'détail', mdComp: 'Compléments', mdGeneral: 'Principes généraux'},
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
-    route: 'Build route / platform', options: 'Options and frameworks used', nc: 'No dedicated analyzer (check with CAST)',
+    route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
     copymd: 'Copy as Markdown', copytxt: 'Copy the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
@@ -145,7 +149,7 @@ const I = {
     mdTitle: 'CAST source code delivery instructions', mdTable: '| Technology | Route / platform | Options |', mdDetail: 'details', mdComp: 'More details', mdGeneral: 'General principles'}
 };
 const SUPPORT = {fr: {'étendu': 'étendu', 'limité': 'limité'}, en: {'étendu': 'extended', 'limité': 'limited'}};
-const SAMPLE = {jee: {route: 'maven', opts: ['web', 'db', 'services', 'spring-mvc-spring-boot', 'hibernate']}, typescript: {}, sql: {}, mainframe: {route: 'zos', opts: ['cics', 'db2', 'sched']}, mq: {}, shell: {}};
+const SAMPLE = {jee: {route: 'maven', opts: ['web', 'db', 'services', 'spring-boot', 'hibernate']}, typescript: {}, sql: {}, mainframe: {route: 'zos', opts: ['cics', 'db2', 'sched']}, mq: {}, shell: {}};
 
 const T = id => C.technologies.find(t => t.id === id);
 const defRoute = t => (t.routes || []).find(r => r.default) || (t.routes || [])[0];
@@ -155,7 +159,8 @@ const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel
 let stored = null;
 try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
 let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: ''};
-if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)))};
+if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)).map(([id, v]) => [id, {...v, opts: (v.opts || []).filter(o => (T(id).options || []).some(x => x.id === o))}]))};
+S.f = {}; S.open = {};
 const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc}));
 
 const L = () => I[S.lang];
@@ -190,18 +195,28 @@ function renderPicker() {
   }).join('') + (ncList.length ? `<details class="fam" ${S.nc.length || q ? 'open' : ''}><summary>${esc(l.nc)}${S.nc.length ? `<span class="n">${S.nc.length}</span>` : ''}</summary>${
     ncList.map((n, i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
 }
+const optBox = (t, o, sel) => `<label class="check"><input type="checkbox" id="o-${t.id}-${o.id}" data-t="${t.id}" data-opt="${o.id}" ${(sel.opts || []).includes(o.id) ? 'checked' : ''}><span>${esc(tr(o.label))}</span></label>`;
+const optMatch = (o, q) => tr(o.label).toLowerCase().includes(q);
 function techRow(t) {
-  const sel = S.sel[t.id], l = L();
-  let cfg = '';
-  if (sel && ((t.routes || []).length > 1 || t.options)) {
+  const sel = S.sel[t.id], l = L(), q = S.q.trim().toLowerCase(), opts = t.options || [];
+  let cfg = '', hint = '';
+  if (!sel && q && !tr(t.name).toLowerCase().includes(q)) {
+    const m = opts.filter(o => optMatch(o, q)).slice(0, 6).map(o => tr(o.label));
+    if (m.length) hint = `<div class="small hint">${esc(l.contains)} ${esc(m.join(', '))}</div>`;
+  }
+  if (sel && ((t.routes || []).length > 1 || opts.length)) {
+    const shown = opts.filter(o => o.main || sel.opts.includes(o.id)), rest = opts.filter(o => !shown.includes(o));
+    const f = (S.f[t.id] ?? q).trim().toLowerCase(), restShown = f ? rest.filter(o => optMatch(o, f)) : rest;
     cfg = `<div class="cfg">` +
       ((t.routes || []).length > 1 ? `<div class="lbl">${esc(l.route)}</div>` + t.routes.map(r =>
         `<label class="check"><input type="radio" name="route-${t.id}" id="r-${t.id}-${r.id}" data-t="${t.id}" data-route="${r.id}" ${sel.route === r.id ? 'checked' : ''}><span>${esc(tr(r.name))}${r.support ? ` <span class="tag">${esc(l.support)} ${esc(SUPPORT[S.lang][r.support])}</span>` : ''}</span></label>`).join('') : '') +
-      (t.options ? `<div class="lbl">${esc(l.options)}</div><div class="opts">` + t.options.map(o =>
-        `<label class="check"><input type="checkbox" id="o-${t.id}-${o.id}" data-t="${t.id}" data-opt="${o.id}" ${(sel.opts || []).includes(o.id) ? 'checked' : ''}><span>${esc(tr(o.label))}</span></label>`).join('') + '</div>' : '') +
+      (shown.length ? `<div class="lbl">${esc(l.options)}</div><div class="opts">${shown.map(o => optBox(t, o, sel)).join('')}</div>` : '') +
+      (rest.length ? `<details class="all" id="all-${t.id}" ${S.open[t.id] || S.f[t.id] || (f && restShown.length) ? 'open' : ''}><summary>${esc(l.allCovered(rest.length))}</summary>
+        <input type="search" class="optf" id="f-${t.id}" data-f="${t.id}" value="${esc(S.f[t.id] ?? '')}" placeholder="${esc(l.filterOpts)}" aria-label="${esc(l.filterOpts)}">
+        <div class="opts">${restShown.map(o => optBox(t, o, sel)).join('') || `<p class="small">${esc(l.noMatch)}</p>`}</div></details>` : '') +
       `</div>`;
   }
-  return `<div><label class="check"><input type="checkbox" id="t-${t.id}" data-tech="${t.id}" ${sel ? 'checked' : ''}><span>${esc(tr(t.name))}</span></label>${cfg}</div>`;
+  return `<div><label class="check"><input type="checkbox" id="t-${t.id}" data-tech="${t.id}" ${sel ? 'checked' : ''}><span>${esc(tr(t.name))}</span></label>${hint}${cfg}</div>`;
 }
 
 // ---------- Résultats ----------
@@ -228,6 +243,7 @@ function renderOut() {
     res.map(r => `<article class="tech" id="card-${r.t.id}">
       <header><h2>${esc(tr(r.t.name))}</h2><span class="tag">${esc(tr(r.t.family))}</span></header>
       ${selLine(r) ? `<div class="ev">${esc(l.selected)}${K()} <b>${esc(selLine(r))}</b></div>` : ''}
+      ${r.t.versions ? `<div class="small">${esc(l.versions)}${K()} ${esc(r.t.versions.map(([a, b]) => a + K() + ' ' + b).join(' ; '))}</div>` : ''}
       <h3>${esc(l.deliver)}</h3>
       ${r.packaging.map(p => `<ul>${p[2].map(b => `<li>${esc(tr(b))}</li>`).join('')}</ul><div class="small">${esc(l.ref)}${K()} ${link(PACK + '#' + p[0], l.packSec + ' ' + p[0])}</div>`).join('')}
       ${!r.packaging.length && !r.t.legacy ? `<p class="small">${esc(l.noPack)}</p>` : ''}
@@ -249,6 +265,7 @@ function markdown() {
   C.general_principles.forEach(([a, x]) => o.push(`- ${tr(x)} ([${l.mdDetail}](${PACK}#${a}))`));
   res.forEach(r => {
     o.push('', '## ' + tr(r.t.name), '');
+    if (r.t.versions) o.push(`_${l.versions}${K()} ${r.t.versions.map(([a, b]) => a + K() + ' ' + b).join(' ; ')}_`, '');
     if (r.packaging.length) { o.push(`**${l.deliver}${K()}**`, ''); r.packaging.forEach(p => { p[2].forEach(b => o.push('- ' + tr(b))); o.push(`- ${l.ref}${K()} ${PACK}#${p[0]}`); }); o.push(''); }
     else if (!r.t.legacy) o.push(`**${l.deliver}${K()}** ${l.noPack}`, '');
     if (r.t.legacy) { o.push(`**${r.packaging.length ? l.mdComp : l.deliver} (2022, ${l.section} ${Q(tr(r.t.legacy[0]))})${K()}**`, ''); r.t.legacy[1].forEach(b => o.push('- ' + tr(b))); o.push(`- ${l.ref}${K()} [${tr(C.legacy_page.title)}](${LEG})`, ''); }
@@ -294,13 +311,20 @@ async function copy(s) { try { await navigator.clipboard.writeText(s); toast(L()
 // ---------- Événements ----------
 $('picker').addEventListener('change', e => {
   const x = e.target, d = x.dataset;
+  if (d.f) return;
   if (d.tech) { if (x.checked) S.sel[d.tech] = newSel(T(d.tech)); else delete S.sel[d.tech]; }
   else if (d.route) S.sel[d.t].route = d.route;
   else if (d.opt) { const o = S.sel[d.t].opts; x.checked ? o.push(d.opt) : o.splice(o.indexOf(d.opt), 1); }
   else if (d.nc) { x.checked ? S.nc.push(d.nc) : S.nc.splice(S.nc.indexOf(d.nc), 1); }
   const id = x.id; render(); $(id)?.focus();
 });
-$('q').addEventListener('input', e => { S.q = e.target.value; renderPicker(); });
+$('q').addEventListener('input', e => { S.q = e.target.value; S.f = {}; renderPicker(); });
+$('picker').addEventListener('input', e => {
+  const id = e.target.dataset.f; if (!id) return;
+  S.f[id] = e.target.value; const pos = e.target.selectionStart; renderPicker();
+  const el = $('f-' + id); el.focus(); el.setSelectionRange(pos, pos);
+});
+$('picker').addEventListener('toggle', e => { if (e.target.classList?.contains('all')) S.open[e.target.id.slice(4)] = e.target.open; }, true);
 $('none').addEventListener('click', () => { S.sel = {}; S.nc = []; render(); });
 $('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi / Pascal']; render(); });
 $('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
