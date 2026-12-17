@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Génère index.html (page autonome) à partir de src/app.html et data/technologies.json.
+"""Génère guide-livraison-cast.html (page autonome) à partir de src/app.html et data/technologies.json.
 À relancer après chaque modification du catalogue.
 
-    python3 tools/build.py           # écrit index.html
-    python3 tools/build.py --check   # vérifie qu'index.html est à jour (code 1 sinon)
+    python3 tools/build.py           # écrit guide-livraison-cast.html
+    python3 tools/build.py --check   # vérifie que guide-livraison-cast.html est à jour (code 1 sinon)
 """
 import json
 import sys
@@ -22,15 +22,15 @@ def render():
 
 def main(argv):
     html, version, n = render()
-    out = ROOT / "index.html"
+    out = ROOT / "guide-livraison-cast.html"
     if "--check" in argv:
         if not out.exists() or out.read_text(encoding="utf-8") != html:
-            print("index.html n'est pas à jour : lancer python3 tools/build.py")
+            print("guide-livraison-cast.html n'est pas à jour : lancer python3 tools/build.py")
             return 1
-        print(f"index.html à jour (v{version})")
+        print(f"guide-livraison-cast.html à jour (v{version})")
         return 0
     out.write_text(html, encoding="utf-8")
-    print(f"index.html généré (v{version}, {len(html) // 1024} Ko, {n} technologies)")
+    print(f"guide-livraison-cast.html généré (v{version}, {len(html) // 1024} Ko, {n} technologies)")
     return 0
 
 

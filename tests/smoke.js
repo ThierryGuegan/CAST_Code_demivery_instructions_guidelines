@@ -1,4 +1,4 @@
-// Browser smoke test of index.html, and Markdown parity between the page and the CLI.
+// Browser smoke test of guide-livraison-cast.html, and Markdown parity between the page and the CLI.
 //   npm install --no-save playwright && npx playwright install chromium   (once)
 //   node tests/smoke.js
 const { chromium } = require('playwright');
@@ -23,7 +23,7 @@ async function download(page, button, name) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  await page.goto('file://' + path.join(ROOT, 'index.html'));
+  await page.goto('file://' + path.join(ROOT, 'guide-livraison-cast.html'));
 
   await page.click('#sample');
   await page.fill('#client', 'ACME');

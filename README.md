@@ -13,9 +13,9 @@ Interface et contenu en **français et en anglais** ; **bascule mode clair / mod
 
 Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>, <https://doc.castsoftware.com/technologies/> et, en complément, <https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/> (v2-7, 2022 ; la page de packaging actuelle prévaut en cas de contradiction).
 
-## Page web (`index.html`)
+## Page web (`guide-livraison-cast.html`)
 
-Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
+Ouvrir `guide-livraison-cast.html` dans un navigateur (aucun serveur ni installation).
 
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
 - **Sans analyseur dédié (à valider avec CAST)** : près de 50 technologies sans analyseur CAST, rangées en quatre groupes (langages ; progiciels et ERP ; mainframe, L4G et legacy ; data, BI et infrastructure). Le rapport rappelle pour elles la consigne de livraison et la validation à faire avec CAST.
@@ -63,9 +63,9 @@ Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-option
 |---|---|
 | `data/technologies.json` | Catalogue : technologies, routes et sections, options, résumés « à livrer », liens |
 | `src/app.html` | Source de la page web |
-| `index.html` | Page autonome générée (catalogue intégré) |
+| `guide-livraison-cast.html` | Page autonome générée (catalogue intégré) |
 | `VERSION`, `CHANGELOG.md` | Version de l'outil et historique des versions |
-| `tools/build.py` | Régénère `index.html` après modification du catalogue ou de `src/app.html` |
+| `tools/build.py` | Régénère `guide-livraison-cast.html` après modification du catalogue ou de `src/app.html` |
 | `tools/cast_delivery.py` | Version ligne de commande |
 | `tools/md2pdf.py` | Conversion du rapport Markdown en PDF, sans dépendance (utilisé par `--format pdf`, utilisable seul : `python3 tools/md2pdf.py rapport.md -o rapport.pdf`) |
 | `tools/update_coverage.py` | Compare les options avec la liste de couverture CAST ; `--apply` ajoute les nouvelles |
