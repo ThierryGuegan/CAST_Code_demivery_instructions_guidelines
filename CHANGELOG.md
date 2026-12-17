@@ -3,6 +3,10 @@
 Le numéro de version est dans le fichier `VERSION`. Il est repris par la page (pied de page, rapports exportés) et par `tools/cast_delivery.py --version`.
 Numérotation : `MAJEUR.MINEUR.CORRECTIF`. On augmente le mineur pour un ajout (technologies, fonctions) et le correctif pour une correction.
 
+## 1.6.0 (17/12/2026)
+- Produit unique **CAST Imaging (V3)** : suppression du choix CAST AIP (V2) (page) et de l'option `--product` (CLI). Les consignes 2022 ne sont reprises que pour les technologies qui n'ont qu'elles.
+- Zone de saisie **Questions générales à poser au client** (une par ligne), ajoutées aux questions standard dans le rapport, les exports, `QUESTIONS.md` et la sélection enregistrée. Option `--question` du CLI (répétable).
+
 ## 1.5.0 (17/12/2026)
 - Couleurs reprises du *CAST Imaging Requirements Builder* (thèmes clair et sombre), aussi dans le PDF.
 - **Questionnaire client** : questions générales et questions par technologie (outil de build, versions, base de données…), dans le rapport, les exports et `QUESTIONS.md`.

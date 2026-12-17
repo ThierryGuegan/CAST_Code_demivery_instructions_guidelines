@@ -107,6 +107,7 @@ footer{color:var(--mute);font-size:13px}
       <label><span id="l-client"></span><input type="text" id="client" autocomplete="organization" maxlength="120"></label>
       <label><span id="l-project"></span><input type="text" id="project" autocomplete="off" maxlength="120"></label>
       <label class="wide"><span id="l-notes"></span><textarea id="notes" rows="2" maxlength="4000"></textarea></label>
+      <label class="wide"><span id="l-gq"></span><textarea id="gq" rows="3" maxlength="4000"></textarea></label>
     </div>
   </div>
   <div class="ctrls">
@@ -127,10 +128,6 @@ footer{color:var(--mute);font-size:13px}
       <button class="ghost" id="sample" type="button"></button>
     </div>
     <div class="tools">
-      <div class="seg" role="group" id="product">
-        <button type="button" data-product="v3">CAST Imaging (V3)</button>
-        <button type="button" data-product="v2">CAST AIP (V2)</button>
-      </div>
       <label class="inl"><input type="checkbox" id="only"><span id="l-only"></span></label>
     </div>
     <div id="picker" style="margin-top:8px"></div>
@@ -184,7 +181,7 @@ const I = {
     guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
     selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
     foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLbl: 'Produit', productLine: 'Produit',
+    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLine: 'Produit', gqLbl: 'Questions générales à poser au client (une par ligne, ajoutées aux questions standard)',
     v2only: 'Seule consigne disponible : document AIP V2 (2022).', questions: 'Questions à poser au client', genQuestions: 'Questions générales à poser au client',
     zip: 'Arborescence de livraison (.zip)', saveSel: 'Enregistrer la sélection', openSel: 'Ouvrir une sélection', opened: 'Sélection chargée', badFile: "Ce fichier n'est pas une sélection du guide",
     zipReadme: 'Déposer ici les sources de cette technologie, telles que décrites ci-dessous.', zipRoot: "Un dossier de premier niveau par technologie. Le rapport complet est dans LIVRAISON.md, les questions dans QUESTIONS.md.",
@@ -200,7 +197,7 @@ const I = {
     guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
     selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
     foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLbl: 'Product', productLine: 'Product',
+    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLine: 'Product', gqLbl: 'General questions to ask the client (one per line, added to the standard questions)',
     v2only: 'Only guidance available: AIP V2 document (2022).', questions: 'Questions to ask the client', genQuestions: 'General questions to ask the client',
     zip: 'Delivery folder structure (.zip)', saveSel: 'Save the selection', openSel: 'Open a selection', opened: 'Selection loaded', badFile: 'This file is not a selection of the guide',
     zipReadme: 'Put the source files of this technology here, as described below.', zipRoot: 'One top-level folder per technology. The full report is in DELIVERY.md, the questions in QUESTIONS.md.',
@@ -217,7 +214,7 @@ const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel
 
 let stored = null;
 try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
-let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: '', client: '', project: '', notes: {}, product: 'v3', only: false};
+let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: '', client: '', project: '', notes: {}, gq: '', only: false};
 // Garde seulement les technologies, routes et options qui existent dans le catalogue.
 const cleanSel = sel => Object.fromEntries(Object.entries(sel && typeof sel === 'object' ? sel : {}).filter(([id]) => T(id)).map(([id, v]) => {
   const t = T(id), route = (t.routes || []).some(r => r.id === v?.route) ? v.route : defRoute(t)?.id;
@@ -226,12 +223,12 @@ const cleanSel = sel => Object.fromEntries(Object.entries(sel && typeof sel === 
 if (stored && stored.sel) S = {...S, ...stored, sel: cleanSel(stored.sel)};
 S.nc = (S.nc || []).filter(n => NC.includes(n));
 S.f = {}; S.open = {};
-const snap = () => ({lang: S.lang, sel: S.sel, nc: S.nc, client: S.client, project: S.project, notes: S.notes, product: S.product, only: S.only});
+const snap = () => ({lang: S.lang, sel: S.sel, nc: S.nc, client: S.client, project: S.project, notes: S.notes, gq: S.gq, only: S.only});
 const save = () => store.set('castdg.state', JSON.stringify(snap()));
 const fixState = () => {
   S.client = String(S.client || ''); S.project = String(S.project || '');
   S.notes = S.notes && typeof S.notes === 'object' ? Object.fromEntries(Object.entries(S.notes).filter(([k, v]) => (k === '' || T(k)) && typeof v === 'string')) : {};
-  S.product = S.product === 'v2' ? 'v2' : 'v3'; S.only = !!S.only;
+  S.gq = typeof S.gq === 'string' ? S.gq : ''; S.only = !!S.only;
 };
 
 const L = () => I[S.lang];
@@ -246,11 +243,13 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 const condOk = (conds, sel) => !conds.length || conds.some(c =>
   c[0] === '@' ? !!S.sel[c.slice(1)] : c[0] === '#' ? (sel.opts || []).includes(c.slice(1)) : c.startsWith('route:') ? sel.route === c.slice(6) : false);
 
-const fillFields = () => { $('client').value = S.client; $('project').value = S.project; $('notes').value = S.notes[''] || ''; $('only').checked = S.only; };
+const fillFields = () => { $('client').value = S.client; $('project').value = S.project; $('notes').value = S.notes[''] || ''; $('gq').value = S.gq; $('only').checked = S.only; };
 const note = id => (S.notes[id] || '').trim();
-// Consignes 2022 (AIP V2) : toujours en V2 ; en V3, seulement quand c'est la seule consigne disponible.
-const showLegacy = r => !!r.t.legacy && (S.product === 'v2' || !r.packaging.length);
-const productName = () => S.product === 'v2' ? 'CAST AIP (V2)' : 'CAST Imaging (V3)';
+// Consignes 2022 (AIP V2) : seulement quand c'est la seule consigne disponible pour la technologie.
+const showLegacy = r => !!r.t.legacy && !r.packaging.length;
+const productName = () => 'CAST Imaging (V3)';
+// Questions générales : celles du catalogue, puis celles saisies (une par ligne).
+const genQuestions = () => [...C.general_questions.map(tr), ...S.gq.split('\n').map(x => x.trim()).filter(Boolean)];
 
 function results() {
   return C.technologies.filter(t => S.sel[t.id]).map(t => {
@@ -317,7 +316,7 @@ function principles() {
 function legacy(r) {
   const l = L(), [sec, bullets] = r.t.legacy;
   const body = `<ul>${bullets.map(b => `<li>${esc(tr(b))}</li>`).join('')}</ul><div class="small">${esc(l.ref)}${K()} ${link(LEG, tr(C.legacy_page.title))}, ${esc(l.section)} ${esc(Q(tr(sec)))}. ${esc(tr(C.legacy_page.note))}</div>`;
-  return r.packaging.length ? `<details class="more"><summary>${esc(l.legacyMore)}</summary>${body}</details>` : `<p class="small">${esc(S.product === 'v3' ? l.v2only : l.legacyOnly)}</p>${body}`;
+  return r.packaging.length ? `<details class="more"><summary>${esc(l.legacyMore)}</summary>${body}</details>` : `<p class="small">${esc(l.v2only)}</p>${body}`;
 }
 const selLine = r => [r.route && r.t.routes.length > 1 ? tr(r.route.name) : '', ...r.options.map(o => tr(o.label))].filter(Boolean).join(' · ');
 function renderOut() {
@@ -330,7 +329,7 @@ function renderOut() {
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
     (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><p>${esc(tr(C.not_covered_note))}</p><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
     principles() +
-    `<details class="tech principles"><summary><h2 style="display:inline">${esc(l.genQuestions)}</h2></summary><ol class="qs">${C.general_questions.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ol></details>` +
+    `<details class="tech principles"><summary><h2 style="display:inline">${esc(l.genQuestions)}</h2></summary><ol class="qs">${genQuestions().map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>` +
     res.map(r => `<article class="tech" id="card-${r.t.id}">
       <header><h2>${esc(tr(r.t.name))}</h2><span class="tag">${esc(tr(r.t.family))}</span></header>
       ${selLine(r) ? `<div class="ev">${esc(l.selected)}${K()} <b>${esc(selLine(r))}</b></div>` : ''}
@@ -385,7 +384,7 @@ function questionsMd() {
   const l = L(), o = ['# ' + l.questions, ''];
   if (who().length) o.push(who().map(([k, v]) => `**${k}${K()}** ${v}`).join(' · '), '');
   o.push(`_${genLine()}_`, '', '## ' + l.genQuestions, '');
-  C.general_questions.forEach(x => o.push('- ' + tr(x)));
+  genQuestions().forEach(x => o.push('- ' + x));
   results().forEach(r => { if ((r.t.questions || []).length) { o.push('', '## ' + tr(r.t.name), ''); r.t.questions.forEach(x => o.push('- ' + tr(x))); } });
   return o.join('\n') + '\n';
 }
@@ -396,7 +395,7 @@ function markdown() {
   o.push('', '## ' + l.mdGeneral, '', `${l.ref}${K()} [Step 1 - Package the source code](${PACK})`, '');
   C.general_principles.forEach(([a, x]) => o.push(`- ${tr(x)} ([${l.mdDetail}](${PACK}#${a}))`));
   o.push('', '## ' + l.genQuestions, '');
-  C.general_questions.forEach(x => o.push('- ' + tr(x)));
+  genQuestions().forEach(x => o.push('- ' + x));
   res.forEach(r => o.push('', '## ' + tr(r.t.name), '', ...techMd(r)));
   if (S.nc.length) { o.push('', '## ' + l.nc, '', tr(C.not_covered_note), ''); S.nc.forEach(n => o.push('- ' + n)); }
   return o.join('\n') + '\n';
@@ -410,8 +409,7 @@ function renderStatic() {
   $('t-title').textContent = l.title;
   $('t-lead').textContent = l.lead; $('l-client').textContent = l.client; $('l-project').textContent = l.project; $('client').placeholder = l.clientPh; $('project').placeholder = l.projectPh; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
   $('none').textContent = l.none; $('sample').textContent = l.sample;
-  $('l-notes').textContent = l.notes; $('l-only').textContent = l.only; $('product').setAttribute('aria-label', l.productLbl);
-  document.querySelectorAll('#product button').forEach(b => b.setAttribute('aria-pressed', b.dataset.product === S.product));
+  $('l-notes').textContent = l.notes; $('l-gq').textContent = l.gqLbl; $('l-only').textContent = l.only;
   $('zip').textContent = l.zip; $('saveSel').textContent = l.saveSel; $('openSel').textContent = l.openSel;
   $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = `${esc(l.tool)} ${esc(l.ver)} ${esc(VERSION)} · ` + l.foot;
@@ -564,8 +562,8 @@ const exportMd = () => exportText(markdown(), 'md');
 
 // ---------- Sélection enregistrée (même format que tools/cast_delivery.py --format json) ----------
 const isoToday = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const selJson = () => JSON.stringify({tool: 'cast-delivery-guide', version: VERSION, generated: isoToday(), lang: S.lang, product: S.product,
-  client: S.client, project: S.project, selection: S.sel, not_covered: S.nc, notes: S.notes}, null, 2) + '\n';
+const selJson = () => JSON.stringify({tool: 'cast-delivery-guide', version: VERSION, generated: isoToday(), lang: S.lang,
+  client: S.client, project: S.project, selection: S.sel, not_covered: S.nc, notes: S.notes, questions: S.gq}, null, 2) + '\n';
 async function saveSelection() {
   try { if (!(await saveFile(fileName('json', false, S.lang === 'fr' ? 'selection-cast' : 'cast-selection'), new Blob([selJson()], {type: 'application/json'})))) copy(selJson(), L().copiedNA); }
   catch { toast(L().pdfFail); }
@@ -574,7 +572,7 @@ function loadSelection(text) {
   let d; try { d = JSON.parse(text); } catch { d = null; }
   if (!d || typeof d !== 'object' || typeof d.selection !== 'object') { toast(L().badFile); return; }
   S = {...S, lang: d.lang === 'en' || d.lang === 'fr' ? d.lang : S.lang, sel: cleanSel(d.selection), nc: (Array.isArray(d.not_covered) ? d.not_covered : []).filter(n => NC.includes(n)),
-    client: d.client, project: d.project, notes: d.notes, product: d.product};
+    client: d.client, project: d.project, notes: d.notes, gq: d.questions};
   fixState(); fillFields(); renderStatic(); render(); toast(L().opened);
 }
 
@@ -628,7 +626,7 @@ $('picker').addEventListener('change', e => {
 for (const k of ['client', 'project']) $(k).addEventListener('input', e => { S[k] = e.target.value; renderOut(); save(); });
 $('notes').addEventListener('input', e => { S.notes[''] = e.target.value; renderOut(); save(); });
 $('only').addEventListener('change', e => { S.only = e.target.checked; renderPicker(); save(); });
-$('product').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.product = b.dataset.product; renderStatic(); render(); });
+$('gq').addEventListener('input', e => { S.gq = e.target.value; renderOut(); save(); });
 $('zip').addEventListener('click', exportZip);
 $('saveSel').addEventListener('click', saveSelection);
 $('openSel').addEventListener('click', () => $('openFile').click());
@@ -653,7 +651,7 @@ $('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true)
 const h = self.claude?.hot;
 h?.snapshot(() => ({...snap(), q: S.q}));
 const start = d => {
-  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, sel: cleanSel(d.sel), nc: (d.nc || []).filter(n => NC.includes(n)), q: d.q || '', client: d.client || '', project: d.project || '', notes: d.notes || {}, product: d.product, only: d.only}; $('q').value = d.q || ''; }
+  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, sel: cleanSel(d.sel), nc: (d.nc || []).filter(n => NC.includes(n)), q: d.q || '', client: d.client || '', project: d.project || '', notes: d.notes || {}, gq: d.gq || '', only: d.only}; $('q').value = d.q || ''; }
   else if (!stored) { S.sel = sample(); }
   fixState(); fillFields();
   renderStatic(); render();

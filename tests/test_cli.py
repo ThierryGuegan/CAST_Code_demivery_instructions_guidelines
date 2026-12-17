@@ -56,13 +56,20 @@ class Cli(unittest.TestCase):
         self.assertIn("Generated on", md)
         self.assertIn("Questions", md)
 
-    def test_product_v2_adds_2022_guidance(self):
-        v3 = run(*SAMPLE).stdout.decode()
-        v2 = run(*SAMPLE, "--product", "v2").stdout.decode()
-        self.assertIn("CAST AIP (V2)", v2)
-        self.assertGreater(v2.count("AIP V2, 2022"), v3.count("AIP V2, 2022"))
-        # PowerBuilder has only the 2022 guidance: kept in V3, labelled.
-        self.assertIn("AIP V2, 2022", v3)
+    def test_2022_guidance_only_when_nothing_else(self):
+        md = run(*SAMPLE).stdout.decode()
+        self.assertIn("CAST Imaging (V3)", md)
+        self.assertNotIn("CAST AIP (V2)", md)
+        # Mainframe has current guidance: no 2022 block. PowerBuilder has only the 2022 one: kept.
+        self.assertEqual(md.count("AIP V2, 2022"), 1)
+        self.assertEqual(run(*SAMPLE, "--product", "v2", ok=False).returncode, 2)
+
+    def test_extra_general_questions(self):
+        q = run(*SAMPLE, "--format", "questions", "--question", "Faut-il un accord NDA ?",
+                "--question", "Accès VPN ?").stdout.decode()
+        general = q.split("## Questions générales")[1].split("\n## ")[0]
+        self.assertIn("- Faut-il un accord NDA ?\n- Accès VPN ?", general)
+        self.assertIn("- Accès VPN ?", run(*SAMPLE, "--question", "Accès VPN ?").stdout.decode())
 
     def test_questions(self):
         q = run(*SAMPLE, "--format", "questions").stdout.decode()
@@ -92,12 +99,13 @@ class Cli(unittest.TestCase):
 
     def test_json_round_trip(self):
         sel = self.dir / "sel.json"
-        run(*SAMPLE, "--product", "v2", "--tech-note", "jee=JDK 17", "-o", str(sel))
+        run(*SAMPLE, "--question", "Accès VPN ?", "--tech-note", "jee=JDK 17", "-o", str(sel))
         d = json.loads(sel.read_text("utf-8"))
         self.assertEqual(d["tool"], "cast-delivery-guide")
-        self.assertEqual(d["product"], "v2")
+        self.assertEqual(d["questions"], "Accès VPN ?")
+        self.assertNotIn("product", d)
         self.assertEqual(d["selection"]["jee"]["route"], "maven")
-        direct = run(*SAMPLE, "--product", "v2", "--tech-note", "jee=JDK 17").stdout
+        direct = run(*SAMPLE, "--question", "Accès VPN ?", "--tech-note", "jee=JDK 17").stdout
         self.assertEqual(run("--from", str(sel)).stdout, direct)
 
     def test_bad_selection_file(self):

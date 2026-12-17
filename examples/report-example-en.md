@@ -2,7 +2,7 @@
 
 **Product:** CAST Imaging (V3)
 
-_Generated on 17 December 2026 · CAST delivery guide version 1.5.0_
+_Generated on 17 December 2026 · CAST delivery guide version 1.6.0_
 
 | Technology | Route / platform | Options |
 |---|---|---|

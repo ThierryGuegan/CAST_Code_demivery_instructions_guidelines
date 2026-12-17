@@ -38,11 +38,10 @@ async function download(page, button, name) {
   check(after > 0 && after < before / 4, `"selected only" view (${before} -> ${after} checkboxes)`);
   await page.uncheck('#only');
 
-  const v3 = await page.$$eval('#card-mainframe details.more', e => e.length);
-  await page.click('[data-product=v2]');
-  const v2 = await page.$$eval('#card-mainframe details.more', e => e.length);
-  check(v2 > v3, 'V2 shows the 2022 guidance, V3 hides it');
-  await page.click('[data-product=v3]');
+  check(!(await page.$('[data-product]')) && !(await page.textContent('body')).includes('CAST AIP (V2)'), 'no V2 choice, CAST Imaging (V3) only');
+  check(await page.$$eval('#card-mainframe details.more', e => e.every(d => !d.textContent.includes('2022'))), 'no 2022 guidance when current guidance exists');
+  await page.fill('#gq', 'Faut-il un accord de confidentialité ?\n\nAccès VPN nécessaire ?');
+  check(await page.$$eval('#out ol.qs li', e => e.map(x => x.textContent).includes('Accès VPN nécessaire ?')), 'typed general questions shown in the report');
 
   const md = await download(page, '#copymd', 'page.md');
   check(/^livraison-cast-acme-\d{4}-\d{2}-\d{2}\.md$/.test(md.suggested), 'Markdown file name ' + md.suggested);
@@ -63,10 +62,10 @@ print(a.namelist() == b.namelist() and all(a.read(n) == b.read(n) for n in a.nam
   check(same === 'True', 'CLI --from gives the same ZIP content as the page');
 
   await page.click('#none');
-  await page.fill('#client', '');
+  await page.fill('#client', ''); await page.fill('#gq', '');
   await page.setInputFiles('#openFile', sel.file);
   await page.waitForTimeout(300);
-  check(await page.inputValue('#client') === 'ACME' && await page.inputValue('#n-jee') === 'JDK 17, Nexus interne',
+  check(await page.inputValue('#client') === 'ACME' && (await page.inputValue('#gq')).includes('Accès VPN') && await page.inputValue('#n-jee') === 'JDK 17, Nexus interne',
     'opening the saved selection restores it');
 
   await page.click('#lang-en').catch(() => {});

@@ -12,7 +12,7 @@ Technologie sans analyseur dédié / technology with no dedicated analyzer :
 Sélection enregistrée par la page (« Enregistrer la sélection ») :
     python3 tools/cast_delivery.py --from selection-cast-acme.json -o livraison.pdf
 
-Options : --client NOM, --project NOM, --product v3|v2, --note TEXTE, --tech-note ID=TEXTE, --lang fr|en,
+Options : --client NOM, --project NOM, --question TEXTE, --note TEXTE, --tech-note ID=TEXTE, --lang fr|en,
     --format md|pdf|json|zip|questions, -o fichier
     (le format est déduit de l'extension de -o si --format est absent ;
      zip = arborescence de livraison, questions = questionnaire client, json = sélection réutilisable)
@@ -124,11 +124,11 @@ def results(sel):
 class Report:
     """Une sélection et tout ce qui l'accompagne ; produit les mêmes textes que la page."""
 
-    def __init__(self, sel, nc, lang="fr", client="", project="", notes=None, product="v3"):
+    def __init__(self, sel, nc, lang="fr", client="", project="", notes=None, questions=""):
         self.sel, self.nc, self.lang = sel, nc, lang
         self.client, self.project = (client or "").strip(), (project or "").strip()
         self.notes = {k: v.strip() for k, v in (notes or {}).items() if isinstance(v, str) and v.strip()}
-        self.product = "v2" if product == "v2" else "v3"
+        self.extra = questions if isinstance(questions, str) else ""
         self.l, self.k = I[lang], (" :" if lang == "fr" else ":")
         self.res = results(sel)
 
@@ -139,11 +139,15 @@ class Report:
         return [(x, v) for x, v in ((self.l["client"], self.client), (self.l["project"], self.project)) if v]
 
     def product_name(self):
-        return "CAST AIP (V2)" if self.product == "v2" else "CAST Imaging (V3)"
+        return "CAST Imaging (V3)"
 
     def show_legacy(self, r):
-        """Consignes 2022 (AIP V2) : toujours en V2 ; en V3, seulement quand c'est la seule consigne disponible."""
-        return bool(r["t"].get("legacy")) and (self.product == "v2" or not r["packaging"])
+        """Consignes 2022 (AIP V2) : seulement quand c'est la seule consigne disponible."""
+        return bool(r["t"].get("legacy")) and not r["packaging"]
+
+    def gen_questions(self):
+        """Questions générales du catalogue, puis celles saisies (une par ligne)."""
+        return [tr(x, self.lang) for x in C["general_questions"]] + [x.strip() for x in self.extra.split("\n") if x.strip()]
 
     def sel_line(self, r):
         t, lang = r["t"], self.lang
@@ -212,7 +216,7 @@ class Report:
             o.append(f"| {tr(r['t']['name'], lang)} | {tr(r['route']['name'], lang) if r['route'] else ''} | {', '.join(tr(x['label'], lang) for x in r['options'])} |")
         o += ["", f"## {l['general']}", "", f"{l['ref']}{k} [Step 1 - Package the source code]({PACK})", ""]
         o += [f"- {tr(x, lang)} ([{l['detail']}]({PACK}#{a}))" for a, x in C["general_principles"]]
-        o += ["", f"## {l['gen_questions']}", ""] + [f"- {tr(x, lang)}" for x in C["general_questions"]]
+        o += ["", f"## {l['gen_questions']}", ""] + [f"- {x}" for x in self.gen_questions()]
         for r in self.res:
             o += ["", f"## {tr(r['t']['name'], lang)}", ""] + self.tech(r)
         if self.nc:
@@ -224,7 +228,7 @@ class Report:
         o = [f"# {l['questions']}", ""]
         if self.who():
             o += [" · ".join(f"**{x}{k}** {v}" for x, v in self.who()), ""]
-        o += [f"_{gen_line(lang)}_", "", f"## {l['gen_questions']}", ""] + [f"- {tr(x, lang)}" for x in C["general_questions"]]
+        o += [f"_{gen_line(lang)}_", "", f"## {l['gen_questions']}", ""] + [f"- {x}" for x in self.gen_questions()]
         for r in self.res:
             if r["t"].get("questions"):
                 o += ["", f"## {tr(r['t']['name'], lang)}", ""] + [f"- {tr(x, lang)}" for x in r["t"]["questions"]]
@@ -240,8 +244,8 @@ class Report:
 
     def selection_json(self):
         return json.dumps({"tool": "cast-delivery-guide", "version": VERSION, "generated": datetime.date.today().isoformat(),
-                           "lang": self.lang, "product": self.product, "client": self.client, "project": self.project,
-                           "selection": self.sel, "not_covered": self.nc, "notes": self.notes}, ensure_ascii=False, indent=2) + "\n"
+                           "lang": self.lang, "client": self.client, "project": self.project,
+                           "selection": self.sel, "not_covered": self.nc, "notes": self.notes, "questions": self.extra}, ensure_ascii=False, indent=2) + "\n"
 
     def skeleton(self):
         """Fichiers de l'arborescence de livraison : un dossier de premier niveau par technologie."""
@@ -299,7 +303,7 @@ def load_selection(path, ap):
         sel[tid] = s
     notes = {k: v for k, v in (d.get("notes") or {}).items() if (k == "" or k in TECH) and isinstance(v, str)}
     nc = [n for n in d.get("not_covered", []) if n in NC]
-    return sel, nc, d.get("client") or "", d.get("project") or "", notes, d.get("product"), d.get("lang")
+    return sel, nc, d.get("client") or "", d.get("project") or "", notes, d.get("questions") if isinstance(d.get("questions"), str) else "", d.get("lang")
 
 
 def main():
@@ -311,7 +315,7 @@ def main():
     ap.add_argument("--project", default="", metavar="NOM", help="nom du projet ou de l'application")
     ap.add_argument("--lang", choices=["fr", "en"])
     ap.add_argument("--from", dest="from_file", metavar="FICHIER.json", help="sélection enregistrée par la page (« Enregistrer la sélection ») ou par --format json")
-    ap.add_argument("--product", choices=["v3", "v2"], help="v3 (défaut) : CAST Imaging ; v2 : ajoute les consignes AIP V2 (2022)")
+    ap.add_argument("--question", action="append", default=[], metavar="TEXTE", help="question générale à poser au client, ajoutée aux questions standard (répétable)")
     ap.add_argument("--note", metavar="TEXTE", help="notes générales, reprises dans le rapport")
     ap.add_argument("--tech-note", action="append", default=[], metavar="ID=TEXTE", help="notes pour une technologie (répétable)")
     ap.add_argument("--format", choices=FORMATS)
@@ -343,9 +347,9 @@ def main():
         for g in C["not_covered"]:
             print(f"  [{tr(g['name'], lg)}] " + " | ".join(g["items"]))
         return
-    sel, nc, client, project, notes, product, lang = {}, [], "", "", {}, None, None
+    sel, nc, client, project, notes, questions, lang = {}, [], "", "", {}, "", None
     if a.from_file:
-        sel, nc, client, project, notes, product, lang = load_selection(a.from_file, ap)
+        sel, nc, client, project, notes, questions, lang = load_selection(a.from_file, ap)
     for n in a.not_covered:
         if n not in NC:
             ap.error(f"technologie inconnue : {n} (voir --list)")
@@ -363,7 +367,7 @@ def main():
     if not sel and not nc:
         ap.error("rien de sélectionné : utilisez --select ou --from (voir --list)")
     rep = Report(sel, nc, a.lang or lang if (a.lang or lang) in ("fr", "en") else "fr",
-                 a.client or client, a.project or project, notes, a.product or product)
+                 a.client or client, a.project or project, notes, "\n".join(x for x in [questions] + a.question if x.strip()))
     fmt = a.format or (Path(a.output).suffix.lower().lstrip(".") if a.output else "md")
     fmt = fmt if fmt in FORMATS else "md"
     if fmt == "pdf":

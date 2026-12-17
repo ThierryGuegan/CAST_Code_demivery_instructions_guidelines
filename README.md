@@ -22,15 +22,15 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 - La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
 - **Date et version** : chaque rapport indique sa date de génération et la version de l'outil (fichier `VERSION`, historique dans `CHANGELOG.md`).
 - **Client / Projet** (en haut de page) : repris en tête du rapport, dans les exports (Markdown, liste, PDF et son pied de page) et dans le nom des fichiers exportés.
-- **Produit** : *CAST Imaging (V3)* (par défaut) masque les consignes du document 2022 (AIP V2) ; *CAST AIP (V2)* les ajoute en complément. Les technologies qui n'ont que ces consignes (PowerBuilder, VB6, Flex…) les gardent dans les deux cas, signalées comme telles.
+- **Produit** : CAST Imaging (V3) uniquement. Les consignes du document 2022 (AIP V2) ne sont reprises que pour les technologies qui n'ont qu'elles (PowerBuilder, VB6, Flex…), signalées comme telles.
 - **Sélection uniquement** : n'affiche que les technologies et options cochées (pratique pour relire une longue sélection, par exemple les 224 options Java).
-- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports.
+- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports. La zone **Questions générales à poser au client** (en haut de page) ajoute vos propres questions, une par ligne.
 - **Notes** : notes générales (en haut de page) et notes par technologie (sous ses options), reprises dans le rapport et les exports.
 - **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter la liste** : la liste des technologies retenues (avec route et options), en fichier texte.
 - **Exporter en PDF** : le même rapport en PDF A4 (texte sélectionnable, liens cliquables, numéros de page), généré dans le navigateur avec jsPDF (chargé depuis cdnjs au premier export).
 - **Arborescence (ZIP)** : squelette du dossier de livraison, un sous-dossier par technologie avec un README qui rappelle quoi y déposer, plus `LIVRAISON.md` (le rapport) et `QUESTIONS.md`.
-- **Enregistrer la sélection** / **Ouvrir une sélection** : fichier JSON (client, projet, produit, sélection, notes) à conserver, à partager ou à passer au CLI (`--from`).
+- **Enregistrer la sélection** / **Ouvrir une sélection** : fichier JSON (client, projet, sélection, notes, questions ajoutées) à conserver, à partager ou à passer au CLI (`--from`).
 - La sélection, la langue et le thème sont mémorisés dans le navigateur.
 
 ## Ligne de commande
@@ -55,7 +55,7 @@ python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lan
 python3 tools/cast_delivery.py --from selection-cast-acme.json -o livraison-acme.zip
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--version`, `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--from FICHIER.json` (sélection enregistrée par la page), `--product v3|v2`, `--note TEXTE`, `--tech-note ID=TEXTE` (répétable), `--lang fr|en`, `--format md|pdf|json|zip|questions` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le Markdown, le ZIP et le PDF sont les mêmes que ceux de la page. Python 3.10+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--version`, `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--from FICHIER.json` (sélection enregistrée par la page), `--question TEXTE` (question générale ajoutée, répétable), `--note TEXTE`, `--tech-note ID=TEXTE` (répétable), `--lang fr|en`, `--format md|pdf|json|zip|questions` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le Markdown, le ZIP et le PDF sont les mêmes que ceux de la page. Python 3.10+, sans dépendance.
 
 ## Structure
 
