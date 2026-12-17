@@ -333,7 +333,7 @@ function renderOut() {
   const l = L(), res = results();
   if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles() + genQBlock(); return; }
   $('out').innerHTML =
-    // Produit, date et version : seulement dans les exports (la version est déjà dans le pied de page).
+    // Produit, date et version : dans les exports ; la date et la version sont aussi dans le pied de page.
     (who().length ? `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).join(' · ')}</p>` : '') +
     (note('') ? `<div class="notes">${esc(note(''))}</div>` : '') +
     `<h2>${esc(l.count(res.length))}</h2>` +
@@ -423,7 +423,7 @@ function renderStatic() {
   $('l-notes').textContent = l.notes; $('l-only').textContent = l.only;
   $('zip').textContent = l.zip; $('saveSel').textContent = l.saveSel; $('openSel').textContent = l.openSel;
   $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
-  $('t-foot').innerHTML = `${esc(l.tool)} ${esc(l.ver)} ${esc(VERSION)} · ` + l.foot;
+  $('t-foot').innerHTML = `${esc(genLine())} · ` + l.foot;
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   const dark = isDark();
   $('themes').setAttribute('aria-label', l.themeLabel); $('themes').setAttribute('aria-checked', dark);

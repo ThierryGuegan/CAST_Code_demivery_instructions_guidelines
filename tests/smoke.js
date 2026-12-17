@@ -31,6 +31,7 @@ async function download(page, button, name) {
   await page.fill('#n-jee', 'JDK 17, Nexus interne');
   check(!(await page.textContent('#out')).includes('Généré le') && (await page.textContent('.whoLine')).includes('ACME'), 'no product/date line in the page report, client kept');
   check(await page.isVisible('#card-jee'), 'JEE card shown');
+  check(/Généré le \d{1,2} \S+ \d{4} · Guide de livraison CAST version \d/.test(await page.textContent('#t-foot')), 'generation date and version in the page footer');
 
   const before = await page.$$eval('#picker input[type=checkbox]', e => e.length);
   await page.check('#only');
