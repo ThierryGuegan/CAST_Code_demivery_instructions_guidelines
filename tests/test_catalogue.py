@@ -80,6 +80,16 @@ class Catalogue(unittest.TestCase):
                     else:
                         self.fail("unknown condition syntax")
 
+    def test_linked(self):
+        for g in CAT.get("linked", []):
+            self.assertGreaterEqual(len(g), 2)
+            for r in g:
+                with self.subTest(ref=r):
+                    tid, _, opt = r.partition("#")
+                    self.assertIn(tid, TECHS)
+                    if opt:
+                        self.assertIn(opt, {o["id"] for o in TECHS[tid].get("options", [])})
+
     def test_questions(self):
         self.assertGreaterEqual(len(CAT["general_questions"]), 3)
         for q in CAT["general_questions"]:

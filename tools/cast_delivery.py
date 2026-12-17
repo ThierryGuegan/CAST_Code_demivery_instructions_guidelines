@@ -98,6 +98,15 @@ def parse_select(spec, sel, ap):
             ap.error(f"option inconnue pour {t['id']} : {o} (voir --list)")
         if o not in s["opts"]:
             s["opts"].append(o)
+    # Cases liées (catalogue « linked ») : comme dans la page, cocher l'une coche les autres.
+    for ref in [t["id"]] + [f"{t['id']}#{o}" for o in s["opts"]]:
+        for g in C.get("linked", []):
+            if ref in g:
+                for r in g:
+                    tid, _, opt = r.partition("#")
+                    rs = sel.setdefault(tid, new_sel(TECH[tid]))
+                    if opt and opt not in rs["opts"]:
+                        rs["opts"].append(opt)
 
 
 def cond_ok(conds, s, sel):

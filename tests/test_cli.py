@@ -71,6 +71,12 @@ class Cli(unittest.TestCase):
         md = run(*SAMPLE, "--answers", "Git interne").stdout.decode()
         self.assertIn("> Git interne", md.split("## Questions générales")[1].split("\n## ")[0])
 
+    def test_linked_sapui5(self):
+        for spec in ("sap-ui5", "web+sapui5"):
+            sel = json.loads(run("--select", spec, "--format", "json").stdout)["selection"]
+            self.assertIn("sap-ui5", sel, spec)
+            self.assertIn("sapui5", sel["web"]["opts"], spec)
+
     def test_questions(self):
         q = run(*SAMPLE, "--format", "questions").stdout.decode()
         self.assertIn("Java / JEE", q)
