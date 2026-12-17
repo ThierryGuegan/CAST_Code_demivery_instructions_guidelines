@@ -1,5 +1,7 @@
 # CAST source code delivery instructions
 
+_Generated on 17 December 2026 · CAST delivery guide version 1.4.0_
+
 | Technology | Route / platform | Options |
 |---|---|---|
 | Java / JEE | Maven | Web UI (JSP, JSF, HTML/JS), Database access (JDBC, JPA…), Services and messaging (REST, SOAP, JMS…), Spring Boot, Hibernate |

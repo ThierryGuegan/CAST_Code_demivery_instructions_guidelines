@@ -1,5 +1,7 @@
 # Instructions de livraison CAST
 
+_Généré le 17 décembre 2026 · Guide de livraison CAST version 1.4.0_
+
 | Technologie | Route / plateforme | Options |
 |---|---|---|
 | Java / JEE | Maven | Interface web (JSP, JSF, HTML/JS), Accès base de données (JDBC, JPA…), Services et messaging (REST, SOAP, JMS…), Spring Boot, Hibernate |

@@ -13,6 +13,7 @@ Options : --client NOM, --project NOM, --lang fr|en, --format md|pdf|json, -o fi
     (le format est déduit de l'extension de -o si --format est absent ; pdf : voir tools/md2pdf.py)
 """
 import argparse
+import datetime
 import json
 import re
 import sys
@@ -24,6 +25,16 @@ BASE = C["base_url"]
 PACK = BASE + C["packaging_page"]
 LEG = BASE + C["legacy_page"]["path"]
 TECH = {t["id"]: t for t in C["technologies"]}
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+MONTHS = {"fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def gen_line(lang, day=None):
+    """« Généré le 17 décembre 2026 · Guide de livraison CAST version 1.4.0 »."""
+    d = day or datetime.date.today()
+    l = I[lang]
+    return f"{l['generated']} {d.day} {MONTHS[lang][d.month - 1]} {d.year} · {l['tool']} version {VERSION}"
 CATS = C.get("option_categories", [])
 NC = [n for g in C["not_covered"] for n in g["items"]]
 
@@ -34,11 +45,11 @@ def by_cat(opts):
     return [(c, os) for c, os in g if os]
 SUPPORT = {"fr": {"étendu": "étendu", "limité": "limité"}, "en": {"étendu": "extended", "limité": "limited"}}
 I = {
-    "fr": dict(title="Instructions de livraison CAST", client="Client", project="Projet", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
+    "fr": dict(title="Instructions de livraison CAST", client="Client", project="Projet", generated="Généré le", tool="Guide de livraison CAST", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
                ref="Référence", detail="détail", deliver="À livrer", comp="Compléments", section="section", guide="Guide de livraison",
                support="support", docs="Documentation", fw="Extensions des options cochées", nc="Sans analyseur dédié (à valider avec CAST)", versions="Versions couvertes",
                nopack="pas de section dédiée sur la page de packaging ; suivre les principes généraux et la documentation ci-dessous."),
-    "en": dict(title="CAST source code delivery instructions", client="Client", project="Project", table="| Technology | Route / platform | Options |", general="General principles",
+    "en": dict(title="CAST source code delivery instructions", client="Client", project="Project", generated="Generated on", tool="CAST delivery guide", table="| Technology | Route / platform | Options |", general="General principles",
                ref="Reference", detail="details", deliver="What to deliver", comp="More details", section="section", guide="Delivery guide",
                support="support", docs="Documentation", fw="Extensions for the ticked options", nc="No dedicated analyzer (check with CAST)", versions="Covered versions",
                nopack="no dedicated section on the packaging page; follow the general principles and the documentation below."),
@@ -103,6 +114,7 @@ def markdown(res, nc, lang, client="", project=""):
     who = [(x, v.strip()) for x, v in ((l["client"], client), (l["project"], project)) if v and v.strip()]
     if who:
         o += [" · ".join(f"**{x}{k}** {v}" for x, v in who), ""]
+    o += [f"_{gen_line(lang)}_", ""]
     o += [l["table"], "|---|---|---|"]
     for r in res:
         o.append(f"| {tr(r['t']['name'], lang)} | {tr(r['route']['name'], lang) if r['route'] else ''} | {', '.join(tr(x['label'], lang) for x in r['options'])} |")
@@ -151,6 +163,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--select", action="append", default=[], metavar="ID[:ROUTE][+OPT,...]")
     ap.add_argument("--not-covered", action="append", default=[], metavar="NOM")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     ap.add_argument("--client", default="", metavar="NOM", help="nom du client (en tête du rapport)")
     ap.add_argument("--project", default="", metavar="NOM", help="nom du projet ou de l'application")
     ap.add_argument("--lang", choices=["fr", "en"], default="fr")
@@ -204,7 +217,7 @@ def main():
             sys.stdout.buffer.write(pdf)
         return
     if fmt == "json":
-        out = json.dumps({"client": a.client, "project": a.project, "selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
+        out = json.dumps({"version": VERSION, "generated": datetime.date.today().isoformat(), "client": a.client, "project": a.project, "selection": sel, "not_covered": nc}, ensure_ascii=False, indent=2) + "\n"
     else:
         out = markdown(results(sel), nc, a.lang, a.client, a.project)
     if a.output:

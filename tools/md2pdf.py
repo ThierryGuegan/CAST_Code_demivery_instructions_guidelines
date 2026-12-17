@@ -8,7 +8,6 @@ Polices PDF standard (Helvetica, encodage WinAnsi) : texte sélectionnable, lien
 numéros de page. Même mise en page que l'export PDF de la page web.
 """
 import argparse
-import datetime
 import re
 import sys
 import zlib
@@ -207,10 +206,7 @@ class Doc:
             if s.startswith("# "):
                 title = s[2:]
                 self.flow([(title, True, None)], M, W, 20, color=CLARET)
-                d = datetime.date.today()
-                label = f"Généré le {d:%d/%m/%Y} · " if lang == "fr" else f"Generated on {d:%d/%m/%Y} · "
-                self.flow([(label, False, None), ("doc.castsoftware.com", False, "https://doc.castsoftware.com")], M, W, 9, color=MUTE)
-                self.y += 6
+                self.y += 2
             elif s.startswith("## "):
                 self.y += 10
                 self.need(60)
@@ -258,7 +254,7 @@ class Doc:
             kids.append(add(f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {PW} {PH}] /Resources {res} /Contents {cid} 0 R{ann} >>".encode()))
         objs[pages_id - 1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
         cat = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode())
-        info = add(f"<< /Title <{(chr(0xFEFF) + title).encode('utf-16-be').hex().upper()}> /Producer (cast_delivery.py) >>".encode())
+        info = add(f"<< /Title <{(chr(0xFEFF) + title).encode('utf-16-be').hex().upper()}> /Producer (Guide de livraison CAST) >>".encode())
         out, offs = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"), []
         for i, body in enumerate(objs, 1):
             offs.append(len(out))

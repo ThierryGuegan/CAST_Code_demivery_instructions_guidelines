@@ -20,6 +20,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
 - **Sans analyseur dédié (à valider avec CAST)** : près de 50 technologies sans analyseur CAST, rangées en quatre groupes (langages ; progiciels et ERP ; mainframe, L4G et legacy ; data, BI et infrastructure). Le rapport rappelle pour elles la consigne de livraison et la validation à faire avec CAST.
 - La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
+- **Date et version** : chaque rapport indique sa date de génération et la version de l'outil (fichier `VERSION`, historique dans `CHANGELOG.md`).
 - **Client / Projet** (en haut de page) : repris en tête du rapport, dans les exports (Markdown, liste, PDF et son pied de page) et dans le nom des fichiers exportés.
 - **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter la liste** : la liste des technologies retenues (avec route et options), en fichier texte.
@@ -44,7 +45,7 @@ python3 tools/cast_delivery.py --client "ACME" --project "Facturation" --select 
 python3 tools/cast_delivery.py --select pb --not-covered "Delphi / Pascal" --lang en
 ```
 
-Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|pdf|json` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le PDF est identique à celui de la page (A4, liens cliquables, numéros de page). Python 3.8+, sans dépendance.
+Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-options ID` liste toutes les options d'une technologie. Autres options : `--version`, `--client NOM` et `--project NOM` (en tête du rapport), `--not-covered NOM` (technologie sans analyseur dédié, répétable), `--lang fr|en`, `--format md|pdf|json` (déduit de l'extension de `-o` s'il est absent), `-o fichier`. Le PDF est identique à celui de la page (A4, liens cliquables, numéros de page). Python 3.8+, sans dépendance.
 
 ## Structure
 
@@ -53,6 +54,7 @@ Syntaxe : `--select ID[:ROUTE][+OPTION,OPTION…]` (répétable). `--list-option
 | `data/technologies.json` | Catalogue : technologies, routes et sections, options, résumés « à livrer », liens |
 | `src/app.html` | Source de la page web |
 | `index.html` | Page autonome générée (catalogue intégré) |
+| `VERSION`, `CHANGELOG.md` | Version de l'outil et historique des versions |
 | `tools/build.py` | Régénère `index.html` après modification du catalogue ou de `src/app.html` |
 | `tools/cast_delivery.py` | Version ligne de commande |
 | `tools/md2pdf.py` | Conversion du rapport Markdown en PDF, sans dépendance (utilisé par `--format pdf`, utilisable seul : `python3 tools/md2pdf.py rapport.md -o rapport.pdf`) |

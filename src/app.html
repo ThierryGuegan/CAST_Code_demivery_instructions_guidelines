@@ -132,6 +132,7 @@ footer{color:var(--mute);font-size:13px}
 
 <script>
 const CATALOG = /*__CATALOG__*/null;
+const VERSION = /*__VERSION__*/'dev';
 </script>
 <script>
 {
@@ -151,7 +152,7 @@ const I = {
   fr: {lead: "Cochez les technologies de l'application, précisez la route de build ou la plateforme et les options : l'outil liste ce qu'il faut livrer et la documentation CAST à suivre.",
     pick: "Technologies de l'application", search: 'Filtrer les technologies…', none: 'Tout décocher', sample: 'Exemple',
     route: 'Route de build / plateforme', options: 'Options et frameworks utilisés', allCovered: n => `Toutes les technologies couvertes par CAST (${n} de plus)`, filterOpts: 'Filtrer…', noMatch: 'Aucune correspondance', contains: 'Contient :', versions: 'Versions couvertes', nc: 'Sans analyseur dédié (à valider avec CAST)',
-    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', pdfFail: "L'export a échoué", pdfNA: 'Téléchargement indisponible ici', copiedNA: 'Téléchargement indisponible ici : contenu copié dans le presse-papiers', copytxt: 'Exporter la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
+    copymd: 'Exporter en Markdown', pdf: 'Exporter en PDF', pdfWait: 'Génération du PDF…', pdfDate: 'Généré le', tool: 'Guide de livraison CAST', ver: 'version', pdfFail: "L'export a échoué", pdfNA: 'Téléchargement indisponible ici', copiedNA: 'Téléchargement indisponible ici : contenu copié dans le presse-papiers', copytxt: 'Exporter la liste', copied: 'Copié', refused: 'Copie refusée par le navigateur',
     count: n => `${n} technologie${n > 1 ? 's' : ''} à livrer`, empty: 'Cochez au moins une technologie à gauche.',
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
     legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
@@ -163,7 +164,7 @@ const I = {
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
     pick: 'Application technologies', search: 'Filter technologies…', none: 'Clear all', sample: 'Example',
     route: 'Build route / platform', options: 'Options and frameworks used', allCovered: n => `All technologies covered by CAST (${n} more)`, filterOpts: 'Filter…', noMatch: 'No match', contains: 'Contains:', versions: 'Covered versions', nc: 'No dedicated analyzer (check with CAST)',
-    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here', copiedNA: 'Downloads are not available here: content copied to the clipboard', copytxt: 'Export the list', copied: 'Copied', refused: 'The browser refused to copy',
+    copymd: 'Export as Markdown', pdf: 'Export as PDF', pdfWait: 'Building the PDF…', pdfDate: 'Generated on', tool: 'CAST delivery guide', ver: 'version', pdfFail: 'The export failed', pdfNA: 'Downloads are not available here', copiedNA: 'Downloads are not available here: content copied to the clipboard', copytxt: 'Export the list', copied: 'Copied', refused: 'The browser refused to copy',
     count: n => `${n} technolog${n > 1 ? 'ies' : 'y'} to deliver`, empty: 'Tick at least one technology on the left.',
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
     legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
@@ -191,6 +192,8 @@ const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: 
 
 const L = () => I[S.lang];
 const K = () => S.lang === 'fr' ? ' :' : ':';
+const today = () => new Date().toLocaleDateString(S.lang === 'fr' ? 'fr-FR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+const genLine = () => `${L().pdfDate} ${today()} · ${L().tool} ${L().ver} ${VERSION}`;
 const who = () => [[L().client, S.client.trim()], [L().project, S.project.trim()]].filter(([, v]) => v);
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const Q = x => S.lang === 'fr' ? `« ${x} »` : `“${x}”`;
@@ -270,7 +273,7 @@ function renderOut() {
   const l = L(), res = results();
   if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles(); return; }
   $('out').innerHTML =
-    (who().length ? `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).join(' · ')}</p>` : '') +
+    `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).concat(esc(genLine())).join(' · ')}</p>` +
     `<h2>${esc(l.count(res.length))}</h2>` +
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
     (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><p>${esc(tr(C.not_covered_note))}</p><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
@@ -295,6 +298,7 @@ function renderOut() {
 function markdown() {
   const l = L(), res = results(), o = ['# ' + l.mdTitle, ''];
   if (who().length) o.push(who().map(([k, v]) => `**${k}${K()}** ${v}`).join(' · '), '');
+  o.push(`_${genLine()}_`, '');
   o.push(l.mdTable, '|---|---|---|');
   res.forEach(r => o.push(`| ${tr(r.t.name)} | ${r.route ? tr(r.route.name) : ''} | ${r.options.map(x => tr(x.label)).join(', ')} |`));
   o.push('', '## ' + l.mdGeneral, '', `${l.ref}${K()} [Step 1 - Package the source code](${PACK})`, '');
@@ -329,7 +333,7 @@ function renderStatic() {
   $('t-lead').textContent = l.lead; $('l-client').textContent = l.client; $('l-project').textContent = l.project; $('client').placeholder = l.clientPh; $('project').placeholder = l.projectPh; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
   $('none').textContent = l.none; $('sample').textContent = l.sample;
   $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
-  $('t-foot').innerHTML = l.foot;
+  $('t-foot').innerHTML = `${esc(l.tool)} ${esc(l.ver)} ${esc(VERSION)} · ` + l.foot;
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   const dark = isDark();
   $('themes').setAttribute('aria-label', l.themeLabel); $('themes').setAttribute('aria-checked', dark);
@@ -427,8 +431,7 @@ function buildPdf(JsPDF, md) {
     }
     if (s.startsWith('# ')) {
       flow([{t: s.slice(2)}], M, W, 20, {b: true, color: CLARET});
-      flow([{t: `${L().pdfDate} ${new Date().toLocaleDateString(S.lang === 'fr' ? 'fr-FR' : 'en-GB')} · `}, {t: 'doc.castsoftware.com', u: BASE}], M, W, 9, {color: MUTE});
-      y += 6;
+      y += 2;
     } else if (s.startsWith('## ')) {
       y += 10; need(60);
       flow([{t: s.slice(3)}], M, W, 14, {b: true, color: TEAL});
@@ -503,7 +506,7 @@ $('langs').addEventListener('click', e => { const b = e.target.closest('button')
 $('themes').addEventListener('click', toggleTheme);
 $('copymd').addEventListener('click', exportMd);
 $('pdf').addEventListener('click', exportPdf);
-const listText = () => (who().length ? who().map(([k, v]) => `${k}${K()} ${v}`).join('\n') + '\n\n' : '') + (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
+const listText = () => who().map(([k, v]) => `${k}${K()} ${v}\n`).join('') + genLine() + '\n\n' + (results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')) + '\n';
 $('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true));
 
 const h = self.claude?.hot;
