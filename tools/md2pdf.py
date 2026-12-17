@@ -8,7 +8,6 @@ Polices PDF standard (Helvetica, encodage WinAnsi) : texte sélectionnable, lien
 numéros de page. Même mise en page que l'export PDF de la page web.
 """
 import argparse
-import datetime
 import re
 import sys
 import zlib
@@ -50,7 +49,8 @@ _W_BOLD = (
 
 PW, PH, M = 595.28, 841.89, 48.0
 W = PW - 2 * M
-INK, MUTE, TEAL, CLARET, LINE = (26, 24, 23), (91, 83, 80), (13, 118, 128), (153, 15, 61), (233, 199, 189)
+# Palette claire de la page (accent bleu, accent vert, gris)
+INK, MUTE, TEAL, CLARET, LINE = (17, 24, 39), (75, 85, 99), (29, 78, 216), (10, 107, 77), (226, 232, 240)
 FONTS = {(False, False): "F1", (True, False): "F2", (False, True): "F3", (True, True): "F4"}
 BASEFONTS = ["Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique"]
 _REPL = {"→": "->", "≥": ">=", "\u202f": " ", "\u2009": " "}
@@ -191,7 +191,7 @@ class Doc:
             self.y += h
         self.y += 6
 
-    def render(self, md, lang="fr"):
+    def render(self, md, lang="fr", footer=None):
         lines = md.split("\n")
         title, k = "", 0
         while k < len(lines):
@@ -207,10 +207,7 @@ class Doc:
             if s.startswith("# "):
                 title = s[2:]
                 self.flow([(title, True, None)], M, W, 20, color=CLARET)
-                d = datetime.date.today()
-                label = f"Généré le {d:%d/%m/%Y} · " if lang == "fr" else f"Generated on {d:%d/%m/%Y} · "
-                self.flow([(label, False, None), ("doc.castsoftware.com", False, "https://doc.castsoftware.com")], M, W, 9, color=MUTE)
-                self.y += 6
+                self.y += 2
             elif s.startswith("## "):
                 self.y += 10
                 self.need(60)
@@ -233,9 +230,9 @@ class Doc:
         n = len(self.pages)
         for i, p in enumerate(self.pages, 1):
             r, g, b = (c / 255 for c in MUTE)
-            footer = f"{i} / {n}"
-            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {M:.2f} 24 Td {_pdfstr(safe(title))} Tj ET")
-            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {PW - M - width(footer, 8):.2f} 24 Td {_pdfstr(footer)} Tj ET")
+            num = f"{i} / {n}"
+            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {M:.2f} 24 Td {_pdfstr(safe(footer or title))} Tj ET")
+            p["ops"].append(f"BT /F1 8 Tf {r:.3f} {g:.3f} {b:.3f} rg {PW - M - width(num, 8):.2f} 24 Td {_pdfstr(num)} Tj ET")
         return self
 
     def output(self, title=""):
@@ -258,7 +255,7 @@ class Doc:
             kids.append(add(f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {PW} {PH}] /Resources {res} /Contents {cid} 0 R{ann} >>".encode()))
         objs[pages_id - 1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
         cat = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode())
-        info = add(f"<< /Title {_pdfstr(safe(title))} /Producer (cast_delivery.py) >>".encode())
+        info = add(f"<< /Title <{(chr(0xFEFF) + title).encode('utf-16-be').hex().upper()}> /Producer (Guide de livraison CAST) >>".encode())
         out, offs = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"), []
         for i, body in enumerate(objs, 1):
             offs.append(len(out))
@@ -270,9 +267,10 @@ class Doc:
         return bytes(out)
 
 
-def md_to_pdf(md, lang="fr"):
+def md_to_pdf(md, lang="fr", footer=None):
+    """footer : texte du pied de page (par défaut, le titre du document)."""
     title = next((s[2:] for s in md.split("\n") if s.startswith("# ")), "")
-    return Doc().render(md, lang).output(title)
+    return Doc().render(md, lang, footer).output(footer or title)
 
 
 def main():
