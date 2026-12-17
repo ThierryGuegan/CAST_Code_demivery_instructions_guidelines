@@ -9,7 +9,7 @@ On **coche les technologies** de l'application, on choisit pour chacune la **rou
 3. la **documentation CAST** : prepare / requirements, configuration d'analyse, technologies couvertes, extensions des frameworks cochés ;
 4. les technologies **sans analyseur dédié**, à valider avec CAST.
 
-Interface et contenu en **français et en anglais** ; thème **auto, clair ou sombre**.
+Interface et contenu en **français et en anglais** ; **bascule mode clair / mode sombre** (suit le réglage du système tant qu'on n'a pas basculé).
 
 Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>, <https://doc.castsoftware.com/technologies/> et, en complément, <https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/> (v2-7, 2022 ; la page de packaging actuelle prévaut en cas de contradiction).
 
@@ -57,7 +57,8 @@ Les textes sont soit une chaîne (identique dans les deux langues), soit `{"fr":
 - `packaging` : `[ancre, conditions, points à livrer]`, ancre de la page *packaging-instructions* ;
 - `legacy` (optionnel) : `[section, points]` du document 2022 ;
 - `routes` (optionnel) : `{id, name, path, support, note, default, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
-- `options` (optionnel) : `{id, label, path, main, default}` ; `path` = page de l'extension CAST ; `main` = affichée directement (sinon dans « Toutes les technologies couvertes ») ;
+- `options` (optionnel) : `{id, label, path, main, default}` ; `path` = page de l'extension CAST ; `main` = affichée directement (sinon dans « Toutes les technologies couvertes ») ; `cat` = typologie (id de `option_categories`, absent = « Composants ») ;
+- `option_categories` (racine) : typologies qui regroupent les options (interface utilisateur, API et services web, messaging, accès aux données…), déduites des catégories de la liste de couverture CAST ;
 - `versions` (optionnel) : versions couvertes, reprises de la liste CAST ;
 
 Conditions : liste vide = toujours ; `@id` = technologie cochée ; `#id` = option cochée de la même technologie ; `route:id` = route choisie.

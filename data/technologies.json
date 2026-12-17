@@ -30,6 +30,68 @@
       "en": "Overview"
     }
   },
+  "option_categories": [
+    {
+      "id": "general",
+      "fr": "Composants",
+      "en": "Components"
+    },
+    {
+      "id": "logic",
+      "fr": "Frameworks et logique applicative",
+      "en": "Frameworks and application logic"
+    },
+    {
+      "id": "ui",
+      "fr": "Interface utilisateur",
+      "en": "User interface"
+    },
+    {
+      "id": "api",
+      "fr": "API et services web",
+      "en": "APIs and web services"
+    },
+    {
+      "id": "msg",
+      "fr": "Messaging et événements",
+      "en": "Messaging and events"
+    },
+    {
+      "id": "sql",
+      "fr": "Accès aux bases relationnelles (ORM, drivers)",
+      "en": "Relational data access (ORM, drivers)"
+    },
+    {
+      "id": "nosql",
+      "fr": "NoSQL, cache et recherche",
+      "en": "NoSQL, caching and search"
+    },
+    {
+      "id": "dbms",
+      "fr": "Systèmes de bases de données",
+      "en": "Database systems"
+    },
+    {
+      "id": "files",
+      "fr": "Stockage de fichiers",
+      "en": "File storage"
+    },
+    {
+      "id": "sec",
+      "fr": "Sécurité et identité",
+      "en": "Security and identity"
+    },
+    {
+      "id": "out",
+      "fr": "Mail et reporting",
+      "en": "Mail and reporting"
+    },
+    {
+      "id": "other",
+      "fr": "Autres",
+      "en": "Other"
+    }
+  ],
   "packaging_page": "/imaging/onboard/packaging-instructions/",
   "general_principles": [
     [
@@ -530,1126 +592,1347 @@
           "id": "spring-boot",
           "label": "Spring Boot",
           "path": "/technologies/jee/extensions/com.castsoftware.jee/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "spring-web-mvc",
           "label": "Spring Web MVC",
           "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "spring-data-jpa",
           "label": "Spring Data JPA",
           "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "spring-batch",
           "label": "Spring Batch",
           "path": "/technologies/jee/extensions/com.castsoftware.springbatch/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "spring-security",
           "label": "Spring Security",
           "path": "/technologies/jee/extensions/com.castsoftware.springsecurity/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "hibernate",
           "label": "Hibernate",
           "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "jpa",
           "label": "JPA",
           "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "jdbc",
           "label": "JDBC",
           "path": "/technologies/jee/extensions/com.castsoftware.java.sql/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "ejb",
           "label": "EJB",
           "path": "/technologies/jee/extensions/com.castsoftware.ejb/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "jax-rs",
           "label": "JAX-RS",
           "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "jax-ws",
           "label": "JAX-WS",
           "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "apache-struts",
           "label": "Apache Struts",
           "path": "/technologies/jee/extensions/com.castsoftware.struts/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "javaserver-faces",
           "label": "JavaServer Faces",
           "path": "/technologies/jee/extensions/com.castsoftware.jee/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "jms",
           "label": "JMS",
           "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "apache-kafka-for-java",
           "label": "Apache Kafka for Java",
           "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "ibm-mq-for-java",
           "label": "IBM MQ for Java",
           "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "apache-camel",
           "label": "Apache Camel",
           "path": "/technologies/jee/extensions/com.castsoftware.camel/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "mybatis-for-java",
           "label": "MyBatis for Java",
           "path": "/technologies/jee/extensions/com.castsoftware.ibatis/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "quarkus",
           "label": "Quarkus",
           "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "grpc-for-java",
           "label": "gRPC for Java",
           "path": "/technologies/jee/extensions/com.castsoftware.grpcjava/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "activemq-artemis-client-core",
           "label": "ActiveMQ Artemis Client Core",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "activemq-artemis-jms-client",
           "label": "ActiveMQ Artemis JMS Client",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "activemq-artemis-jms-client-standard-jms-api",
           "label": "ActiveMQ Artemis JMS Client standard JMS API",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "activemq-for-springboot-with-jms",
           "label": "ActiveMQ for SpringBoot with JMS",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "apache-activemq-artemis",
           "label": "Apache ActiveMQ Artemis",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nms/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nms/",
+          "cat": "msg"
         },
         {
           "id": "apache-activemq-for-java",
           "label": "Apache ActiveMQ for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "apache-axis2",
           "label": "Apache Axis2",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "apache-axis2-mail-transport",
           "label": "Apache Axis2 Mail Transport",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-camel-mail",
           "label": "Apache Camel Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-cassandra-for-java",
           "label": "Apache Cassandra for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/",
+          "cat": "nosql"
         },
         {
           "id": "apache-commons",
           "label": "Apache Commons",
-          "path": "/technologies/jee/extensions/com.castsoftware.java2program/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java2program/",
+          "cat": "logic"
         },
         {
           "id": "apache-commons-dbutils",
           "label": "Apache Commons DbUtils",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.commondbutils/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.commondbutils/",
+          "cat": "sql"
         },
         {
           "id": "apache-commons-email",
           "label": "Apache Commons Email",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-commons-httpclient",
           "label": "Apache Commons HttpClient",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "apache-commons-io",
           "label": "Apache Commons IO",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "api"
         },
         {
           "id": "apache-commons-net-email",
           "label": "Apache Commons Net Email",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-cxf",
           "label": "Apache CXF",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "apache-directory",
           "label": "Apache Directory",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "apache-freemarker",
           "label": "Apache FreeMarker",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/",
+          "cat": "ui"
         },
         {
           "id": "apache-geronimo-javamail",
           "label": "Apache Geronimo JavaMail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-httpcomponents",
           "label": "Apache HttpComponents",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "apache-ibatis",
           "label": "Apache iBatis",
-          "path": "/technologies/jee/extensions/com.castsoftware.ibatis/"
+          "path": "/technologies/jee/extensions/com.castsoftware.ibatis/",
+          "cat": "sql"
         },
         {
           "id": "apache-jsieve-mailet",
           "label": "Apache jSieve Mailet",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-lucene-for-java",
           "label": "Apache Lucene for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "apache-openjpa",
           "label": "Apache OpenJPA",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "apache-soap",
           "label": "Apache SOAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "apache-solr-for-java",
           "label": "Apache Solr for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "apache-spark-for-java",
           "label": "Apache Spark for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.spark/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.spark/",
+          "cat": "sql"
         },
         {
           "id": "apache-tomcat-websocket",
           "label": "Apache Tomcat WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "apache-velocity",
           "label": "Apache Velocity",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.velocity/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.velocity/",
+          "cat": "ui"
         },
         {
           "id": "apache-wicket",
           "label": "Apache Wicket",
-          "path": "/technologies/web/apache-wicket/com.castsoftware.wicket/"
+          "path": "/technologies/web/apache-wicket/com.castsoftware.wicket/",
+          "cat": "ui"
         },
         {
           "id": "apache-wink",
           "label": "Apache Wink",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "apereo-cas",
           "label": "Apereo CAS",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "asynchttpclient",
           "label": "AsyncHttpClient",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "aws-documentdb-for-java",
           "label": "AWS DocumentDB for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-api-gateway-for-java",
           "label": "AWS SDK API Gateway for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-dynamodb-for-java",
           "label": "AWS SDK DynamoDB for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-for-java",
           "label": "AWS SDK for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-lambda-for-java",
           "label": "AWS SDK Lambda for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-s3-for-java",
           "label": "AWS SDK S3 for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "files"
         },
         {
           "id": "aws-sdk-ses-for-java",
           "label": "AWS SDK SES for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "out"
         },
         {
           "id": "aws-sdk-sns-for-java",
           "label": "AWS SDK SNS for Java",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
+          "cat": "msg"
         },
         {
           "id": "aws-sdk-sqs-for-java",
           "label": "AWS SDK SQS for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "azure-api-service-for-java",
           "label": "Azure API Service for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "api"
         },
         {
           "id": "azure-blob-for-java",
           "label": "Azure Blob for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "files"
         },
         {
           "id": "azure-cosmos-db-for-java",
           "label": "Azure Cosmos DB for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "azure-event-hub-for-java",
           "label": "Azure Event Hub for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "msg"
         },
         {
           "id": "azure-function-for-java",
           "label": "Azure Function for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "logic"
         },
         {
           "id": "azure-sdk-for-java",
           "label": "Azure SDK for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "logic"
         },
         {
           "id": "azure-service-bus-for-java",
           "label": "Azure Service Bus for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "msg"
         },
         {
           "id": "blaze-persistence",
           "label": "Blaze Persistence",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "blaze-persistence-s-spring-data-integration",
           "label": "Blaze-Persistence's Spring Data integration",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "camunda-ldap-identity-plugin",
           "label": "Camunda LDAP Identity Plugin",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "cdi",
           "label": "CDI",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "couchbase-sdk-for-java",
           "label": "Couchbase SDK for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "couchdb-for-java",
           "label": "CouchDB for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "datastax-cassandra",
           "label": "DataStax Cassandra",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/",
+          "cat": "nosql"
         },
         {
           "id": "direct-web-remoting",
           "label": "Direct Web Remoting",
-          "path": "/technologies/web/dwr/com.castsoftware.dwr/"
+          "path": "/technologies/web/dwr/com.castsoftware.dwr/",
+          "cat": "ui"
         },
         {
           "id": "dom4j",
           "label": "Dom4j",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "logic"
         },
         {
           "id": "drools",
           "label": "Drools",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "logic"
         },
         {
           "id": "ead4j",
           "label": "EAD4J",
-          "path": "/technologies/jee/extensions/com.castsoftware.ead4j/"
+          "path": "/technologies/jee/extensions/com.castsoftware.ead4j/",
+          "cat": "logic"
         },
         {
           "id": "ebean",
           "label": "EBean",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "eclipse-birt",
           "label": "Eclipse BIRT",
-          "path": "/technologies/jee/extensions/com.castsoftware.birt/"
+          "path": "/technologies/jee/extensions/com.castsoftware.birt/",
+          "cat": "out"
         },
         {
           "id": "eclipse-jersey",
           "label": "Eclipse Jersey",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxrs/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxrs/",
+          "cat": "api"
         },
         {
           "id": "eclipse-jetty",
           "label": "Eclipse Jetty",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "eclipse-jetty-servlet",
           "label": "Eclipse Jetty Servlet",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/",
+          "cat": "api"
         },
         {
           "id": "eclipse-jetty-websocket",
           "label": "Eclipse Jetty WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "eclipse-microprofile-rest-client",
           "label": "Eclipse MicroProfile Rest Client",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "eclipse-swt-jface",
           "label": "Eclipse SWT JFace",
-          "path": "/technologies/jee/extensions/com.castsoftware.swing/"
+          "path": "/technologies/jee/extensions/com.castsoftware.swing/",
+          "cat": "ui"
         },
         {
           "id": "eclipse-tyrus-websocket",
           "label": "Eclipse Tyrus WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "eclipse-vert-x",
           "label": "Eclipse Vert.x",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "logic"
         },
         {
           "id": "eclipse-vert-x-websocket",
           "label": "Eclipse Vert.x WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "eclipselink",
           "label": "EclipseLink",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "ejb-entity",
           "label": "EJB Entity",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "elasticsearch-for-java",
           "label": "Elasticsearch for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "engine-io-client-java",
           "label": "Engine.IO-client Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "engine-io-server-java",
           "label": "Engine.IO-server Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "google-cloud-bigtable-for-java",
           "label": "Google Cloud Bigtable for Java",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/",
+          "cat": "nosql"
         },
         {
           "id": "google-cloud-for-java",
           "label": "Google Cloud for Java",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/",
+          "cat": "logic"
         },
         {
           "id": "google-cloud-pubsub-for-java",
           "label": "Google Cloud PubSub for Java",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/",
+          "cat": "msg"
         },
         {
           "id": "google-cloud-storage-for-java",
           "label": "Google Cloud Storage for Java",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.java.gcp/",
+          "cat": "files"
         },
         {
           "id": "google-guava",
           "label": "Google Guava",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "logic"
         },
         {
           "id": "google-gwt",
           "label": "Google GWT",
-          "path": "/technologies/jee/extensions/com.castsoftware.gwt/"
+          "path": "/technologies/jee/extensions/com.castsoftware.gwt/",
+          "cat": "ui"
         },
         {
           "id": "google-http-client",
           "label": "Google HTTP Client",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "graphql-for-java",
           "label": "GraphQL for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "nosql"
         },
         {
           "id": "ibm-as400-for-java",
           "label": "IBM AS400 for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java2program/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java2program/",
+          "cat": "logic"
         },
         {
           "id": "ibm-cics-connector",
           "label": "IBM CICS Connector",
-          "path": "/technologies/jee/extensions/com.castsoftware.java2program/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java2program/",
+          "cat": "ui"
         },
         {
           "id": "ibm-ctg",
           "label": "IBM CTG",
-          "path": "/technologies/jee/extensions/com.castsoftware.java2program/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java2program/",
+          "cat": "logic"
         },
         {
           "id": "jakarta-ee",
           "label": "Jakarta EE",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "logic"
         },
         {
           "id": "jakarta-faces",
           "label": "Jakarta Faces",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "ui"
         },
         {
           "id": "jakarta-mail",
           "label": "Jakarta Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "jakarta-persistence",
           "label": "Jakarta Persistence",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "jakarta-restful-web-services",
           "label": "Jakarta RESTful Web Services",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxrs/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxrs/",
+          "cat": "api"
         },
         {
           "id": "jakarta-servlet",
           "label": "Jakarta Servlet",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/",
+          "cat": "api"
         },
         {
           "id": "jakarta-soap",
           "label": "Jakarta SOAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "jakarta-websocket",
           "label": "Jakarta WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "jakarta-xml-rpc",
           "label": "Jakarta XML RPC",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "java-awt",
           "label": "Java AWT",
-          "path": "/technologies/jee/extensions/com.castsoftware.swing/"
+          "path": "/technologies/jee/extensions/com.castsoftware.swing/",
+          "cat": "ui"
         },
         {
           "id": "java-batch",
           "label": "Java Batch",
-          "path": "/technologies/jee/extensions/com.castsoftware.springbatch/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springbatch/",
+          "cat": "logic"
         },
         {
           "id": "java-core",
           "label": "Java Core",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "java-ee-websocket",
           "label": "Java EE WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "java-io",
           "label": "Java IO",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "api"
         },
         {
           "id": "java-mail",
           "label": "Java Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "java-net",
           "label": "Java Net",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "java-servlet",
           "label": "Java Servlet",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/",
+          "cat": "api"
         },
         {
           "id": "java-soap",
           "label": "Java SOAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "java-socket",
           "label": "Java Socket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.socket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.socket/",
+          "cat": "api"
         },
         {
           "id": "java-swing",
           "label": "Java Swing",
-          "path": "/technologies/jee/extensions/com.castsoftware.swing/"
+          "path": "/technologies/jee/extensions/com.castsoftware.swing/",
+          "cat": "ui"
         },
         {
           "id": "javafx",
           "label": "JavaFX",
-          "path": "/technologies/jee/extensions/com.castsoftware.swing/"
+          "path": "/technologies/jee/extensions/com.castsoftware.swing/",
+          "cat": "ui"
         },
         {
           "id": "jax-rpc",
           "label": "JAX-RPC",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "api"
         },
         {
           "id": "jboss-axis",
           "label": "JBoss Axis",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "jboss-resteasy",
           "label": "JBoss RESTEasy",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "jdbi",
           "label": "Jdbi",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.jdbi/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.jdbi/",
+          "cat": "sql"
         },
         {
           "id": "jetbrains-kotlin",
           "label": "Jetbrains Kotlin",
-          "path": "/technologies/kotlin/com.castsoftware.kotlin/"
+          "path": "/technologies/kotlin/com.castsoftware.kotlin/",
+          "cat": "logic"
         },
         {
           "id": "jodd-mail",
           "label": "Jodd Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "jooq",
           "label": "jOOQ",
-          "path": "/technologies/jee/extensions/com.castsoftware.jooq/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jooq/",
+          "cat": "sql"
         },
         {
           "id": "ldaptive",
           "label": "Ldaptive",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "lombok",
           "label": "Lombok",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "marklogic-for-java",
           "label": "Marklogic for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "memcached-for-java",
           "label": "Memcached for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "mongodb-for-java",
           "label": "MongoDB for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "mort-bay-jetty",
           "label": "Mort Bay Jetty",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.servlet/",
+          "cat": "api"
         },
         {
           "id": "netty-websocket",
           "label": "Netty WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "netty-socketio",
           "label": "Netty-socketio",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "ning",
           "label": "NING",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "okhttp",
           "label": "OkHttp",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "openfeign",
           "label": "OpenFeign",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "opensaml-j",
           "label": "OpenSAML-J",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "ormlite",
           "label": "OrmLite",
-          "path": "/technologies/jee/extensions/com.castsoftware.ormlite/"
+          "path": "/technologies/jee/extensions/com.castsoftware.ormlite/",
+          "cat": "sql"
         },
         {
           "id": "pac4j",
           "label": "pac4j",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "primefaces",
           "label": "PrimeFaces",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "ui"
         },
         {
           "id": "quarkus-hibernate-orm-with-panache",
           "label": "Quarkus Hibernate ORM with Panache",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "quarkus-mongodb-with-panache",
           "label": "Quarkus MongoDB with Panache",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "querydsl-jpa",
           "label": "Querydsl JPA",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "querydsl-sql",
           "label": "Querydsl SQL",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "r2dbc",
           "label": "R2DBC",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "rabbitmq-for-java",
           "label": "RabbitMQ for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "reactivex-for-java",
           "label": "ReactiveX for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.reactive/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.reactive/",
+          "cat": "msg"
         },
         {
           "id": "redis-for-java",
           "label": "Redis for Java",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "resthub-for-spring",
           "label": "RESThub for Spring",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "retrofit",
           "label": "Retrofit",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "signalr-for-java",
           "label": "SignalR for Java",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
+          "cat": "msg"
         },
         {
           "id": "socket-io-client-java",
           "label": "Socket.IO-client Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "socket-io-server-java",
           "label": "Socket.IO-server Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "spring",
           "label": "Spring",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "spring-amqp",
           "label": "Spring AMQP",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-amqp-rabbitmq",
           "label": "Spring AMQP RabbitMQ",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-boot-actuator",
           "label": "Spring Boot Actuator",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "logic"
         },
         {
           "id": "spring-cloud-aws-dynamodb",
           "label": "Spring Cloud AWS DynamoDB",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-cloud-aws-sqs",
           "label": "Spring Cloud AWS SQS",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-cloud-netflix-core",
           "label": "Spring Cloud Netflix Core",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "spring-cloud-openfeign",
           "label": "Spring Cloud OpenFeign",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "spring-data",
           "label": "Spring Data",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "spring-data-apache-solr",
           "label": "Spring Data Apache Solr",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-cassandra",
           "label": "Spring Data Cassandra",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.cassandra/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-couchbase",
           "label": "Spring Data Couchbase",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-elasticsearch",
           "label": "Spring Data Elasticsearch",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-for-azure-cosmos-db",
           "label": "Spring Data For Azure Cosmos DB",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-jdbc",
           "label": "Spring Data JDBC",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "spring-data-ldap",
           "label": "Spring Data LDAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "spring-data-mongodb",
           "label": "Spring Data MongoDB",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-data-r2dbc",
           "label": "Spring Data R2DBC",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "spring-data-redis",
           "label": "Spring Data Redis",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
+          "cat": "nosql"
         },
         {
           "id": "spring-for-apache-kafka",
           "label": "Spring for Apache Kafka",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-ioc",
           "label": "Spring IoC",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "spring-jdbc",
           "label": "Spring JDBC",
-          "path": "/technologies/jee/extensions/com.castsoftware.springdata/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springdata/",
+          "cat": "sql"
         },
         {
           "id": "spring-jms",
           "label": "Spring JMS",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-ldap",
           "label": "Spring LDAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "spring-mail",
           "label": "Spring Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "spring-messaging-simp",
           "label": "Spring Messaging SIMP",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-messaging-stomp",
           "label": "Spring Messaging STOMP",
-          "path": "/technologies/jee/extensions/com.castsoftware.mqe/"
+          "path": "/technologies/jee/extensions/com.castsoftware.mqe/",
+          "cat": "msg"
         },
         {
           "id": "spring-orm",
           "label": "Spring ORM",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.hibernate/",
+          "cat": "sql"
         },
         {
           "id": "spring-security-ldap",
           "label": "Spring Security LDAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "spring-social",
           "label": "Spring Social",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "spring-web",
           "label": "Spring Web",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "logic"
         },
         {
           "id": "spring-web-flow",
           "label": "Spring Web Flow",
-          "path": "/technologies/jee/extensions/com.castsoftware.springwebflow/"
+          "path": "/technologies/jee/extensions/com.castsoftware.springwebflow/",
+          "cat": "logic"
         },
         {
           "id": "spring-web-mvc-freemarker",
           "label": "Spring Web MVC Freemarker",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.freemarker/",
+          "cat": "ui"
         },
         {
           "id": "spring-web-mvc-velocity",
           "label": "Spring Web MVC Velocity",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.springtemplate/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.springtemplate/",
+          "cat": "ui"
         },
         {
           "id": "spring-web-services",
           "label": "Spring Web Services",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "spring-webflux-reactive",
           "label": "Spring WebFlux Reactive",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.reactive/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.reactive/",
+          "cat": "api"
         },
         {
           "id": "spring-webflux-reactive-websocket",
           "label": "Spring WebFlux Reactive WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "spring-websocket",
           "label": "Spring WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "sqlj",
           "label": "SQLJ",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "sql"
         },
         {
           "id": "sshtools",
           "label": "SSHTools",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "logic"
         },
         {
           "id": "subethamail",
           "label": "SubEthaMail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "sun-faces",
           "label": "Sun Faces",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "ui"
         },
         {
           "id": "sun-jax-ws",
           "label": "Sun JAX WS",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "sun-jax-rpc",
           "label": "Sun JAX-RPC",
-          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jaxws/",
+          "cat": "api"
         },
         {
           "id": "sun-jersey",
           "label": "Sun Jersey",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "sun-jndi",
           "label": "Sun JNDI",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "sun-mail",
           "label": "Sun Mail",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "thymeleaf",
           "label": "Thymeleaf",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.thymeleaf/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.thymeleaf/",
+          "cat": "ui"
         },
         {
           "id": "unboundid-ldap-sdk",
           "label": "UnboundID LDAP SDK",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "undertow-websocket",
           "label": "Undertow WebSocket",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.websocket/",
+          "cat": "api"
         },
         {
           "id": "unirest-for-java",
           "label": "Unirest for Java",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.service/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.service/",
+          "cat": "api"
         },
         {
           "id": "vaadin",
           "label": "Vaadin",
-          "path": "/technologies/jee/extensions/com.castsoftware.vaadin/"
+          "path": "/technologies/jee/extensions/com.castsoftware.vaadin/",
+          "cat": "ui"
         },
         {
           "id": "vaadin-flow",
           "label": "Vaadin Flow",
-          "path": "/technologies/jee/extensions/com.castsoftware.vaadin/"
+          "path": "/technologies/jee/extensions/com.castsoftware.vaadin/",
+          "cat": "ui"
         },
         {
           "id": "vt-middleware-ldap",
           "label": "VT Middleware LDAP",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "wildfly-elytron-ldap-realm",
           "label": "WildFly Elytron (LDAP realm)",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         },
         {
           "id": "wsdl4j",
           "label": "WSDL4J",
-          "path": "/technologies/jee/extensions/com.castsoftware.jee/"
+          "path": "/technologies/jee/extensions/com.castsoftware.jee/",
+          "cat": "logic"
         },
         {
           "id": "wso2-carbon",
           "label": "WSO2 Carbon",
-          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/"
+          "path": "/technologies/jee/extensions/com.castsoftware.java.config.tcc/",
+          "cat": "sec"
         }
       ],
       "packaging": [
@@ -1771,655 +2054,782 @@
           "id": "asp-net",
           "label": "ASP.NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "asp-net-core",
           "label": "ASP.NET Core",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "asp-net-core-mvc",
           "label": "ASP.NET Core MVC",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "asp-net-core-web-api",
           "label": "ASP.NET Core Web API",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "blazor",
           "label": "Blazor",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "entity-framework-ef6",
           "label": "Entity Framework - EF6",
           "path": "/technologies/dotnet/extensions/com.castsoftware.entity/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "entity-framework-core",
           "label": "Entity Framework Core",
           "path": "/technologies/dotnet/extensions/com.castsoftware.entity/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "ado-net",
           "label": "ADO.NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "dapper",
           "label": "Dapper",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "nhibernate",
           "label": "NHibernate",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nhibernate/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "wcf",
           "label": "WCF",
           "path": "/technologies/dotnet/extensions/com.castsoftware.wcf/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "wpf",
           "label": "WPF",
           "path": "/technologies/dotnet/extensions/com.castsoftware.wpf/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "windows-forms",
           "label": "Windows Forms",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "xamarin-forms",
           "label": "Xamarin Forms",
           "path": "/technologies/dotnet/extensions/com.castsoftware.wpf/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "apache-kafka-for-net",
           "label": "Apache Kafka for .NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.kafka/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "rabbitmq-for-net",
           "label": "RabbitMQ for .NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "ibm-mq-client",
           "label": "IBM MQ Client",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ibmmq/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "msmq-for-net",
           "label": "MSMQ for .NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "grpc-for-net",
           "label": "gRPC for .NET",
           "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.grpc/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "net-core-data-provider-for-sybase-ase",
           "label": ".NET Core Data Provider for Sybase ASE",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "net-data-provider-for-sybase-ase",
           "label": ".NET Data Provider for Sybase ASE",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "net-data-provider-for-teradata",
           "label": ".NET Data Provider for Teradata",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "net-remoting",
           "label": ".NET Remoting",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.remoting/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.remoting/",
+          "cat": "api"
         },
         {
           "id": "net-system-http",
           "label": ".NET System HTTP",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "net-system-messaging",
           "label": ".NET System Messaging",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/",
+          "cat": "msg"
         },
         {
           "id": "net-system-net",
           "label": ".NET System Net",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "logic"
         },
         {
           "id": "net-system-socket",
           "label": ".NET System Socket",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.socket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.socket/",
+          "cat": "api"
         },
         {
           "id": "net-system-web",
           "label": ".NET System Web",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/",
+          "cat": "ui"
         },
         {
           "id": "net-system-web-http",
           "label": ".NET System Web HTTP",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "net-system-web-mvc",
           "label": ".NET System Web MVC",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/",
+          "cat": "ui"
         },
         {
           "id": "net-system-websocket",
           "label": ".NET System WebSocket",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/",
+          "cat": "api"
         },
         {
           "id": "adodb",
           "label": "ADODB",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.adodb/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.adodb/",
+          "cat": "sql"
         },
         {
           "id": "ae-net-mail",
           "label": "AE.Net.Mail",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "apache-activemq-nms",
           "label": "Apache ActiveMQ NMS",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nms/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nms/",
+          "cat": "msg"
         },
         {
           "id": "apache-lucene-for-net",
           "label": "Apache Lucene for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "apache-solr-for-net",
           "label": "Apache Solr for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "asp-net-core-minimal-api",
           "label": "ASP.NET Core Minimal API",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnetweb/",
+          "cat": "api"
         },
         {
           "id": "asp-net-core-websockets",
           "label": "ASP.NET Core WebSockets",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/",
+          "cat": "api"
         },
         {
           "id": "aspose-email-for-net",
           "label": "Aspose.Email for .NET",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "aws-documentdb-for-net",
           "label": "AWS DocumentDB for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-dynamodb-for-net",
           "label": "AWS SDK DynamoDB for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-for-net",
           "label": "AWS SDK for .NET",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-lambda-for-net",
           "label": "AWS SDK Lambda for .NET",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-s3-for-net",
           "label": "AWS SDK S3 for .NET",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
+          "cat": "files"
         },
         {
           "id": "aws-sdk-sqs-for-net",
           "label": "AWS SDK SQS for .NET",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
+          "cat": "msg"
         },
         {
           "id": "aws-ses-for-net",
           "label": "AWS SES for .NET",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "aws-sns-for-net",
           "label": "AWS SNS for .NET",
-          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/"
+          "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
+          "cat": "msg"
         },
         {
           "id": "azure-blob-for-net",
           "label": "Azure Blob for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "files"
         },
         {
           "id": "azure-cosmos-db-for-net",
           "label": "Azure Cosmos DB for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "azure-event-hub-for-net",
           "label": "Azure Event Hub for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "msg"
         },
         {
           "id": "azure-function-for-net",
           "label": "Azure Function for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "logic"
         },
         {
           "id": "azure-service-bus-for-net",
           "label": "Azure Service Bus for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "msg"
         },
         {
           "id": "azure-signalr-for-net",
           "label": "Azure SignalR for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "msg"
         },
         {
           "id": "azure-webjobs-for-net",
           "label": "Azure WebJobs  for .NET",
-          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/"
+          "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
+          "cat": "logic"
         },
         {
           "id": "cap-rabbitmq",
           "label": "CAP RabbitMQ",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/",
+          "cat": "msg"
         },
         {
           "id": "couchbase-for-net",
           "label": "Couchbase for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "dapper-plus",
           "label": "Dapper Plus",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "dapper-contrib",
           "label": "Dapper.Contrib",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "dapper-fastcrud",
           "label": "Dapper.FastCrud",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "dapper-fluentmap-dommel",
           "label": "Dapper.FluentMap.Dommel",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "dapper-simplecrud",
           "label": "Dapper.SimpleCRUD",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "dapper-sqlbuilder",
           "label": "Dapper.SqlBuilder",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.dapper/",
+          "cat": "sql"
         },
         {
           "id": "db2-net-provider",
           "label": "Db2 .NET Provider",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "db2-net-provider-for-net-core-legacy",
           "label": "Db2 .NET Provider for .NET Core (legacy)",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-common-runtime",
           "label": "Devart dotConnect (common runtime)",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-for-mysql",
           "label": "Devart dotConnect for MySQL",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-for-oracle",
           "label": "Devart dotConnect for Oracle",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-for-postgresql",
           "label": "Devart dotConnect for PostgreSQL",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-for-sql-server",
           "label": "Devart dotConnect for SQL Server",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-dotconnect-for-sqlite",
           "label": "Devart dotConnect for SQLite",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devart-linqconnect",
           "label": "Devart LinqConnect",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "devexpress-data-access",
           "label": "DevExpress Data Access",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/",
+          "cat": "sql"
         },
         {
           "id": "devexpress-xpo",
           "label": "DevExpress XPO",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/",
+          "cat": "sql"
         },
         {
           "id": "dotnetnuke-dnn",
           "label": "DotNetNuke (DNN)",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/",
+          "cat": "sql"
         },
         {
           "id": "easynetq",
           "label": "EasyNetQ",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/",
+          "cat": "msg"
         },
         {
           "id": "elasticsearch-for-net",
           "label": "Elasticsearch for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "express-app",
           "label": "Express App",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.devexpress.xpo/",
+          "cat": "sql"
         },
         {
           "id": "fluentnhibernate",
           "label": "FluentNHibernate",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nhibernate/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.nhibernate/",
+          "cat": "sql"
         },
         {
           "id": "flurl",
           "label": "Flurl",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "google-bigtable-for-net",
           "label": "Google Bigtable for .NET",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
+          "cat": "nosql"
         },
         {
           "id": "google-cloud-for-net",
           "label": "Google Cloud for .NET",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
+          "cat": "logic"
         },
         {
           "id": "google-cloud-storage-for-net",
           "label": "Google Cloud Storage for .NET",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
+          "cat": "files"
         },
         {
           "id": "google-pubsub-for-net",
           "label": "Google PubSub for .NET",
-          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/"
+          "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
+          "cat": "msg"
         },
         {
           "id": "ibm-informix-net-provider",
           "label": "IBM Informix .NET Provider",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "ibm-iseries-db2-net-provider",
           "label": "IBM iSeries Db2 .NET Provider",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "linq2db",
           "label": "LINQ2DB",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "mailkit",
           "label": "MailKit",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "masstransit",
           "label": "MassTransit",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.kafka/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.kafka/",
+          "cat": "msg"
         },
         {
           "id": "masstransit-rabbitmq",
           "label": "MassTransit RabbitMQ",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/",
+          "cat": "msg"
         },
         {
           "id": "mediatr",
           "label": "MediatR",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.mediatr/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.mediatr/",
+          "cat": "msg"
         },
         {
           "id": "memcached-for-net",
           "label": "Memcached for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "microsoft-data",
           "label": "Microsoft Data",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/",
+          "cat": "api"
         },
         {
           "id": "microsoft-odata",
           "label": "Microsoft OData",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/",
+          "cat": "api"
         },
         {
           "id": "microsoft-wse",
           "label": "Microsoft WSE",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/",
+          "cat": "api"
         },
         {
           "id": "microsoft-wse2",
           "label": "Microsoft WSE2",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/",
+          "cat": "api"
         },
         {
           "id": "microsoft-wse3",
           "label": "Microsoft WSE3",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/",
+          "cat": "api"
         },
         {
           "id": "mongodb-for-net",
           "label": "MongoDB for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "ms-applicationblocks-data",
           "label": "MS ApplicationBlocks Data",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msappblocksdata/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msappblocksdata/",
+          "cat": "sql"
         },
         {
           "id": "ms-enterprise-library-data-access",
           "label": "MS Enterprise Library Data Access",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.msenterpriselibrary/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.msenterpriselibrary/",
+          "cat": "sql"
         },
         {
           "id": "mybatis-for-net",
           "label": "MyBatis for .NET",
-          "path": "/technologies/jee/extensions/com.castsoftware.ibatis/"
+          "path": "/technologies/jee/extensions/com.castsoftware.ibatis/",
+          "cat": "sql"
         },
         {
           "id": "mysqlconnector",
           "label": "MySqlConnector",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "npgsql",
           "label": "Npgsql",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "npoco",
           "label": "NPoco",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/",
+          "cat": "sql"
         },
         {
           "id": "nservicebus",
           "label": "NServiceBus",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.msmq/",
+          "cat": "msg"
         },
         {
           "id": "nservicebus-rabbitmq",
           "label": "NServiceBus RabbitMQ",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.rabbitmq/",
+          "cat": "msg"
         },
         {
           "id": "oracle-data-provider-for-net-managed-driver",
           "label": "Oracle Data Provider for .NET, Managed Driver",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "oracle-data-provider-for-net-unmanaged-driver",
           "label": "Oracle Data Provider for .NET, Unmanaged Driver",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "oracle-mysql-connector-net",
           "label": "Oracle MySQL Connector NET",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "petapoco",
           "label": "PetaPoco",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.petapoco/",
+          "cat": "sql"
         },
         {
           "id": "redis-for-net",
           "label": "Redis for .NET",
-          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/"
+          "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
+          "cat": "nosql"
         },
         {
           "id": "refit",
           "label": "Refit",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "restease",
           "label": "RestEase",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "restsharp",
           "label": "RestSharp",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.service/",
+          "cat": "api"
         },
         {
           "id": "servicestack-ormlite",
           "label": "ServiceStack OrmLite",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "silverlight",
           "label": "Silverlight",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.silverlight/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.silverlight/",
+          "cat": "ui"
         },
         {
           "id": "simple-data",
           "label": "Simple Data",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.odata/",
+          "cat": "sql"
         },
         {
           "id": "snowflake-client",
           "label": "Snowflake Client",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "snowflake-connector-for-net",
           "label": "Snowflake Connector for .NET",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "soapcore",
           "label": "SoapCore",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.soap/",
+          "cat": "api"
         },
         {
           "id": "socketioclient",
           "label": "SocketIOClient",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/",
+          "cat": "api"
         },
         {
           "id": "socketiosharp",
           "label": "SocketIOSharp",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/",
+          "cat": "api"
         },
         {
           "id": "spring-data-ado-net-provider",
           "label": "Spring Data ADO.NET Provider",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "sqlite-net-orm",
           "label": "SQLite-net ORM",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.ado/",
+          "cat": "sql"
         },
         {
           "id": "subsonic",
           "label": "SubSonic",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.subsonic/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.subsonic/",
+          "cat": "sql"
         },
         {
           "id": "system-net-mail",
           "label": "System.Net.Mail",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "system-web-mail",
           "label": "System.Web.Mail",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.config.tcc/",
+          "cat": "out"
         },
         {
           "id": "websocket4net",
           "label": "WebSocket4Net",
-          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/"
+          "path": "/technologies/dotnet/extensions/com.castsoftware.dotnet.websocket/",
+          "cat": "api"
         }
       ],
       "packaging": [
@@ -2665,73 +3075,86 @@
           "id": "angular",
           "label": "Angular",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "reactjs",
           "label": "ReactJS",
           "path": "/technologies/web/reactjs/com.castsoftware.reactjs/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "react-native",
           "label": "React Native",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "vuejs",
           "label": "VueJS",
           "path": "/technologies/web/vuejs/com.castsoftware.vuejs/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "redux",
           "label": "Redux",
           "path": "/technologies/web/reactjs/com.castsoftware.reactjs/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "rxjs",
           "label": "RxJS",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "ngrx-store",
           "label": "NgRx - Store",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "axios",
           "label": "Axios",
-          "path": "/technologies/web/vuejs/com.castsoftware.vuejs/"
+          "path": "/technologies/web/vuejs/com.castsoftware.vuejs/",
+          "cat": "ui"
         },
         {
           "id": "grpc-for-webclients",
           "label": "gRPC for WebClients",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "ui"
         },
         {
           "id": "mqtt",
           "label": "MQTT",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "msg"
         },
         {
           "id": "ngrx-effects",
           "label": "NgRx - Effects",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "ui"
         },
         {
           "id": "socket-io-client",
           "label": "Socket.IO-client",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         },
         {
           "id": "sockjs-client",
           "label": "SockJS-client",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         }
       ],
       "versions": [
@@ -2777,36 +3200,42 @@
           "id": "jquery",
           "label": "jQuery",
           "path": "/technologies/web/jquery/com.castsoftware.jquery/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "angularjs",
           "label": "AngularJS",
           "path": "/technologies/web/angularjs/com.castsoftware.angularjs/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "backbone-js",
           "label": "Backbone.js",
           "path": "/technologies/web/html5-js/com.castsoftware.html5/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "sapui5",
           "label": "SAPUI5",
           "path": "/technologies/web/sapui5/com.castsoftware.sapui5/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "html-templates",
           "label": "HTML Templates",
           "path": "/technologies/web/html5-js/com.castsoftware.html5/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "marionette-js",
           "label": "Marionette.js",
-          "path": "/technologies/web/html5-js/com.castsoftware.html5/"
+          "path": "/technologies/web/html5-js/com.castsoftware.html5/",
+          "cat": "ui"
         }
       ],
       "packaging": [
@@ -2888,275 +3317,328 @@
           "id": "express",
           "label": "Express",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "nestjs",
           "label": "NestJS",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "fastify",
           "label": "Fastify",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "koa",
           "label": "Koa",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "hapi",
           "label": "Hapi",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "sequelize",
           "label": "Sequelize",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "typeorm",
           "label": "TypeORM",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "prisma",
           "label": "Prisma",
           "path": "/technologies/web/typescript/com.castsoftware.typescript/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "mongodb-for-js-ts",
           "label": "MongoDB for JS-TS",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "aws-cdk-api-gateway-for-js-ts",
           "label": "AWS CDK API Gateway for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "api"
         },
         {
           "id": "aws-cdk-dynamodb-for-js-ts",
           "label": "AWS CDK DynamoDB for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "nosql"
         },
         {
           "id": "aws-cdk-kinesis-for-js-ts",
           "label": "AWS CDK Kinesis for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "api"
         },
         {
           "id": "aws-cdk-lambda-for-js-ts",
           "label": "AWS CDK Lambda for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "logic"
         },
         {
           "id": "aws-cdk-s3-for-js-ts",
           "label": "AWS CDK S3 for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "files"
         },
         {
           "id": "aws-cdk-sns-for-js-ts",
           "label": "AWS CDK SNS for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "msg"
         },
         {
           "id": "aws-cdk-sqs-for-js-ts",
           "label": "AWS CDK SQS for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "msg"
         },
         {
           "id": "aws-kinesis-firehose-for-js-ts",
           "label": "AWS Kinesis Firehose  for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-api-gateway-for-js-ts",
           "label": "AWS SDK API Gateway for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-dynamodb-for-js-ts",
           "label": "AWS SDK DynamoDB for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-for-js-ts",
           "label": "AWS SDK for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-kinesis-for-js-ts",
           "label": "AWS SDK Kinesis for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-lambda-for-js-ts",
           "label": "AWS SDK Lambda for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-s3-for-js-ts",
           "label": "AWS SDK S3 for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "files"
         },
         {
           "id": "aws-sdk-sns-for-js-ts",
           "label": "AWS SDK SNS for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "msg"
         },
         {
           "id": "aws-sdk-sqs-for-js-ts",
           "label": "AWS SDK SQS for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "msg"
         },
         {
           "id": "azure-blob-for-js-ts",
           "label": "Azure Blob for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "files"
         },
         {
           "id": "azure-function-for-js-ts",
           "label": "Azure Function for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "logic"
         },
         {
           "id": "azure-sdk-for-js-ts",
           "label": "Azure SDK for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "logic"
         },
         {
           "id": "azure-service-bus-for-js-ts",
           "label": "Azure Service Bus for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "msg"
         },
         {
           "id": "azure-signalr-for-js-ts",
           "label": "Azure SignalR for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "msg"
         },
         {
           "id": "drizzle-orm",
           "label": "Drizzle ORM",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "sql"
         },
         {
           "id": "elasticsearch-for-js-ts",
           "label": "Elasticsearch for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "nosql"
         },
         {
           "id": "google-cloud-for-js-ts",
           "label": "Google Cloud for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "logic"
         },
         {
           "id": "google-cloud-storage-for-js-ts",
           "label": "Google Cloud Storage for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "files"
         },
         {
           "id": "js-ts-rest-libs",
           "label": "JS-TS REST Libs",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "ui"
         },
         {
           "id": "knex",
           "label": "Knex",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "sql"
         },
         {
           "id": "loopback",
           "label": "LoopBack",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         },
         {
           "id": "marklogic-for-js-ts",
           "label": "Marklogic for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "nosql"
         },
         {
           "id": "memcached-for-js-ts",
           "label": "Memcached for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "nosql"
         },
         {
           "id": "ms-sql-for-js-ts",
           "label": "MS SQL for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "sql"
         },
         {
           "id": "mysql-mariadb-for-js-ts",
           "label": "MySQL MariaDB for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "sql"
         },
         {
           "id": "oracle-database-for-js-ts",
           "label": "Oracle Database for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "sql"
         },
         {
           "id": "postgresql-for-js-ts",
           "label": "PostgreSQL for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "sql"
         },
         {
           "id": "redis-for-js-ts",
           "label": "Redis for JS-TS",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "nosql"
         },
         {
           "id": "sails",
           "label": "Sails",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "sql"
         },
         {
           "id": "seneca",
           "label": "Seneca",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "msg"
         },
         {
           "id": "snowflake-sdk-for-js-ts",
           "label": "Snowflake SDK for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "nosql"
         },
         {
           "id": "socket-io",
           "label": "Socket.IO",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         },
         {
           "id": "sockjs-node",
           "label": "SockJS-node",
-          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/"
+          "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
+          "cat": "api"
         },
         {
           "id": "sqlite-for-js-ts",
           "label": "SQLite for JS-TS",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "sql"
         },
         {
           "id": "tedious",
           "label": "Tedious",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "sql"
         },
         {
           "id": "twilio",
           "label": "Twilio",
-          "path": "/technologies/web/typescript/com.castsoftware.typescript/"
+          "path": "/technologies/web/typescript/com.castsoftware.typescript/",
+          "cat": "api"
         },
         {
           "id": "websocket-for-js-ts",
           "label": "WebSocket for JS-TS",
-          "path": "/technologies/web/html5-js/com.castsoftware.html5/"
+          "path": "/technologies/web/html5-js/com.castsoftware.html5/",
+          "cat": "api"
         }
       ],
       "versions": [
@@ -3210,7 +3692,8 @@
           "id": "symfony",
           "label": "Symfony",
           "path": "/technologies/php/com.castsoftware.php/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         }
       ],
       "versions": [
@@ -4783,25 +5266,29 @@
           "id": "ibm-i-data-area-utility",
           "label": "IBM i Data Area Utility",
           "path": "/technologies/rpg/com.castsoftware.rpg/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "ibm-i-dataq",
           "label": "IBM i DataQ",
           "path": "/technologies/rpg/com.castsoftware.rpg/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "ibm-i-iws",
           "label": "IBM i IWS",
           "path": "/technologies/rpg/com.castsoftware.rpg/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "ibm-i-rest",
           "label": "IBM i REST",
           "path": "/technologies/rpg/com.castsoftware.rpg/",
-          "main": true
+          "main": true,
+          "cat": "api"
         }
       ],
       "packaging": [
@@ -4938,103 +5425,120 @@
           "id": "ansi-sql",
           "label": "ANSI SQL",
           "path": "/technologies/sql/extensions/missing-tables/com.castsoftware.birt.missingtable/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "cockroachdb",
           "label": "CockroachDB",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "ibm-db2-for-i",
           "label": "IBM Db2 for i",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "ibm-db2-for-luw",
           "label": "IBM Db2 for LUW",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "ibm-db2-for-zos",
           "label": "IBM Db2 for zOS",
           "path": "/technologies/sql/extensions/com.castsoftware.sql.movetocloud/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "ibm-ims-db",
           "label": "IBM IMS DB",
           "path": "/technologies/mainframe/extensions/com.castsoftware.mainframe/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "informix",
           "label": "Informix",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "ingres",
           "label": "Ingres",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "mariadb",
           "label": "MariaDB",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "microsoft-sql-server",
           "label": "Microsoft SQL Server",
           "path": "/technologies/sql/extensions/com.castsoftware.sql.movetocloud/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "mysql",
           "label": "MySQL",
           "path": "/technologies/sql/extensions/com.castsoftware.sql.movetocloud/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "nonstop-sql",
           "label": "NonStop SQL",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "oracle-plsql",
           "label": "Oracle PLSQL",
           "path": "/technologies/sql/extensions/com.castsoftware.sql.movetocloud/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "postgresql",
           "label": "PostgreSQL",
           "path": "/technologies/sql/extensions/com.castsoftware.sql.movetocloud/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "sqlite",
           "label": "SQLite",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "sybase-t-sql",
           "label": "Sybase T-SQL",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "teradata",
           "label": "Teradata",
           "path": "/technologies/sql/extensions/com.castsoftware.sqlanalyzer/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         }
       ]
     },
@@ -5093,85 +5597,99 @@
           "id": "apache-cassandra",
           "label": "Apache Cassandra",
           "path": "/technologies/nosql/overview/cassandra/com.castsoftware.cassandra/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "apache-lucene",
           "label": "Apache Lucene",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "apache-solr",
           "label": "Apache Solr",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "aws-documentdb",
           "label": "AWS DocumentDB",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "aws-dynamodb",
           "label": "AWS DynamoDB",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "azure-cosmos-db",
           "label": "Azure Cosmos DB",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "couchbase",
           "label": "Couchbase",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "couchdb",
           "label": "CouchDB",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "elasticsearch",
           "label": "Elasticsearch",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "gcp-bigtable",
           "label": "GCP Bigtable",
           "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "marklogic",
           "label": "Marklogic",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqljava/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "memcached",
           "label": "Memcached",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "mongodb",
           "label": "MongoDB",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "dbms"
         },
         {
           "id": "redis",
           "label": "Redis",
           "path": "/technologies/nosql/extensions/com.castsoftware.nosqldotnet/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         }
       ]
     },
@@ -5232,19 +5750,22 @@
         {
           "id": "abap-cds",
           "label": "ABAP CDS",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "bapi",
           "label": "BAPI",
           "path": "/technologies/sap-abap/com.castsoftware.sap/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "web-dynpro-abap",
           "label": "Web Dynpro ABAP",
           "path": "/technologies/sap-abap/com.castsoftware.sap/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         }
       ],
       "versions": [
@@ -5552,32 +6073,38 @@
         {
           "id": "c-visual-project",
           "label": "C++ Visual Project",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "hp-nonstop-sql-mp",
           "label": "HP NonStop SQL MP",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "informix-esql-c-c",
           "label": "Informix ESQL C C++",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "oracle-pro-c-c",
           "label": "Oracle Pro*C C++",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "postgresql-ecpg",
           "label": "PostgreSQL ECPG",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "teradata-pp2-preprocessor2-for-embedded-sql",
           "label": "Teradata PP2 (Preprocessor2 for Embedded SQL)",
-          "main": true
+          "main": true,
+          "cat": "sql"
         }
       ],
       "versions": [
@@ -5623,153 +6150,182 @@
           "id": "django-orm",
           "label": "Django ORM",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "django-webservices",
           "label": "Django WebServices",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "flask",
           "label": "Flask",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "sqlalchemy",
           "label": "SQLAlchemy",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "sql"
         },
         {
           "id": "pyramid",
           "label": "Pyramid",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "tornado-web",
           "label": "Tornado Web",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         },
         {
           "id": "requests",
           "label": "Requests",
           "path": "/technologies/python/com.castsoftware.python/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "activemq-for-python",
           "label": "ActiveMQ for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "msg"
         },
         {
           "id": "aws-cdk-lambda-for-python",
           "label": "AWS CDK Lambda for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-api-gateway-for-python",
           "label": "AWS SDK API Gateway for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-dynamodb-for-python",
           "label": "AWS SDK DynamoDB for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "nosql"
         },
         {
           "id": "aws-sdk-for-python",
           "label": "AWS SDK for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-kinesis-firehose-for-python",
           "label": "AWS SDK Kinesis Firehose for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-kinesis-for-python",
           "label": "AWS SDK Kinesis for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "api"
         },
         {
           "id": "aws-sdk-lambda-for-python",
           "label": "AWS SDK Lambda for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "logic"
         },
         {
           "id": "aws-sdk-s3-for-python",
           "label": "AWS SDK S3 for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "files"
         },
         {
           "id": "aws-sdk-sns-for-python",
           "label": "AWS SDK SNS for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "msg"
         },
         {
           "id": "aws-sdk-sqs-for-python",
           "label": "AWS SDK SQS for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "msg"
         },
         {
           "id": "bottle",
           "label": "Bottle",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "logic"
         },
         {
           "id": "ibm-mq-for-python",
           "label": "IBM MQ for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "msg"
         },
         {
           "id": "jython",
           "label": "Jython",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "logic"
         },
         {
           "id": "mysql-for-python",
           "label": "MySQL for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "oracle-for-python",
           "label": "Oracle for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "postgresql-for-python",
           "label": "PostgreSQL for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "python-data-persistence",
           "label": "Python Data Persistence",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "python-odbc-drivers",
           "label": "Python ODBC Drivers",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "rabbitmq-for-python",
           "label": "RabbitMQ for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "msg"
         },
         {
           "id": "sqlite-for-python",
           "label": "SQLite for Python",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "sql"
         },
         {
           "id": "web2py",
           "label": "Web2py",
-          "path": "/technologies/python/com.castsoftware.python/"
+          "path": "/technologies/python/com.castsoftware.python/",
+          "cat": "ui"
         }
       ],
       "versions": [
@@ -5844,43 +6400,50 @@
           "id": "aws-cli",
           "label": "AWS CLI",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "aws-cli-api-gateway",
           "label": "AWS CLI API Gateway",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "aws-cli-dynamodb",
           "label": "AWS CLI DynamoDB",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "nosql"
         },
         {
           "id": "aws-cli-lambda",
           "label": "AWS CLI Lambda",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "aws-cli-s3",
           "label": "AWS CLI S3",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "files"
         },
         {
           "id": "aws-cli-sns",
           "label": "AWS CLI SNS",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "aws-cli-sqs",
           "label": "AWS CLI SQS",
           "path": "/technologies/shell/com.castsoftware.shell/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         }
       ]
     },
@@ -6106,7 +6669,8 @@
           "id": "volley",
           "label": "Volley",
           "path": "/technologies/mobile/android/com.castsoftware.android/",
-          "main": true
+          "main": true,
+          "cat": "ui"
         }
       ]
     },
@@ -6190,49 +6754,57 @@
           "id": "aws-api-gateway",
           "label": "AWS API Gateway",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsjava/",
-          "main": true
+          "main": true,
+          "cat": "api"
         },
         {
           "id": "aws-firehose",
           "label": "AWS Firehose",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "aws-kinesis",
           "label": "AWS Kinesis",
           "path": "/technologies/web/nodejs/com.castsoftware.nodejs/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "aws-lambda",
           "label": "AWS Lambda",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "aws-s3",
           "label": "AWS S3",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
-          "main": true
+          "main": true,
+          "cat": "files"
         },
         {
           "id": "aws-ses",
           "label": "AWS SES",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
-          "main": true
+          "main": true,
+          "cat": "out"
         },
         {
           "id": "aws-sns",
           "label": "AWS SNS",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "aws-sqs",
           "label": "AWS SQS",
           "path": "/technologies/cloud-services/aws/extensions/com.castsoftware.awsdotnet/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         }
       ]
     },
@@ -6274,31 +6846,36 @@
           "id": "azure-blob",
           "label": "Azure Blob",
           "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "files"
         },
         {
           "id": "azure-event-hub",
           "label": "Azure Event Hub",
           "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "azure-function",
           "label": "Azure Function",
           "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.java/",
-          "main": true
+          "main": true,
+          "cat": "logic"
         },
         {
           "id": "azure-service-bus",
           "label": "Azure Service Bus",
           "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "azure-signalr",
           "label": "Azure SignalR",
           "path": "/technologies/cloud-services/microsoft-azure/extensions/com.castsoftware.azure.dotnet/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         }
       ]
     },
@@ -6332,13 +6909,15 @@
           "id": "gcp-pub-sub",
           "label": "GCP Pub-Sub",
           "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
-          "main": true
+          "main": true,
+          "cat": "msg"
         },
         {
           "id": "gcp-storage",
           "label": "GCP Storage",
           "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
-          "main": true
+          "main": true,
+          "cat": "files"
         }
       ]
     }
@@ -6358,5 +6937,5 @@
     "R",
     "Informatica / ETL"
   ],
-  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie."
+  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. Options : 'cat' = typologie (voir option_categories), absent = composants."
 }

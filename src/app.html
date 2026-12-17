@@ -28,6 +28,13 @@ p.lead{max-width:70ch;margin:0;color:var(--mute)}
 .seg{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent;color:var(--teal);min-height:44px;padding:0 12px}
 .seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 6px;border:1px solid var(--teal);border-radius:999px;background:transparent;color:var(--teal);font-weight:600;cursor:pointer}
+.switch .knob{position:relative;width:46px;height:26px;border-radius:999px;background:var(--line);flex:none}
+.switch .knob::after{content:'☀';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--claret);display:grid;place-items:center;font-size:14px;line-height:1;transition:transform .2s}
+.switch[aria-checked=true] .knob{background:var(--teal)}
+.switch[aria-checked=true] .knob::after{content:'☾';transform:translateX(20px);color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.switch .knob::after{transition:none}}
+.og{margin:4px 0 6px}.og>.ogl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--claret);margin:8px 0 0;padding-bottom:2px;border-bottom:1px solid var(--line)}
 .ctrls{display:flex;flex-wrap:wrap;gap:8px}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -85,7 +92,7 @@ footer{color:var(--mute);font-size:13px}
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <div class="seg" role="group" id="themes"></div>
+    <button type="button" class="switch" role="switch" id="themes"><span class="knob" aria-hidden="true"></span><span id="themeTxt"></span></button>
   </div>
 </div></header>
 
@@ -118,6 +125,10 @@ const CATALOG = /*__CATALOG__*/null;
 <script>
 {
 const C = CATALOG, BASE = C.base_url, PACK = BASE + C.packaging_page, LEG = BASE + C.legacy_page.path;
+const CATS = C.option_categories || [];
+const fwHtml = list => { const g = byCat(list), a = o => link(BASE + o.path, tr(o.label));
+  return g.length < 2 ? `<ul>${list.map(o => `<li>${a(o)}</li>`).join('')}</ul>` : `<ul>${g.map(([c, os]) => `<li><strong>${esc(tr(c))}</strong>${K()} ${os.map(a).join(', ')}</li>`).join('')}</ul>`; };
+const byCat = list => CATS.map(c => [c, list.filter(o => (o.cat || 'general') === c.id)]).filter(([, os]) => os.length);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -133,7 +144,7 @@ const I = {
     deliver: 'À livrer', ref: 'Référence', packSec: 'Package the source code, section', noPack: 'Pas de section dédiée sur la page de packaging : suivre les principes généraux et la documentation ci-dessous.',
     legacyOnly: "Pas de section sur la page de packaging actuelle ; d'après le document 2022 :", legacyMore: 'Détails complémentaires (document 2022)', section: 'section',
     guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
-    selected: 'Sélection', themes: ['Auto', 'Clair', 'Sombre'], themeLabel: 'Thème', title: 'Guide de livraison CAST',
+    selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
     foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
     mdTitle: 'Instructions de livraison CAST', mdTable: '| Technologie | Route / plateforme | Options |', mdDetail: 'détail', mdComp: 'Compléments', mdGeneral: 'Principes généraux'},
   en: {lead: 'Tick the technologies used by the application, choose the build route or platform and the options: the tool lists what to deliver and which CAST documentation to follow.',
@@ -144,7 +155,7 @@ const I = {
     deliver: 'What to deliver', ref: 'Reference', packSec: 'Package the source code, section', noPack: 'No dedicated section on the packaging page: follow the general principles and the documentation below.',
     legacyOnly: 'No section on the current packaging page; according to the 2022 document:', legacyMore: 'More details (2022 document)', section: 'section',
     guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
-    selected: 'Selection', themes: ['Auto', 'Light', 'Dark'], themeLabel: 'Theme', title: 'CAST delivery guide',
+    selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
     foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
     mdTitle: 'CAST source code delivery instructions', mdTable: '| Technology | Route / platform | Options |', mdDetail: 'details', mdComp: 'More details', mdGeneral: 'General principles'}
 };
@@ -196,6 +207,11 @@ function renderPicker() {
     ncList.map((n, i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
 }
 const optBox = (t, o, sel) => `<label class="check"><input type="checkbox" id="o-${t.id}-${o.id}" data-t="${t.id}" data-opt="${o.id}" ${(sel.opts || []).includes(o.id) ? 'checked' : ''}><span>${esc(tr(o.label))}</span></label>`;
+const optGroups = (t, list, sel) => {
+  const g = CATS.map(c => [c, list.filter(o => (o.cat || 'general') === c.id)]).filter(([, os]) => os.length);
+  if (g.length < 2) return `<div class="opts">${list.map(o => optBox(t, o, sel)).join('')}</div>`;
+  return g.map(([c, os]) => `<div class="og"><div class="ogl">${esc(tr(c))} (${os.length})</div><div class="opts">${os.map(o => optBox(t, o, sel)).join('')}</div></div>`).join('');
+};
 const optMatch = (o, q) => tr(o.label).toLowerCase().includes(q);
 function techRow(t) {
   const sel = S.sel[t.id], l = L(), q = S.q.trim().toLowerCase(), opts = t.options || [];
@@ -210,10 +226,10 @@ function techRow(t) {
     cfg = `<div class="cfg">` +
       ((t.routes || []).length > 1 ? `<div class="lbl">${esc(l.route)}</div>` + t.routes.map(r =>
         `<label class="check"><input type="radio" name="route-${t.id}" id="r-${t.id}-${r.id}" data-t="${t.id}" data-route="${r.id}" ${sel.route === r.id ? 'checked' : ''}><span>${esc(tr(r.name))}${r.support ? ` <span class="tag">${esc(l.support)} ${esc(SUPPORT[S.lang][r.support])}</span>` : ''}</span></label>`).join('') : '') +
-      (shown.length ? `<div class="lbl">${esc(l.options)}</div><div class="opts">${shown.map(o => optBox(t, o, sel)).join('')}</div>` : '') +
+      (shown.length ? `<div class="lbl">${esc(l.options)}</div>${optGroups(t, shown, sel)}` : '') +
       (rest.length ? `<details class="all" id="all-${t.id}" ${S.open[t.id] || S.f[t.id] || (f && restShown.length) ? 'open' : ''}><summary>${esc(l.allCovered(rest.length))}</summary>
         <input type="search" class="optf" id="f-${t.id}" data-f="${t.id}" value="${esc(S.f[t.id] ?? '')}" placeholder="${esc(l.filterOpts)}" aria-label="${esc(l.filterOpts)}">
-        <div class="opts">${restShown.map(o => optBox(t, o, sel)).join('') || `<p class="small">${esc(l.noMatch)}</p>`}</div></details>` : '') +
+        ${restShown.length ? optGroups(t, restShown, sel) : `<p class="small">${esc(l.noMatch)}</p>`}</details>` : '') +
       `</div>`;
   }
   return `<div><label class="check"><input type="checkbox" id="t-${t.id}" data-tech="${t.id}" ${sel ? 'checked' : ''}><span>${esc(tr(t.name))}</span></label>${hint}${cfg}</div>`;
@@ -253,7 +269,7 @@ function renderOut() {
         <ul>${r.sections.map(s => `<li>${link(BASE + r.route.path + '#' + s[1], tr(s[0]))}</li>`).join('')}</ul></div>` : ''}
       <h3>${esc(l.docs)}</h3>
       <ul>${r.t.docs.map(([k, title, p]) => `<li><span class="small">${esc(tr(C.doc_types[k]))}${K()}</span> ${link(BASE + p, tr(title))}</li>`).join('')}</ul>
-      ${r.options.some(o => o.path) ? `<h3>${esc(l.fw)}</h3><ul>${r.options.filter(o => o.path).map(o => `<li>${link(BASE + o.path, tr(o.label))}</li>`).join('')}</ul>` : ''}
+      ${r.options.some(o => o.path) ? `<h3>${esc(l.fw)}</h3>${fwHtml(r.options.filter(o => o.path))}` : ''}
     </article>`).join('');
 }
 
@@ -270,14 +286,15 @@ function markdown() {
     else if (!r.t.legacy) o.push(`**${l.deliver}${K()}** ${l.noPack}`, '');
     if (r.t.legacy) { o.push(`**${r.packaging.length ? l.mdComp : l.deliver} (2022, ${l.section} ${Q(tr(r.t.legacy[0]))})${K()}**`, ''); r.t.legacy[1].forEach(b => o.push('- ' + tr(b))); o.push(`- ${l.ref}${K()} [${tr(C.legacy_page.title)}](${LEG})`, ''); }
     if (r.route) {
-      o.push(`**${l.guide} : [${tr(r.route.name)}](${BASE + r.route.path})**${r.route.support ? ` (${l.support} ${SUPPORT[S.lang][r.route.support]})` : ''}`, '');
+      o.push(`**${l.guide}${K()} [${tr(r.route.name)}](${BASE + r.route.path})**${r.route.support ? ` (${l.support} ${SUPPORT[S.lang][r.route.support]})` : ''}`, '');
       if (r.route.note) o.push('> ' + tr(r.route.note), '');
       r.sections.forEach(s => o.push(`- [${tr(s[0])}](${BASE + r.route.path}#${s[1]})`)); o.push('');
     }
     o.push(`**${l.docs}${K()}**`, '');
     r.t.docs.forEach(([k, title, p]) => o.push(`- ${tr(C.doc_types[k])}${K()} [${tr(title)}](${BASE + p})`));
     const fw = r.options.filter(x => x.path);
-    if (fw.length) { o.push('', `**${l.fw}${K()}**`, ''); fw.forEach(x => o.push(`- [${tr(x.label)}](${BASE + x.path})`)); }
+    if (fw.length) { o.push('', `**${l.fw}${K()}**`, ''); const g = byCat(fw), mdl = x => `[${tr(x.label)}](${BASE + x.path})`;
+      if (g.length < 2) fw.forEach(x => o.push('- ' + mdl(x))); else g.forEach(([c, os]) => o.push(`- ${tr(c)}${K()} ${os.map(mdl).join(', ')}`)); }
   });
   if (S.nc.length) { o.push('', '## ' + l.nc, ''); S.nc.forEach(n => o.push('- ' + n)); }
   return o.join('\n') + '\n';
@@ -294,15 +311,18 @@ function renderStatic() {
   $('copymd').textContent = l.copymd; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = l.foot;
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
-  const th = store.get('castdg.theme') || 'auto';
-  $('themes').setAttribute('aria-label', l.themeLabel);
-  $('themes').innerHTML = ['auto', 'light', 'dark'].map((k, i) => `<button type="button" data-theme-set="${k}" aria-pressed="${th === k}">${esc(l.themes[i])}</button>`).join('');
+  const dark = isDark();
+  $('themes').setAttribute('aria-label', l.themeLabel); $('themes').setAttribute('aria-checked', dark);
+  $('themeTxt').textContent = dark ? l.themeOn : l.themeOff;
 }
-function setTheme(k) {
-  store.set('castdg.theme', k === 'auto' ? null : k);
-  if (k === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = k;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+function toggleTheme() {
+  const k = isDark() ? 'light' : 'dark';
+  store.set('castdg.theme', k); document.documentElement.dataset.theme = k;
   renderStatic();
 }
+mq.addEventListener?.('change', () => renderStatic());
 
 function render() { renderPicker(); renderOut(); save(); }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); }
@@ -328,7 +348,7 @@ $('picker').addEventListener('toggle', e => { if (e.target.classList?.contains('
 $('none').addEventListener('click', () => { S.sel = {}; S.nc = []; render(); });
 $('sample').addEventListener('click', () => { S.sel = sample(); S.nc = ['Delphi / Pascal']; render(); });
 $('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lang = b.dataset.lang; renderStatic(); render(); });
-$('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.themeSet); });
+$('themes').addEventListener('click', toggleTheme);
 $('copymd').addEventListener('click', () => copy(markdown()));
 $('copytxt').addEventListener('click', () => copy(results().map(r => '- ' + tr(r.t.name) + (selLine(r) ? ' (' + selLine(r) + ')' : '')).join('\n') + (S.nc.length ? '\n' + S.nc.map(n => '- ' + n + ' (?)').join('\n') : '')));
 

@@ -59,8 +59,8 @@ _Versions couvertes : Java : 1.1 - 1.4 and 5 - 25 ; Eclipse Project (Java) : 3.x
 
 **Extensions des options cochées :**
 
-- [Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jee/)
-- [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
+- Frameworks et logique applicative : [Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jee/)
+- Accès aux bases relationnelles (ORM, drivers) : [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
 
 ## TypeScript / JavaScript moderne (Angular, React, Vue.js)
 

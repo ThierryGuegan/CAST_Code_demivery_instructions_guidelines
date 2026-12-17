@@ -23,6 +23,13 @@ BASE = C["base_url"]
 PACK = BASE + C["packaging_page"]
 LEG = BASE + C["legacy_page"]["path"]
 TECH = {t["id"]: t for t in C["technologies"]}
+CATS = C.get("option_categories", [])
+
+
+def by_cat(opts):
+    """Regroupe des options par typologie, dans l'ordre du catalogue."""
+    g = [(c, [o for o in opts if o.get("cat", "general") == c["id"]]) for c in CATS]
+    return [(c, os) for c, os in g if os]
 SUPPORT = {"fr": {"étendu": "étendu", "limité": "limité"}, "en": {"étendu": "extended", "limité": "limited"}}
 I = {
     "fr": dict(title="Instructions de livraison CAST", table="| Technologie | Route / plateforme | Options |", general="Principes généraux",
@@ -122,7 +129,13 @@ def markdown(res, nc, lang):
         o += [f"- {tr(C['doc_types'][typ], lang)}{k} [{tr(title, lang)}]({BASE + p})" for typ, title, p in t["docs"]]
         fw = [x for x in r["options"] if x.get("path")]
         if fw:
-            o += ["", f"**{l['fw']}{k}**", ""] + [f"- [{tr(x['label'], lang)}]({BASE + x['path']})" for x in fw]
+            o += ["", f"**{l['fw']}{k}**", ""]
+            md = lambda x: f"[{tr(x['label'], lang)}]({BASE + x['path']})"
+            g = by_cat(fw)
+            if len(g) < 2:
+                o += [f"- {md(x)}" for x in fw]
+            else:
+                o += [f"- {tr(c, lang)}{k} {', '.join(md(x) for x in os)}" for c, os in g]
     if nc:
         o += ["", f"## {l['nc']}", ""] + [f"- {n}" for n in nc]
     return "\n".join(o) + "\n"
@@ -142,8 +155,11 @@ def main():
     if a.list_options:
         if a.list_options not in TECH:
             ap.error(f"technologie inconnue : {a.list_options} (voir --list)")
-        for o in TECH[a.list_options].get("options", []):
-            print(f"{o['id']:40} {tr(o['label'], a.lang)}")
+        print("* = " + ("option principale (visible d'emblée dans la page)" if a.lang == "fr" else "main option (shown directly in the page)"))
+        for c, os in by_cat(TECH[a.list_options].get("options", [])):
+            print(f"\n[{tr(c, a.lang)}]")
+            for o in os:
+                print(f"  {o['id']:40} {tr(o['label'], a.lang)}{'  *' if o.get('main') else ''}")
         return
     if a.list:
         for t in C["technologies"]:
