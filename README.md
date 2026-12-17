@@ -24,7 +24,7 @@ Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 - **Client / Projet** (en haut de page) : repris en tête du rapport, dans les exports (Markdown, liste, PDF et son pied de page) et dans le nom des fichiers exportés.
 - **Produit** : CAST Imaging (V3) uniquement. Les consignes du document 2022 (AIP V2) ne sont reprises que pour les technologies qui n'ont qu'elles (PowerBuilder, VB6, Flex…), signalées comme telles.
 - **Sélection uniquement** : n'affiche que les technologies et options cochées (pratique pour relire une longue sélection, par exemple les 224 options Java).
-- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports. La zone **Questions générales à poser au client** (en haut de page) ajoute vos propres questions, une par ligne.
+- **Questions à poser au client** : questions générales et questions par technologie retenue (outil de build, versions, éditeur de base de données…), dans le rapport et les exports. Sous les questions générales du rapport, la zone **Ajouter des questions** reçoit vos propres questions, une par ligne.
 - **Notes** : notes générales (en haut de page) et notes par technologie (sous ses options), reprises dans le rapport et les exports.
 - **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter la liste** : la liste des technologies retenues (avec route et options), en fichier texte.

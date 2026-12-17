@@ -40,8 +40,12 @@ async function download(page, button, name) {
 
   check(!(await page.$('[data-product]')) && !(await page.textContent('body')).includes('CAST AIP (V2)'), 'no V2 choice, CAST Imaging (V3) only');
   check(await page.$$eval('#card-mainframe details.more', e => e.every(d => !d.textContent.includes('2022'))), 'no 2022 guidance when current guidance exists');
+  await page.click('#gqBlock summary');
   await page.fill('#gq', 'Faut-il un accord de confidentialité ?\n\nAccès VPN nécessaire ?');
   check(await page.$$eval('#out ol.qs li', e => e.map(x => x.textContent).includes('Accès VPN nécessaire ?')), 'typed general questions shown in the report');
+  check(await page.evaluate(() => document.activeElement.id === 'gq' && document.getElementById('gqBlock').open), 'questions field keeps focus, placed after the general questions');
+  await page.click('[data-tech="web"]').catch(() => {});
+  check(await page.$eval('#gqBlock', d => d.open && d.querySelector('ol + label textarea')?.value.includes('VPN')), 'block stays open after a selection change');
 
   const md = await download(page, '#copymd', 'page.md');
   check(/^livraison-cast-acme-\d{4}-\d{2}-\d{2}\.md$/.test(md.suggested), 'Markdown file name ' + md.suggested);

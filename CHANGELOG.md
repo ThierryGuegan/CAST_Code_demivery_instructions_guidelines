@@ -5,7 +5,7 @@ Numérotation : `MAJEUR.MINEUR.CORRECTIF`. On augmente le mineur pour un ajout (
 
 ## 1.6.0 (17/12/2026)
 - Produit unique **CAST Imaging (V3)** : suppression du choix CAST AIP (V2) (page) et de l'option `--product` (CLI). Les consignes 2022 ne sont reprises que pour les technologies qui n'ont qu'elles.
-- Zone de saisie **Questions générales à poser au client** (une par ligne), ajoutées aux questions standard dans le rapport, les exports, `QUESTIONS.md` et la sélection enregistrée. Option `--question` du CLI (répétable).
+- Zone de saisie des **questions générales à poser au client** (une par ligne), placée juste après ces questions dans le rapport ; les questions saisies sont ajoutées aux questions standard dans le rapport, les exports, `QUESTIONS.md` et la sélection enregistrée. Option `--question` du CLI (répétable).
 
 ## 1.5.0 (17/12/2026)
 - Couleurs reprises du *CAST Imaging Requirements Builder* (thèmes clair et sombre), aussi dans le PDF.

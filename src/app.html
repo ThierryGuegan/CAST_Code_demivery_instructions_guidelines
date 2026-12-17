@@ -40,6 +40,7 @@ label.inl{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:
 label.inl input{width:18px;height:18px;accent-color:var(--teal)}
 .notes{white-space:pre-wrap;background:var(--panel);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0}
 ol.qs li{margin:3px 0}
+label.gq{display:grid;gap:4px;margin-top:10px;font-size:13px;font-weight:600;color:var(--mute)}
 #openFile{display:none}
 p.whoLine{margin:0 0 8px;color:var(--mute)}p.whoLine b{color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden}
@@ -107,7 +108,6 @@ footer{color:var(--mute);font-size:13px}
       <label><span id="l-client"></span><input type="text" id="client" autocomplete="organization" maxlength="120"></label>
       <label><span id="l-project"></span><input type="text" id="project" autocomplete="off" maxlength="120"></label>
       <label class="wide"><span id="l-notes"></span><textarea id="notes" rows="2" maxlength="4000"></textarea></label>
-      <label class="wide"><span id="l-gq"></span><textarea id="gq" rows="3" maxlength="4000"></textarea></label>
     </div>
   </div>
   <div class="ctrls">
@@ -181,7 +181,7 @@ const I = {
     guide: 'Guide de livraison', support: 'support', docs: 'Documentation', fw: 'Extensions des options cochées', principles: 'Principes généraux (toutes technologies)', source: 'Source',
     selected: 'Sélection', themeLabel: 'Mode sombre', themeOn: 'Sombre', themeOff: 'Clair', title: 'Guide de livraison CAST',
     foot: `Sources : <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> et, en complément, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLine: 'Produit', gqLbl: 'Questions générales à poser au client (une par ligne, ajoutées aux questions standard)',
+    notes: 'Notes (reprises dans le rapport)', techNotes: 'Notes pour cette technologie', notesH: 'Notes', only: 'Afficher uniquement la sélection', productLine: 'Produit', gqLbl: 'Ajouter des questions (une par ligne)',
     v2only: 'Seule consigne disponible : document AIP V2 (2022).', questions: 'Questions à poser au client', genQuestions: 'Questions générales à poser au client',
     zip: 'Arborescence de livraison (.zip)', saveSel: 'Enregistrer la sélection', openSel: 'Ouvrir une sélection', opened: 'Sélection chargée', badFile: "Ce fichier n'est pas une sélection du guide",
     zipReadme: 'Déposer ici les sources de cette technologie, telles que décrites ci-dessous.', zipRoot: "Un dossier de premier niveau par technologie. Le rapport complet est dans LIVRAISON.md, les questions dans QUESTIONS.md.",
@@ -197,7 +197,7 @@ const I = {
     guide: 'Delivery guide', support: 'support', docs: 'Documentation', fw: 'Extensions for the ticked options', principles: 'General principles (all technologies)', source: 'Source',
     selected: 'Selection', themeLabel: 'Dark mode', themeOn: 'Dark', themeOff: 'Light', title: 'CAST delivery guide',
     foot: `Sources: <a href="${PACK}">Step 1 - Package the source code</a>, <a href="${BASE}/technologies/">CAST Technologies</a> and, as a complement, <a href="${LEG}">Source Code Delivery Instructions (2022)</a> (doc.castsoftware.com).`,
-    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLine: 'Product', gqLbl: 'General questions to ask the client (one per line, added to the standard questions)',
+    notes: 'Notes (included in the report)', techNotes: 'Notes for this technology', notesH: 'Notes', only: 'Show only the selection', productLine: 'Product', gqLbl: 'Add questions (one per line)',
     v2only: 'Only guidance available: AIP V2 document (2022).', questions: 'Questions to ask the client', genQuestions: 'General questions to ask the client',
     zip: 'Delivery folder structure (.zip)', saveSel: 'Save the selection', openSel: 'Open a selection', opened: 'Selection loaded', badFile: 'This file is not a selection of the guide',
     zipReadme: 'Put the source files of this technology here, as described below.', zipRoot: 'One top-level folder per technology. The full report is in DELIVERY.md, the questions in QUESTIONS.md.',
@@ -243,7 +243,7 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 const condOk = (conds, sel) => !conds.length || conds.some(c =>
   c[0] === '@' ? !!S.sel[c.slice(1)] : c[0] === '#' ? (sel.opts || []).includes(c.slice(1)) : c.startsWith('route:') ? sel.route === c.slice(6) : false);
 
-const fillFields = () => { $('client').value = S.client; $('project').value = S.project; $('notes').value = S.notes[''] || ''; $('gq').value = S.gq; $('only').checked = S.only; };
+const fillFields = () => { $('client').value = S.client; $('project').value = S.project; $('notes').value = S.notes[''] || ''; $('only').checked = S.only; };
 const note = id => (S.notes[id] || '').trim();
 // Consignes 2022 (AIP V2) : seulement quand c'est la seule consigne disponible pour la technologie.
 const showLegacy = r => !!r.t.legacy && !r.packaging.length;
@@ -307,6 +307,14 @@ function techRow(t) {
 }
 
 // ---------- Résultats ----------
+// Questions générales, suivies de la zone de saisie des questions ajoutées (une par ligne).
+const gqItems = () => genQuestions().map(x => `<li>${esc(x)}</li>`).join('');
+function genQBlock() {
+  const l = L();
+  return `<details class="tech principles" id="gqBlock"${S.gqOpen ? ' open' : ''}><summary><h2 style="display:inline">${esc(l.genQuestions)}</h2></summary>` +
+    `<ol class="qs" id="gqList">${gqItems()}</ol>` +
+    `<label class="gq">${esc(l.gqLbl)}<textarea id="gq" rows="3" maxlength="4000">${esc(S.gq)}</textarea></label></details>`;
+}
 function principles() {
   const l = L();
   return `<details class="tech principles"><summary><h2 style="display:inline">${esc(l.principles)}</h2></summary>
@@ -321,7 +329,7 @@ function legacy(r) {
 const selLine = r => [r.route && r.t.routes.length > 1 ? tr(r.route.name) : '', ...r.options.map(o => tr(o.label))].filter(Boolean).join(' · ');
 function renderOut() {
   const l = L(), res = results();
-  if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles(); return; }
+  if (!res.length && !S.nc.length) { $('out').innerHTML = `<div class="tech empty">${esc(l.empty)}</div>` + principles() + genQBlock(); return; }
   $('out').innerHTML =
     `<p class="whoLine">${who().map(([k, v]) => `${esc(k)}${K()} <b>${esc(v)}</b>`).concat(`${esc(l.productLine)}${K()} <b>${esc(productName())}</b>`, esc(genLine())).join(' · ')}</p>` +
     (note('') ? `<div class="notes">${esc(note(''))}</div>` : '') +
@@ -329,7 +337,7 @@ function renderOut() {
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
     (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><p>${esc(tr(C.not_covered_note))}</p><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
     principles() +
-    `<details class="tech principles"><summary><h2 style="display:inline">${esc(l.genQuestions)}</h2></summary><ol class="qs">${genQuestions().map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>` +
+    genQBlock() +
     res.map(r => `<article class="tech" id="card-${r.t.id}">
       <header><h2>${esc(tr(r.t.name))}</h2><span class="tag">${esc(tr(r.t.family))}</span></header>
       ${selLine(r) ? `<div class="ev">${esc(l.selected)}${K()} <b>${esc(selLine(r))}</b></div>` : ''}
@@ -409,7 +417,7 @@ function renderStatic() {
   $('t-title').textContent = l.title;
   $('t-lead').textContent = l.lead; $('l-client').textContent = l.client; $('l-project').textContent = l.project; $('client').placeholder = l.clientPh; $('project').placeholder = l.projectPh; $('t-pick').textContent = l.pick; $('q').placeholder = l.search; $('q').setAttribute('aria-label', l.search);
   $('none').textContent = l.none; $('sample').textContent = l.sample;
-  $('l-notes').textContent = l.notes; $('l-gq').textContent = l.gqLbl; $('l-only').textContent = l.only;
+  $('l-notes').textContent = l.notes; $('l-only').textContent = l.only;
   $('zip').textContent = l.zip; $('saveSel').textContent = l.saveSel; $('openSel').textContent = l.openSel;
   $('copymd').textContent = l.copymd; $('pdf').textContent = l.pdf; $('copytxt').textContent = l.copytxt;
   $('t-foot').innerHTML = `${esc(l.tool)} ${esc(l.ver)} ${esc(VERSION)} · ` + l.foot;
@@ -626,7 +634,9 @@ $('picker').addEventListener('change', e => {
 for (const k of ['client', 'project']) $(k).addEventListener('input', e => { S[k] = e.target.value; renderOut(); save(); });
 $('notes').addEventListener('input', e => { S.notes[''] = e.target.value; renderOut(); save(); });
 $('only').addEventListener('change', e => { S.only = e.target.checked; renderPicker(); save(); });
-$('gq').addEventListener('input', e => { S.gq = e.target.value; renderOut(); save(); });
+// La zone est dans le rapport : on ne met à jour que la liste, pour garder le focus et le curseur.
+$('out').addEventListener('input', e => { if (e.target.id !== 'gq') return; S.gq = e.target.value; $('gqList').innerHTML = gqItems(); save(); });
+$('out').addEventListener('toggle', e => { if (e.target.id === 'gqBlock') S.gqOpen = e.target.open; }, true);
 $('zip').addEventListener('click', exportZip);
 $('saveSel').addEventListener('click', saveSelection);
 $('openSel').addEventListener('click', () => $('openFile').click());
