@@ -48,18 +48,23 @@ async function download(page, button, name) {
   await page.click('[data-tech="web"]').catch(() => {});
   check(await page.$eval('#gqBlock', d => d.open && d.querySelector('ol + label textarea')?.value.includes('VPN')), 'block stays open after a selection change');
 
-  // SAP UI5 technology and the SAPUI5 option of Web: ticking one ticks the other; unticking is independent.
+  // SAP UI5 technology and the SAPUI5 option of Web are ticked and unticked together.
   const ui5 = async () => [await page.isChecked('#t-sap-ui5'), await page.$eval('#o-web-sapui5', e => e.checked).catch(() => false)];
   await page.check('#t-sap-ui5');
   check(String(await ui5()) === 'true,true', 'ticking SAP UI5 ticks the SAPUI5 option of Web');
   await page.uncheck('#o-web-sapui5');
-  check(String(await ui5()) === 'true,false', 'unticking the SAPUI5 option leaves SAP UI5 ticked');
-  await page.uncheck('#t-sap-ui5');
+  check(String(await ui5()) === 'false,false', 'unticking the SAPUI5 option unticks SAP UI5');
   await page.check('#o-web-sapui5');
   check(String(await ui5()) === 'true,true', 'ticking the SAPUI5 option ticks SAP UI5');
   await page.uncheck('#t-sap-ui5');
-  check(String(await ui5()) === 'false,true', 'unticking SAP UI5 leaves the SAPUI5 option ticked');
-  await page.uncheck('#o-web-sapui5');
+  check(String(await ui5()) === 'false,false', 'unticking SAP UI5 unticks the SAPUI5 option');
+  // Web ticked only through the link goes away with it; Web ticked by the user stays.
+  await page.click('#none');
+  await page.check('#t-sap-ui5'); await page.uncheck('#t-sap-ui5');
+  check(!(await page.isChecked('#t-web')), 'Web added by the link is removed with it');
+  await page.check('#t-web'); await page.check('#t-sap-ui5'); await page.uncheck('#t-sap-ui5');
+  check(await page.isChecked('#t-web'), 'Web ticked by the user stays');
+  await page.click('#sample');
 
   const md = await download(page, '#copymd', 'page.md');
   check(/^livraison-cast-acme-\d{4}-\d{2}-\d{2}\.md$/.test(md.suggested), 'Markdown file name ' + md.suggested);
