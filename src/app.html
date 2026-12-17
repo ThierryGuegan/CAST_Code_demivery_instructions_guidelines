@@ -128,6 +128,7 @@ const CATALOG = /*__CATALOG__*/null;
 {
 const C = CATALOG, BASE = C.base_url, PACK = BASE + C.packaging_page, LEG = BASE + C.legacy_page.path;
 const CATS = C.option_categories || [];
+const NC = C.not_covered.flatMap(g => g.items);
 const fwHtml = list => { const g = byCat(list), a = o => link(BASE + o.path, tr(o.label));
   return g.length < 2 ? `<ul>${list.map(o => `<li>${a(o)}</li>`).join('')}</ul>` : `<ul>${g.map(([c, os]) => `<li><strong>${esc(tr(c))}</strong>${K()} ${os.map(a).join(', ')}</li>`).join('')}</ul>`; };
 const byCat = list => CATS.map(c => [c, list.filter(o => (o.cat || 'general') === c.id)]).filter(([, os]) => os.length);
@@ -173,6 +174,7 @@ let stored = null;
 try { stored = JSON.parse(store.get('castdg.state') || 'null'); } catch {}
 let S = {lang: (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en', sel: {}, nc: [], q: ''};
 if (stored && stored.sel) S = {...S, ...stored, sel: Object.fromEntries(Object.entries(stored.sel).filter(([id]) => T(id)).map(([id, v]) => [id, {...v, opts: (v.opts || []).filter(o => (T(id).options || []).some(x => x.id === o))}]))};
+S.nc = (S.nc || []).filter(n => NC.includes(n));
 S.f = {}; S.open = {};
 const save = () => store.set('castdg.state', JSON.stringify({lang: S.lang, sel: S.sel, nc: S.nc}));
 
@@ -201,12 +203,13 @@ function renderPicker() {
     const hay = [tr(t.name), tr(t.family), ...(t.options || []).map(o => tr(o.label))].join(' ').toLowerCase();
     if (!q || hay.includes(q) || S.sel[t.id]) (fams[tr(t.family)] = fams[tr(t.family)] || []).push(t);
   });
-  const ncList = C.not_covered.filter(n => !q || n.toLowerCase().includes(q) || S.nc.includes(n));
+  const ncShow = n => !q || n.toLowerCase().includes(q) || S.nc.includes(n);
+  const ncGroups = C.not_covered.map(g => [g, g.items.filter(ncShow)]).filter(([, it]) => it.length);
   $('picker').innerHTML = Object.entries(fams).map(([f, ts]) => {
     const n = ts.filter(t => S.sel[t.id]).length;
     return `<details class="fam" open><summary>${esc(f)}${n ? `<span class="n">${n}</span>` : ''}</summary>${ts.map(techRow).join('')}</details>`;
-  }).join('') + (ncList.length ? `<details class="fam" ${S.nc.length || q ? 'open' : ''}><summary>${esc(l.nc)}${S.nc.length ? `<span class="n">${S.nc.length}</span>` : ''}</summary>${
-    ncList.map((n, i) => `<label class="check"><input type="checkbox" id="nc-${i}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</details>` : '');
+  }).join('') + (ncGroups.length ? `<details class="fam" ${S.nc.length || q ? 'open' : ''}><summary>${esc(l.nc)}${S.nc.length ? `<span class="n">${S.nc.length}</span>` : ''}</summary>${
+    ncGroups.map(([g, it]) => `<div class="og"><div class="ogl">${esc(tr(g.name))} (${it.length})</div><div class="opts">${it.map(n => `<label class="check"><input type="checkbox" id="nc-${NC.indexOf(n)}" data-nc="${esc(n)}" ${S.nc.includes(n) ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>`).join('')}</details>` : '');
 }
 const optBox = (t, o, sel) => `<label class="check"><input type="checkbox" id="o-${t.id}-${o.id}" data-t="${t.id}" data-opt="${o.id}" ${(sel.opts || []).includes(o.id) ? 'checked' : ''}><span>${esc(tr(o.label))}</span></label>`;
 const optGroups = (t, list, sel) => {
@@ -256,7 +259,7 @@ function renderOut() {
   $('out').innerHTML =
     `<h2>${esc(l.count(res.length))}</h2>` +
     `<nav class="summary">${res.map(r => `<a href="#card-${r.t.id}">${esc(tr(r.t.name))}<small>${esc(r.route ? tr(r.route.name) : tr(r.t.family))}</small></a>`).join('')}</nav>` +
-    (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
+    (S.nc.length ? `<div class="tech warn"><h2>${esc(l.nc)}</h2><p>${esc(tr(C.not_covered_note))}</p><ul>${S.nc.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') +
     principles() +
     res.map(r => `<article class="tech" id="card-${r.t.id}">
       <header><h2>${esc(tr(r.t.name))}</h2><span class="tag">${esc(tr(r.t.family))}</span></header>
@@ -298,7 +301,7 @@ function markdown() {
     if (fw.length) { o.push('', `**${l.fw}${K()}**`, ''); const g = byCat(fw), mdl = x => `[${tr(x.label)}](${BASE + x.path})`;
       if (g.length < 2) fw.forEach(x => o.push('- ' + mdl(x))); else g.forEach(([c, os]) => o.push(`- ${tr(c)}${K()} ${os.map(mdl).join(', ')}`)); }
   });
-  if (S.nc.length) { o.push('', '## ' + l.nc, ''); S.nc.forEach(n => o.push('- ' + n)); }
+  if (S.nc.length) { o.push('', '## ' + l.nc, '', tr(C.not_covered_note), ''); S.nc.forEach(n => o.push('- ' + n)); }
   return o.join('\n') + '\n';
 }
 
@@ -489,7 +492,7 @@ $('copytxt').addEventListener('click', () => exportText(listText(), 'txt', true)
 const h = self.claude?.hot;
 h?.snapshot(() => ({lang: S.lang, sel: S.sel, nc: S.nc, q: S.q}));
 const start = d => {
-  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: d.nc || [], q: d.q || ''}; $('q').value = d.q || ''; }
+  if (d && d.sel) { S = {...S, lang: d.lang || S.lang, sel: d.sel, nc: (d.nc || []).filter(n => NC.includes(n)), q: d.q || ''}; $('q').value = d.q || ''; }
   else if (!stored) { S.sel = sample(); }
   renderStatic(); render();
 };

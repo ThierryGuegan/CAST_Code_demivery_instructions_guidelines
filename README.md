@@ -18,6 +18,7 @@ Sources : <https://doc.castsoftware.com/imaging/onboard/packaging-instructions/>
 Ouvrir `index.html` dans un navigateur (aucun serveur ni installation).
 
 - Cocher les technologies ; pour chacune, choisir la route / plateforme et cocher les options. Les options principales sont visibles directement, les autres sous « Toutes les technologies couvertes par CAST », avec un filtre.
+- **Sans analyseur dédié (à valider avec CAST)** : près de 50 technologies sans analyseur CAST, rangées en quatre groupes (langages ; progiciels et ERP ; mainframe, L4G et legacy ; data, BI et infrastructure). Le rapport rappelle pour elles la consigne de livraison et la validation à faire avec CAST.
 - La recherche du haut trouve aussi les frameworks (ex. « Blazor » affiche .NET).
 - **Exporter en Markdown** (fichier .md) pour un e-mail, un ticket Jira ou une page Confluence (dans la langue affichée).
 - **Exporter la liste** : la liste des technologies retenues (avec route et options), en fichier texte.
@@ -65,6 +66,7 @@ Les textes sont soit une chaîne (identique dans les deux langues), soit `{"fr":
 - `legacy` (optionnel) : `[section, points]` du document 2022 ;
 - `routes` (optionnel) : `{id, name, path, support, note, default, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
 - `options` (optionnel) : `{id, label, path, main, default}` ; `path` = page de l'extension CAST ; `main` = affichée directement (sinon dans « Toutes les technologies couvertes ») ; `cat` = typologie (id de `option_categories`, absent = « Composants ») ;
+- `not_covered` (racine) : groupes `{id, name, items}` des technologies sans analyseur dédié ; `not_covered_note` : consigne affichée pour elles ;
 - `option_categories` (racine) : typologies qui regroupent les options (interface utilisateur, API et services web, messaging, accès aux données…), déduites des catégories de la liste de couverture CAST ;
 - `versions` (optionnel) : versions couvertes, reprises de la liste CAST ;
 

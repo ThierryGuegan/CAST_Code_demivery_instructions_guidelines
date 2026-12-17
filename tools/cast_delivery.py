@@ -25,6 +25,7 @@ PACK = BASE + C["packaging_page"]
 LEG = BASE + C["legacy_page"]["path"]
 TECH = {t["id"]: t for t in C["technologies"]}
 CATS = C.get("option_categories", [])
+NC = [n for g in C["not_covered"] for n in g["items"]]
 
 
 def by_cat(opts):
@@ -138,7 +139,7 @@ def markdown(res, nc, lang):
             else:
                 o += [f"- {tr(c, lang)}{k} {', '.join(md(x) for x in os)}" for c, os in g]
     if nc:
-        o += ["", f"## {l['nc']}", ""] + [f"- {n}" for n in nc]
+        o += ["", f"## {l['nc']}", "", tr(C["not_covered_note"], lang), ""] + [f"- {n}" for n in nc]
     return "\n".join(o) + "\n"
 
 
@@ -171,11 +172,13 @@ def main():
                 main = [o["id"] for o in t["options"] if o.get("main")]
                 more = len(t["options"]) - len(main)
                 print(f"{'':13}   options : " + ", ".join(main) + (f" (+{more} : --list-options {t['id']})" if more else ""))
-        print("\n--not-covered : " + " | ".join(C["not_covered"]))
+        print("\n--not-covered :")
+        for g in C["not_covered"]:
+            print(f"  [{tr(g['name'], a.lang)}] " + " | ".join(g["items"]))
         return
     sel, nc = {}, []
     for n in a.not_covered:
-        if n not in C["not_covered"]:
+        if n not in NC:
             ap.error(f"technologie inconnue : {n} (voir --list)")
         nc.append(n)
     for s in a.select:
