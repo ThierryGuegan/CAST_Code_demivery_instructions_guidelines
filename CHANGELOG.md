@@ -6,7 +6,7 @@ Numérotation : `MAJEUR.MINEUR.CORRECTIF`. On augmente le mineur pour un ajout (
 ## 1.6.0 (17/12/2026)
 - La ligne « Produit · Généré le · version » n'apparaît plus en tête du rapport affiché : la date de génération et la version sont dans le pied de page ; les exports gardent la ligne complète.
 - La page générée s'appelle désormais `guide-livraison-cast.html` (au lieu de `index.html`).
-- Cases liées : la technologie **SAP UI5 / Fiori** et l'option **SAPUI5** de Web se cochent et se décochent ensemble (page et `--select` du CLI) ; liens décrits par `linked` dans le catalogue.
+- Cases liées : cocher la technologie **SAP UI5 / Fiori** coche l'option **SAPUI5** de Web, et inversement ; décocher l'une laisse l'autre (page et `--select` du CLI). Liens décrits par `linked` dans le catalogue.
 - Produit unique **CAST Imaging (V3)** : suppression du choix CAST AIP (V2) (page) et de l'option `--product` (CLI). Les consignes 2022 ne sont reprises que pour les technologies qui n'ont qu'elles.
 - Zone de saisie **Réponse aux questions**, juste après les questions générales du rapport ; la réponse est reprise sous ces questions dans les exports, `QUESTIONS.md` et la sélection enregistrée. Option `--answers` du CLI.
 

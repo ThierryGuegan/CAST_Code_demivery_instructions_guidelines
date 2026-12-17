@@ -210,14 +210,14 @@ const SAMPLE = {jee: {route: 'maven', opts: ['web', 'db', 'services', 'spring-bo
 const T = id => C.technologies.find(t => t.id === id);
 const defRoute = t => (t.routes || []).find(r => r.default) || (t.routes || [])[0];
 const newSel = t => ({route: defRoute(t)?.id, opts: (t.options || []).filter(o => o.default).map(o => o.id)});
-// Cases liées (catalogue « linked ») : 'tech' ou 'tech#option', cochées et décochées ensemble.
-function setRef(ref, on) {
+// Cases liées (catalogue « linked ») : 'tech' ou 'tech#option'. Cocher l'une coche les autres ;
+// décocher ne touche qu'à la case décochée.
+function tickRef(ref) {
   const [t, o] = ref.split('#');
-  if (!o) { if (on) S.sel[t] ||= newSel(T(t)); else delete S.sel[t]; return; }
-  if (on) { S.sel[t] ||= newSel(T(t)); if (!S.sel[t].opts.includes(o)) S.sel[t].opts.push(o); }
-  else if (S.sel[t]) S.sel[t].opts = S.sel[t].opts.filter(x => x !== o);
+  S.sel[t] ||= newSel(T(t));
+  if (o && !S.sel[t].opts.includes(o)) S.sel[t].opts.push(o);
 }
-const syncLinked = (ref, on) => (C.linked || []).forEach(g => g.includes(ref) && g.forEach(r => r !== ref && setRef(r, on)));
+const syncLinked = (ref, on) => on && (C.linked || []).forEach(g => g.includes(ref) && g.forEach(r => r !== ref && tickRef(r)));
 const sample = () => { const s = {}; for (const id in SAMPLE) s[id] = {...newSel(T(id)), ...SAMPLE[id]}; return s; };
 
 let stored = null;

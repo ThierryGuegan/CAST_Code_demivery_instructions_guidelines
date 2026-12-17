@@ -48,15 +48,18 @@ async function download(page, button, name) {
   await page.click('[data-tech="web"]').catch(() => {});
   check(await page.$eval('#gqBlock', d => d.open && d.querySelector('ol + label textarea')?.value.includes('VPN')), 'block stays open after a selection change');
 
-  // SAP UI5 technology and the SAPUI5 option of Web are linked both ways.
+  // SAP UI5 technology and the SAPUI5 option of Web: ticking one ticks the other; unticking is independent.
   const ui5 = async () => [await page.isChecked('#t-sap-ui5'), await page.$eval('#o-web-sapui5', e => e.checked).catch(() => false)];
   await page.check('#t-sap-ui5');
   check(String(await ui5()) === 'true,true', 'ticking SAP UI5 ticks the SAPUI5 option of Web');
   await page.uncheck('#o-web-sapui5');
-  check(String(await ui5()) === 'false,false', 'unticking the SAPUI5 option unticks SAP UI5');
+  check(String(await ui5()) === 'true,false', 'unticking the SAPUI5 option leaves SAP UI5 ticked');
+  await page.uncheck('#t-sap-ui5');
   await page.check('#o-web-sapui5');
   check(String(await ui5()) === 'true,true', 'ticking the SAPUI5 option ticks SAP UI5');
-  await page.uncheck('#t-sap-ui5'); await page.uncheck('#o-web-sapui5').catch(() => {});
+  await page.uncheck('#t-sap-ui5');
+  check(String(await ui5()) === 'false,true', 'unticking SAP UI5 leaves the SAPUI5 option ticked');
+  await page.uncheck('#o-web-sapui5');
 
   const md = await download(page, '#copymd', 'page.md');
   check(/^livraison-cast-acme-\d{4}-\d{2}-\d{2}\.md$/.test(md.suggested), 'Markdown file name ' + md.suggested);

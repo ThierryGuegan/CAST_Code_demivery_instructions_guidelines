@@ -83,7 +83,7 @@ Les textes sont soit une chaîne (identique dans les deux langues), soit `{"fr":
 - `legacy` (optionnel) : `[section, points]` du document 2022 ;
 - `routes` (optionnel) : `{id, name, path, support, note, default, sections}` ; chaque section vaut `[titre, ancre, conditions]` ;
 - `options` (optionnel) : `{id, label, path, main, default}` ; `path` = page de l'extension CAST ; `main` = affichée directement (sinon dans « Toutes les technologies couvertes ») ; `cat` = typologie (id de `option_categories`, absent = « Composants ») ;
-- `linked` (racine) : groupes de cases cochées et décochées ensemble, `id` pour une technologie, `id#option` pour une option (ex. `["sap-ui5", "web#sapui5"]`) ;
+- `linked` (racine) : groupes de cases liées (cocher l'une coche les autres ; décocher n'agit que sur la case décochée), `id` pour une technologie, `id#option` pour une option (ex. `["sap-ui5", "web#sapui5"]`) ;
 - `not_covered` (racine) : groupes `{id, name, items}` des technologies sans analyseur dédié ; `not_covered_note` : consigne affichée pour elles ;
 - `option_categories` (racine) : typologies qui regroupent les options (interface utilisateur, API et services web, messaging, accès aux données…), déduites des catégories de la liste de couverture CAST ;
 - `versions` (optionnel) : versions couvertes, reprises de la liste CAST ;
