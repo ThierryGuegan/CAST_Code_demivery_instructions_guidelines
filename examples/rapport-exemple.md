@@ -173,4 +173,6 @@ _Versions couvertes : Javascript : 1 - 1.8.x to ECMA 6 ; TypeScript : 1.x - 5.x_
 
 ## Sans analyseur dédié (à valider avec CAST)
 
+Pas d'analyseur CAST dédié : livrer les sources telles quelles, dans un dossier de premier niveau par technologie, avec les fichiers de build ou de projet. Valider avec CAST avant la livraison ce qui sera analysé (par exemple avec un analyseur générique) ou seulement inventorié.
+
 - Delphi / Pascal

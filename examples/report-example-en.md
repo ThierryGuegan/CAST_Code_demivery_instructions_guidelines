@@ -173,4 +173,6 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 
 ## No dedicated analyzer (check with CAST)
 
+No dedicated CAST analyzer: deliver the source files as they are, in one top-level folder per technology, with the build or project files. Check with CAST before delivery what will be analyzed (for example with a generic analyzer) or only inventoried.
+
 - Delphi / Pascal

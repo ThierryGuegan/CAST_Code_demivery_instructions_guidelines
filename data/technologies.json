@@ -3812,7 +3812,9 @@
               "Natural, SAS, FOCUS, NOMAD",
               "natural-sas-focus-nomad-and-other-reporting-languages",
               [
-                "#reporting"
+                "#reporting",
+                "#focus",
+                "#nomad"
               ]
             ],
             [
@@ -3822,7 +3824,8 @@
               },
               "rexx-and-clist",
               [
-                "#rexx"
+                "#rexx",
+                "#ibm-clist"
               ]
             ],
             [
@@ -3995,14 +3998,17 @@
               },
               "rexx-and-clist",
               [
-                "#rexx"
+                "#rexx",
+                "#ibm-clist"
               ]
             ],
             [
               "Natural, SAS, FOCUS, NOMAD",
               "natural-sas-focus-nomad-and-other-reporting-languages",
               [
-                "#reporting"
+                "#reporting",
+                "#focus",
+                "#nomad"
               ]
             ],
             [
@@ -4966,16 +4972,34 @@
         },
         {
           "id": "rexx",
-          "label": {
-            "fr": "REXX et CLIST",
-            "en": "REXX and CLIST"
-          },
+          "label": "REXX",
           "path": "/technologies/mainframe/extensions/com.castsoftware.rexx/",
           "main": true
         },
         {
           "id": "reporting",
-          "label": "Natural, SAS, FOCUS, NOMAD",
+          "label": {
+            "fr": "Natural, SAS (reporting)",
+            "en": "Natural, SAS (reporting)"
+          },
+          "main": true
+        },
+        {
+          "id": "ibm-clist",
+          "label": "IBM CLIST",
+          "path": "/technologies/mainframe/extensions/com.castsoftware.clist/",
+          "main": true
+        },
+        {
+          "id": "focus",
+          "label": "FOCUS",
+          "path": "/technologies/mainframe/extensions/com.castsoftware.focus/",
+          "main": true
+        },
+        {
+          "id": "nomad",
+          "label": "NOMAD",
+          "path": "/technologies/mainframe/extensions/com.castsoftware.nomad/",
           "main": true
         },
         {
@@ -6923,19 +6947,94 @@
     }
   ],
   "not_covered": [
-    "Ruby / Rails",
-    "Rust",
-    "Scala",
-    "Perl",
-    "Delphi / Pascal",
-    "Natural / Adabas",
-    "Progress OpenEdge (4GL)",
-    "Uniface",
-    "Magic / uniPaaS",
-    "WinDev / WLangage",
-    "Dart / Flutter",
-    "R",
-    "Informatica / ETL"
+    {
+      "id": "lang",
+      "name": {
+        "fr": "Langages",
+        "en": "Languages"
+      },
+      "items": [
+        "Ruby / Rails",
+        "Scala",
+        "Groovy / Grails",
+        "Rust",
+        "Perl",
+        "R",
+        "Dart / Flutter",
+        "Delphi / Pascal",
+        "Lua",
+        "Ada",
+        "Smalltalk",
+        "Erlang / Elixir",
+        "Haskell",
+        "Clojure",
+        "MATLAB"
+      ]
+    },
+    {
+      "id": "erp",
+      "name": {
+        "fr": "Progiciels et ERP",
+        "en": "Packages and ERPs"
+      },
+      "items": [
+        "Salesforce (Apex, Lightning)",
+        "Microsoft Dynamics AX / 365 F&O (X++)",
+        "Microsoft Dynamics NAV / Business Central (C/AL, AL)",
+        "JD Edwards (EnterpriseOne, World)",
+        "Guidewire (Gosu)",
+        "Temenos T24 / Transact (jBC, Infobasic)",
+        "Pega (PRPC)",
+        "Sage X3 (L4G)",
+        "ServiceNow"
+      ]
+    },
+    {
+      "id": "legacy",
+      "name": {
+        "fr": "Mainframe, L4G et legacy",
+        "en": "Mainframe, 4GL and legacy"
+      },
+      "items": [
+        "Natural / Adabas",
+        "CA Gen (COOL:Gen)",
+        "Pacbase",
+        "CA Ideal / Datacom",
+        "VisualAge Generator / CSP",
+        "CA Telon",
+        "Mantis",
+        "Progress OpenEdge (4GL)",
+        "Uniface",
+        "Magic / uniPaaS",
+        "WinDev / WLangage",
+        "Clipper / dBase",
+        "4D",
+        "Lotus Notes / Domino"
+      ]
+    },
+    {
+      "id": "data",
+      "name": {
+        "fr": "Data, BI et infrastructure",
+        "en": "Data, BI and infrastructure"
+      },
+      "items": [
+        "Informatica / ETL",
+        "SSIS / SSRS",
+        "Talend",
+        "IBM Cognos",
+        "Crystal Reports",
+        "Power BI",
+        "Spark / Databricks",
+        "Terraform",
+        "Ansible",
+        "Docker / Kubernetes / Helm"
+      ]
+    }
   ],
-  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. Options : 'cat' = typologie (voir option_categories), absent = composants."
+  "not_covered_note": {
+    "fr": "Pas d'analyseur CAST dédié : livrer les sources telles quelles, dans un dossier de premier niveau par technologie, avec les fichiers de build ou de projet. Valider avec CAST avant la livraison ce qui sera analysé (par exemple avec un analyseur générique) ou seulement inventorié.",
+    "en": "No dedicated CAST analyzer: deliver the source files as they are, in one top-level folder per technology, with the build or project files. Check with CAST before delivery what will be analyzed (for example with a generic analyzer) or only inventoried."
+  },
+  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. Options : 'cat' = typologie (voir option_categories), absent = composants. not_covered : groupes {id, name, items} de technologies sans analyseur dédié ; not_covered_note : consigne affichée pour ces technologies."
 }
