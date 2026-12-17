@@ -1,6 +1,8 @@
 # CAST source code delivery instructions
 
-_Generated on 17 December 2026 · CAST delivery guide version 1.4.0_
+**Product:** CAST Imaging (V3)
+
+_Generated on 17 December 2026 · CAST delivery guide version 1.5.0_
 
 | Technology | Route / platform | Options |
 |---|---|---|
@@ -23,9 +25,21 @@ Reference: [Step 1 - Package the source code](https://doc.castsoftware.com/imagi
 - Files in ASCII or a supported Unicode encoding. ([details](https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#character-sets))
 - A single ZIP (or source folder), one top-level folder per technology; zip the contents of the parent folder, not the folder itself. ([details](https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#package-structure))
 
+## General questions to ask the client
+
+- What is the exact scope of the application: modules, repositories, branches or tags to analyze?
+- Where is the source code (Git, SVN, TFS, mainframe…) and who can extract it?
+- Which version is delivered (branch or tag, freeze date)?
+- Is there generated code, in-house libraries or third-party code to include or exclude?
+- Which databases and schemas does the application use?
+- Which external applications or systems does the application call, or get called by?
+- Who is the client's technical contact during the analysis?
+
 ## Java / JEE
 
 _Covered versions: Java: 1.1 - 1.4 and 5 - 25 ; Eclipse Project (Java): 3.x and more ; Java Server Pages: 1 - 2.3_
+
+**Selection:** Maven · Web UI (JSP, JSF, HTML/JS) · Database access (JDBC, JPA…) · Services and messaging (REST, SOAP, JMS…) · Spring Boot · Hibernate
 
 **What to deliver:**
 
@@ -64,6 +78,14 @@ _Covered versions: Java: 1.1 - 1.4 and 5 - 25 ; Eclipse Project (Java): 3.x and 
 - Frameworks and application logic: [Spring Boot](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.jee/)
 - Relational data access (ORM, drivers): [Hibernate](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.java.hibernate/)
 
+**Questions to ask the client:**
+
+- Which build tool: Maven, Gradle, Ant or none? Which JDK version?
+- Do dependencies come from a reachable Maven repository (Nexus, Artifactory), or must the JARs be delivered?
+- Which frameworks: Spring, Hibernate/JPA, EJB, Struts, JSF…?
+- Which application server (Tomcat, WebSphere, WebLogic, JBoss) and which vendor-specific APIs?
+- Is code generated during the build (WSDL, JAXB, gRPC, annotation processors)?
+
 ## TypeScript / modern JavaScript (Angular, React, Vue.js)
 
 _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
@@ -83,20 +105,20 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 - Extension / analyzer: [Vue.js](https://doc.castsoftware.com/technologies/web/vuejs/com.castsoftware.vuejs/)
 - Covered technologies: [Web Covered Technologies](https://doc.castsoftware.com/technologies/web/covered-technos/)
 
+**Questions to ask the client:**
+
+- Which framework: Angular, React, Vue.js? Which versions?
+- Are package.json and the lock file (package-lock, yarn.lock) provided?
+- Is there generated code (API clients, OpenAPI) to include?
+
 ## Mainframe (COBOL, JCL, CICS, IMS, PL/I, Assembler)
+
+**Selection:** IBM z/OS · CICS · Db2 / SQL database · Scheduler (Control-M, TWS, $Universe…)
 
 **What to deliver:**
 
 - Follow the detailed Mainframe expected input page: platform qualification, artifact types, extraction (PDS dump, CICS CSD), folder structure
 - Reference: https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#ibm-mainframe
-
-**More details (2022, section “IBM Mainframe zOS (Cobol, JCL, CICS)”):**
-
-- Option 1: PDS export (IEBPTPCH, one PDS per source type), in ASCII with readable line ends, plus .CSD (CICS definitions, via DFHCSDUP) and .BMS
-- Option 2: one file per object, one folder per application with COBOL, BATCH, TRANSACTION, IMS sub-folders
-- Extensions: programs .cbl/.cob/.cobol; copybooks .cpy/.copy; IMS .psb/.dbd; CICS .csd/.bms; JCL .jcl, procedures .prc/.proc, includes .inc
-- EGL: .egl, .egldd, .eglbld, .project files under one folder tree
-- Reference: [Source Code Delivery Instructions (v2-7, March 2022, CAST AIP)](https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/)
 
 **Delivery guide: [IBM z/OS](https://doc.castsoftware.com/technologies/mainframe/expected-input/zos/)** (support extended)
 
@@ -121,20 +143,22 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 - Analysis configuration: [Mainframe analysis configuration](https://doc.castsoftware.com/technologies/mainframe/analysis-config/)
 - Covered technologies: [Mainframe Covered Technologies](https://doc.castsoftware.com/technologies/mainframe/covered-technos/)
 
+**Questions to ask the client:**
+
+- Which platform: z/OS (IBM) or distributed COBOL (Micro Focus, ACUCOBOL…)?
+- Which member types: COBOL, copybooks, JCL, PROCs, PL/I, Assembler, BMS/MFS maps?
+- Transaction monitors and data: CICS, IMS, Db2, VSAM, IDMS?
+- Delivery as PDS dumps or as extracted files, and in which encoding?
+- Which scheduler (Control-M, TWS, $Universe), and can its definitions be exported?
+
 ## Databases / SQL (PL/SQL, T-SQL, Db2, etc.)
+
+**Selection:** IBM Db2 for zOS · Oracle PLSQL
 
 **What to deliver:**
 
 - One complete DDL script per database/schema, with no data (see general principles)
 - Reference: https://doc.castsoftware.com/imaging/onboard/packaging-instructions/#sql-databases
-
-**More details (2022, section “SQL — Database”):**
-
-- One DDL script per database/schema with constraints, indexes, procedures, triggers; no incremental scripts and no data
-- Oracle: extract with SYSTEM or a dedicated user with the required rights; SQL Server / Sybase: specific rights (see the rights page)
-- Teradata: sample script based on BTEQ
-- sqltablesize file if the XXL/XXS rules are enabled
-- Reference: [Source Code Delivery Instructions (v2-7, March 2022, CAST AIP)](https://doc.castsoftware.com/export-v2/fbp/source-code-delivery-instructions/)
 
 **Documentation:**
 
@@ -150,6 +174,12 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 - [IBM Db2 for zOS](https://doc.castsoftware.com/technologies/sql/extensions/com.castsoftware.sql.movetocloud/)
 - [Oracle PLSQL](https://doc.castsoftware.com/technologies/sql/extensions/com.castsoftware.sql.movetocloud/)
 
+**Questions to ask the client:**
+
+- Which DBMS and versions (Oracle, SQL Server, Db2, PostgreSQL…)?
+- Can a complete DDL be extracted per schema (tables, views, procedures, triggers), without data?
+- Which schemas belong to the application and which are shared?
+
 ## Shell scripts (sh, bash, ksh)
 
 **What to deliver:**
@@ -162,6 +192,11 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 - Delivery instructions: [Shell Analyzer](https://doc.castsoftware.com/technologies/shell/com.castsoftware.shell/)
 - Covered technologies: [Shell Covered Technologies](https://doc.castsoftware.com/technologies/shell/covered-technos/)
 
+**Questions to ask the client:**
+
+- Which interpreters (sh, bash, ksh, PowerShell, .bat) and where are the scripts deployed?
+- Do the scripts call programs, databases or file transfers that should be taken into account?
+
 ## Message queues (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)
 
 **What to deliver:**
@@ -172,6 +207,11 @@ _Covered versions: Javascript: 1 - 1.8.x to ECMA 6 ; TypeScript: 1.x - 5.x_
 **Documentation:**
 
 - Extension / analyzer: [Message Queues for Java (JMS, IBM MQ, RabbitMQ, ActiveMQ, Kafka)](https://doc.castsoftware.com/technologies/jee/extensions/com.castsoftware.mqe/)
+
+**Questions to ask the client:**
+
+- Which middleware (IBM MQ, RabbitMQ, Kafka, JMS) and which queue or topic names?
+- Are the queue names in the code or in configuration files?
 
 ## No dedicated analyzer (check with CAST)
 

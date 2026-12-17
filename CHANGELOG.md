@@ -3,6 +3,19 @@
 Le numéro de version est dans le fichier `VERSION`. Il est repris par la page (pied de page, rapports exportés) et par `tools/cast_delivery.py --version`.
 Numérotation : `MAJEUR.MINEUR.CORRECTIF`. On augmente le mineur pour un ajout (technologies, fonctions) et le correctif pour une correction.
 
+## 1.5.0 (17/12/2026)
+- Couleurs reprises du *CAST Imaging Requirements Builder* (thèmes clair et sombre), aussi dans le PDF.
+- **Questionnaire client** : questions générales et questions par technologie (outil de build, versions, base de données…), dans le rapport, les exports et `QUESTIONS.md`.
+- **Notes** générales et par technologie, reprises dans le rapport et les exports.
+- Vue **« Sélection uniquement »** : masque les technologies et options non cochées (utile pour les 224 options Java).
+- Choix du produit **CAST Imaging (V3)** / **CAST AIP (V2)** : en V3, les consignes 2022 (AIP V2) sont masquées, sauf pour les technologies qui n'ont qu'elles (signalées comme telles).
+- **Arborescence de livraison (ZIP)** : un dossier par technologie avec son README, plus `LIVRAISON.md` et `QUESTIONS.md`.
+- **Enregistrer / ouvrir la sélection** (fichier JSON), réutilisable par le CLI.
+- CLI : `--from`, `--product`, `--note`, `--tech-note`, formats `zip` et `questions` ; le CLI produit exactement le même Markdown et le même ZIP que la page.
+- `tools/update_coverage.py` : compare les options avec la liste de couverture CAST (et les ajoute avec `--apply`).
+- `tools/check_links.py` : vérifie tous les liens et ancres de la documentation CAST ; contrôle hebdomadaire par GitHub Actions.
+- Tests (`tests/`) et intégration continue : intégrité du catalogue, CLI, PDF, outils, `index.html` à jour, test navigateur et parité page/CLI.
+
 ## 1.4.0 (17/12/2026)
 - Champs **Client** et **Projet** en haut de page, repris dans le rapport, les exports et le nom des fichiers. Options `--client` et `--project` du CLI.
 - **Date de génération** et **version de l'outil** en tête du rapport et des exports (Markdown, liste, PDF), et dans le pied de page. Option `--version` du CLI.

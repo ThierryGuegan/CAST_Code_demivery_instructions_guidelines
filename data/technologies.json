@@ -144,6 +144,36 @@
       }
     ]
   ],
+  "general_questions": [
+    {
+      "fr": "Quel est le périmètre exact de l'application : modules, référentiels, branches ou tags à analyser ?",
+      "en": "What is the exact scope of the application: modules, repositories, branches or tags to analyze?"
+    },
+    {
+      "fr": "Où est le code source (Git, SVN, TFS, mainframe…) et qui peut l'extraire ?",
+      "en": "Where is the source code (Git, SVN, TFS, mainframe…) and who can extract it?"
+    },
+    {
+      "fr": "Quelle version est livrée (branche ou tag, date de gel) ?",
+      "en": "Which version is delivered (branch or tag, freeze date)?"
+    },
+    {
+      "fr": "Y a-t-il du code généré, des bibliothèques maison ou du code tiers à inclure ou à exclure ?",
+      "en": "Is there generated code, in-house libraries or third-party code to include or exclude?"
+    },
+    {
+      "fr": "Quelles bases de données et quels schémas l'application utilise-t-elle ?",
+      "en": "Which databases and schemas does the application use?"
+    },
+    {
+      "fr": "Quelles applications ou quels systèmes externes l'application appelle-t-elle, ou par lesquels est-elle appelée ?",
+      "en": "Which external applications or systems does the application call, or get called by?"
+    },
+    {
+      "fr": "Qui est le contact technique côté client pendant l'analyse ?",
+      "en": "Who is the client's technical contact during the analysis?"
+    }
+  ],
   "legacy_page": {
     "path": "/export-v2/fbp/source-code-delivery-instructions/",
     "title": {
@@ -1980,6 +2010,28 @@
           "Java Server Pages",
           "1 - 2.3"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel outil de build : Maven, Gradle, Ant ou aucun ? Quelle version du JDK ?",
+          "en": "Which build tool: Maven, Gradle, Ant or none? Which JDK version?"
+        },
+        {
+          "fr": "Les dépendances viennent-elles d'un dépôt Maven accessible (Nexus, Artifactory) ou faut-il livrer les JAR ?",
+          "en": "Do dependencies come from a reachable Maven repository (Nexus, Artifactory), or must the JARs be delivered?"
+        },
+        {
+          "fr": "Quels frameworks : Spring, Hibernate/JPA, EJB, Struts, JSF… ?",
+          "en": "Which frameworks: Spring, Hibernate/JPA, EJB, Struts, JSF…?"
+        },
+        {
+          "fr": "Quel serveur d'application (Tomcat, WebSphere, WebLogic, JBoss) et quelles API spécifiques ?",
+          "en": "Which application server (Tomcat, WebSphere, WebLogic, JBoss) and which vendor-specific APIs?"
+        },
+        {
+          "fr": "Y a-t-il du code généré au build (WSDL, JAXB, gRPC, annotation processors) ?",
+          "en": "Is code generated during the build (WSDL, JAXB, gRPC, annotation processors)?"
+        }
       ]
     },
     {
@@ -2015,6 +2067,16 @@
             }
           ]
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel outil de build (Gradle, Maven) et quelle version de Kotlin ?",
+          "en": "Which build tool (Gradle, Maven) and which Kotlin version?"
+        },
+        {
+          "fr": "Le code Kotlin est-il mélangé avec du Java dans les mêmes modules ?",
+          "en": "Is the Kotlin code mixed with Java in the same modules?"
+        }
       ]
     },
     {
@@ -2894,6 +2956,24 @@
           "VB.NET",
           "7.1 - 15.8"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelles versions de .NET : Framework 4.x, .NET Core, .NET 6 ou plus récent ?",
+          "en": ".NET versions: Framework 4.x, .NET Core, .NET 6 or later?"
+        },
+        {
+          "fr": "Les solutions (.sln) et projets (.csproj, .vbproj) sont-ils complets et compilables ?",
+          "en": "Are the solutions (.sln) and projects (.csproj, .vbproj) complete and buildable?"
+        },
+        {
+          "fr": "Les packages NuGet viennent-ils d'un flux accessible ou faut-il livrer les DLL ?",
+          "en": "Do NuGet packages come from a reachable feed, or must the DLLs be delivered?"
+        },
+        {
+          "fr": "Quels frameworks : ASP.NET MVC / Core, WCF, Entity Framework, WPF, WinForms… ?",
+          "en": "Which frameworks: ASP.NET MVC / Core, WCF, Entity Framework, WPF, WinForms…?"
+        }
       ]
     },
     {
@@ -2952,6 +3032,16 @@
             "en": "COM objects used (.ocx, .dll, .exe) whose source is not available"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelles pages ASP classiques et quels composants COM sont utilisés ?",
+          "en": "Which classic ASP pages and COM components are used?"
+        },
+        {
+          "fr": "Les composants COM ou VB6 appelés sont-ils aussi livrés ?",
+          "en": "Are the COM or VB6 components that are called also delivered?"
+        }
       ]
     },
     {
@@ -3012,6 +3102,16 @@
             "en": "ASCII or supported Unicode encoding"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Les projets (.vbp, .vbg) et toutes les références (OCX, DLL, TLB) sont-ils disponibles ?",
+          "en": "Are the projects (.vbp, .vbg) and all references (OCX, DLL, TLB) available?"
+        },
+        {
+          "fr": "Quels composants tiers sont utilisés ?",
+          "en": "Which third-party components are used?"
+        }
       ]
     },
     {
@@ -3166,6 +3266,20 @@
           "TypeScript",
           "1.x - 5.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel framework : Angular, React, Vue.js ? Quelles versions ?",
+          "en": "Which framework: Angular, React, Vue.js? Which versions?"
+        },
+        {
+          "fr": "Le package.json et le fichier de verrouillage (package-lock, yarn.lock) sont-ils fournis ?",
+          "en": "Are package.json and the lock file (package-lock, yarn.lock) provided?"
+        },
+        {
+          "fr": "Y a-t-il du code généré (clients d'API, OpenAPI) à inclure ?",
+          "en": "Is there generated code (API clients, OpenAPI) to include?"
+        }
       ]
     },
     {
@@ -3267,6 +3381,16 @@
           "TypeScript",
           "1.x - 5.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelles bibliothèques JavaScript (jQuery, AngularJS…) et sont-elles embarquées ou chargées depuis un CDN ?",
+          "en": "Which JavaScript libraries (jQuery, AngularJS…), and are they bundled or loaded from a CDN?"
+        },
+        {
+          "fr": "Les fichiers livrés sont-ils les sources ou des fichiers minifiés ?",
+          "en": "Are the delivered files the sources or minified files?"
+        }
       ]
     },
     {
@@ -3650,6 +3774,20 @@
           "TypeScript",
           "1.x - 5.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de Node.js et quels frameworks (Express, NestJS…) ?",
+          "en": "Which Node.js version and which frameworks (Express, NestJS…)?"
+        },
+        {
+          "fr": "Le package.json et le fichier de verrouillage sont-ils fournis (sans node_modules) ?",
+          "en": "Are package.json and the lock file provided (without node_modules)?"
+        },
+        {
+          "fr": "Quels services sont appelés : bases, files de messages, API externes ?",
+          "en": "Which services are called: databases, message queues, external APIs?"
+        }
       ]
     },
     {
@@ -3701,6 +3839,16 @@
           "PHP",
           "5.X, 8.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de PHP et quel framework (Symfony, Laravel, aucun) ?",
+          "en": "Which PHP version and which framework (Symfony, Laravel, none)?"
+        },
+        {
+          "fr": "Le composer.json est-il fourni ?",
+          "en": "Is composer.json provided?"
+        }
       ]
     },
     {
@@ -3729,6 +3877,16 @@
             "en": "Extensions: .as, .mxml"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version du SDK Flex et quels projets (.mxml, .as) sont concernés ?",
+          "en": "Which Flex SDK version and which projects (.mxml, .as) are involved?"
+        },
+        {
+          "fr": "Quels services back-end sont appelés (BlazeDS, LCDS, web services) ?",
+          "en": "Which back-end services are called (BlazeDS, LCDS, web services)?"
+        }
       ]
     },
     {
@@ -5108,6 +5266,28 @@
             "en": "EGL: .egl, .egldd, .eglbld, .project files under one folder tree"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle plateforme : z/OS (IBM) ou COBOL distribué (Micro Focus, ACUCOBOL…) ?",
+          "en": "Which platform: z/OS (IBM) or distributed COBOL (Micro Focus, ACUCOBOL…)?"
+        },
+        {
+          "fr": "Quels types de membres : COBOL, copybooks, JCL, PROC, PL/I, Assembler, maps BMS/MFS ?",
+          "en": "Which member types: COBOL, copybooks, JCL, PROCs, PL/I, Assembler, BMS/MFS maps?"
+        },
+        {
+          "fr": "Moniteurs et données : CICS, IMS, Db2, VSAM, IDMS ?",
+          "en": "Transaction monitors and data: CICS, IMS, Db2, VSAM, IDMS?"
+        },
+        {
+          "fr": "Livraison par PDS dump ou par fichiers extraits, et dans quel encodage ?",
+          "en": "Delivery as PDS dumps or as extracted files, and in which encoding?"
+        },
+        {
+          "fr": "Quel ordonnanceur (Control-M, TWS, $Universe) et peut-on en exporter les définitions ?",
+          "en": "Which scheduler (Control-M, TWS, $Universe), and can its definitions be exported?"
+        }
       ]
     },
     {
@@ -5355,6 +5535,20 @@
             "en": "DataStage: .dsx exports of jobs and stage types"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quels langages : RPG (III, IV, ILE, free), CL, COBOL/400 ? Quels types de sources (DDS, SQL) ?",
+          "en": "Which languages: RPG (III, IV, ILE, free), CL, COBOL/400? Which source types (DDS, SQL)?"
+        },
+        {
+          "fr": "Comment les membres sources seront-ils extraits des fichiers sources (QRPGLESRC, QCLSRC…) ?",
+          "en": "How will source members be extracted from the source files (QRPGLESRC, QCLSRC…)?"
+        },
+        {
+          "fr": "Les définitions des fichiers physiques et logiques sont-elles disponibles ?",
+          "en": "Are the physical and logical file definitions available?"
+        }
       ]
     },
     {
@@ -5564,6 +5758,20 @@
           "main": true,
           "cat": "dbms"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quels SGBD et quelles versions (Oracle, SQL Server, Db2, PostgreSQL…) ?",
+          "en": "Which DBMS and versions (Oracle, SQL Server, Db2, PostgreSQL…)?"
+        },
+        {
+          "fr": "Peut-on extraire un DDL complet par schéma (tables, vues, procédures, triggers), sans données ?",
+          "en": "Can a complete DDL be extracted per schema (tables, views, procedures, triggers), without data?"
+        },
+        {
+          "fr": "Quels schémas appartiennent à l'application et lesquels sont partagés ?",
+          "en": "Which schemas belong to the application and which are shared?"
+        }
       ]
     },
     {
@@ -5715,6 +5923,16 @@
           "main": true,
           "cat": "nosql"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quelles bases NoSQL (MongoDB, Cassandra, Redis…) et comment l'application y accède-t-elle ?",
+          "en": "Which NoSQL databases (MongoDB, Cassandra, Redis…) and how does the application access them?"
+        },
+        {
+          "fr": "Existe-t-il des scripts de création ou des définitions de collections ?",
+          "en": "Are there creation scripts or collection definitions?"
+        }
       ]
     },
     {
@@ -5797,6 +6015,16 @@
           "ABAP",
           "4.6 - 7.5"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel système SAP (ECC, S/4HANA) et quels packages ou espaces de noms clients (Z*, Y*) ?",
+          "en": "Which SAP system (ECC, S/4HANA) and which customer packages or namespaces (Z*, Y*)?"
+        },
+        {
+          "fr": "Qui peut faire l'extraction du code ABAP (outil d'extraction CAST, transports) ?",
+          "en": "Who can extract the ABAP code (CAST extraction tool, transports)?"
+        }
       ]
     },
     {
@@ -5838,6 +6066,16 @@
             "en": "SAP UI5 (Fiori): same requirements as Web / HTML5 / jQuery"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelles applications UI5 / Fiori et sont-elles dans un dépôt Git ou dans le système SAP ?",
+          "en": "Which UI5 / Fiori applications, and are they in a Git repository or in the SAP system?"
+        },
+        {
+          "fr": "Quels services OData sont appelés ?",
+          "en": "Which OData services are called?"
+        }
       ]
     },
     {
@@ -5877,6 +6115,16 @@
             }
           ]
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de SAP Commerce et quelles extensions personnalisées ?",
+          "en": "Which SAP Commerce version and which custom extensions?"
+        },
+        {
+          "fr": "Le code est-il construit avec l'outil de build standard (ant) ?",
+          "en": "Is the code built with the standard build tool (ant)?"
+        }
       ]
     },
     {
@@ -5901,6 +6149,16 @@
             "en": "Extract with the DMT Business Objects option, which needs the location of the universes (.unv)"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quels univers et rapports (Web Intelligence, Crystal) sont concernés ?",
+          "en": "Which universes and reports (Web Intelligence, Crystal) are involved?"
+        },
+        {
+          "fr": "Qui peut exporter les fichiers (BIAR, LCMBIAR, .unv, .unx) ?",
+          "en": "Who can export the files (BIAR, LCMBIAR, .unv, .unx)?"
+        }
       ]
     },
     {
@@ -5952,6 +6210,16 @@
           },
           "Forms : .FMB, .OLB, .MMB, .PLL ; Reports : .REX"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version d'Oracle Forms / Reports et combien de modules (.fmb, .rdf, .pll, .olb) ?",
+          "en": "Which Oracle Forms / Reports version and how many modules (.fmb, .rdf, .pll, .olb)?"
+        },
+        {
+          "fr": "Les bibliothèques partagées et le schéma de base associé sont-ils livrés ?",
+          "en": "Are the shared libraries and the related database schema delivered?"
+        }
       ]
     },
     {
@@ -5989,6 +6257,16 @@
             "en": "Custom code is identified by comparing Vanilla and Project"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de PeopleTools et quels projets ou objets personnalisés ?",
+          "en": "Which PeopleTools version and which custom projects or objects?"
+        },
+        {
+          "fr": "Qui peut faire l'export des objets (Application Designer) ?",
+          "en": "Who can export the objects (Application Designer)?"
+        }
       ]
     },
     {
@@ -6013,6 +6291,16 @@
             "en": "Extraction must use the CAST Siebel extractor"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de Siebel et quels projets personnalisés ?",
+          "en": "Which Siebel version and which custom projects?"
+        },
+        {
+          "fr": "Qui peut faire l'export du référentiel (SIF, repository) ?",
+          "en": "Who can export the repository (SIF, repository)?"
+        }
       ]
     },
     {
@@ -6136,6 +6424,20 @@
           "C",
           "up to C99, C11 and C17d"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel compilateur et quel système de build (make, CMake, Visual Studio) ?",
+          "en": "Which compiler and build system (make, CMake, Visual Studio)?"
+        },
+        {
+          "fr": "Les en-têtes système et tiers nécessaires sont-ils disponibles ?",
+          "en": "Are the required system and third-party headers available?"
+        },
+        {
+          "fr": "Y a-t-il du SQL embarqué (Pro*C, ESQL/C) ?",
+          "en": "Is there embedded SQL (Pro*C, ESQL/C)?"
+        }
       ]
     },
     {
@@ -6357,6 +6659,16 @@
           "Python",
           "2.x to 3.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de Python et quels frameworks (Django, Flask, FastAPI) ?",
+          "en": "Which Python version and which frameworks (Django, Flask, FastAPI)?"
+        },
+        {
+          "fr": "Le fichier des dépendances (requirements.txt, pyproject.toml) est-il fourni ?",
+          "en": "Is the dependency file (requirements.txt, pyproject.toml) provided?"
+        }
       ]
     },
     {
@@ -6383,6 +6695,12 @@
           "Go",
           "1.x"
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de Go et le go.mod est-il fourni ?",
+          "en": "Which Go version, and is go.mod provided?"
+        }
       ]
     },
     {
@@ -6469,6 +6787,16 @@
           "main": true,
           "cat": "msg"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quels interpréteurs (sh, bash, ksh, PowerShell, .bat) et où sont les scripts déployés ?",
+          "en": "Which interpreters (sh, bash, ksh, PowerShell, .bat) and where are the scripts deployed?"
+        },
+        {
+          "fr": "Les scripts appellent-ils des programmes, des bases ou des transferts de fichiers à prendre en compte ?",
+          "en": "Do the scripts call programs, databases or file transfers that should be taken into account?"
+        }
       ]
     },
     {
@@ -6502,6 +6830,12 @@
             "en": "Extensions: .for, .inc, .pfo, .f, .f03, .f90, .f77, .h (upper or lower case)"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle norme de Fortran (77, 90…) et quel compilateur ?",
+          "en": "Which Fortran standard (77, 90…) and which compiler?"
+        }
       ]
     },
     {
@@ -6555,6 +6889,16 @@
             "en": "ASCII or supported Unicode encoding"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quelle version de PowerBuilder et quelles bibliothèques (.pbl) ?",
+          "en": "Which PowerBuilder version and which libraries (.pbl)?"
+        },
+        {
+          "fr": "Les PBL peuvent-ils être exportés en sources (.sr*) ?",
+          "en": "Can the PBLs be exported to source files (.sr*)?"
+        }
       ]
     },
     {
@@ -6588,6 +6932,16 @@
             }
           ]
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quels middlewares (IBM MQ, RabbitMQ, Kafka, JMS) et quels noms de files ou topics ?",
+          "en": "Which middleware (IBM MQ, RabbitMQ, Kafka, JMS) and which queue or topic names?"
+        },
+        {
+          "fr": "Les noms de files sont-ils dans le code ou dans des fichiers de configuration ?",
+          "en": "Are the queue names in the code or in configuration files?"
+        }
       ]
     },
     {
@@ -6623,6 +6977,12 @@
             "en": "One sub-folder per project"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quels produits TIBCO (BusinessWorks 5 ou 6) et quels projets ?",
+          "en": "Which TIBCO products (BusinessWorks 5 or 6) and which projects?"
+        }
       ]
     },
     {
@@ -6650,6 +7010,12 @@
             "en": ".bpel (process), .wsdl (orchestrated services) and .java (service implementation) files"
           }
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quel moteur BPEL (Oracle SOA Suite…) et quels processus sont concernés ?",
+          "en": "Which BPEL engine (Oracle SOA Suite…) and which processes are involved?"
+        }
       ]
     },
     {
@@ -6696,6 +7062,16 @@
           "main": true,
           "cat": "ui"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quel outil de build (Gradle) et quels langages (Java, Kotlin) ?",
+          "en": "Which build tool (Gradle) and which languages (Java, Kotlin)?"
+        },
+        {
+          "fr": "Y a-t-il des parties hybrides (Ionic, React Native) ?",
+          "en": "Are there hybrid parts (Ionic, React Native)?"
+        }
       ]
     },
     {
@@ -6738,6 +7114,16 @@
             }
           ]
         ]
+      ],
+      "questions": [
+        {
+          "fr": "Quels langages (Swift, Objective-C) et le projet Xcode est-il complet ?",
+          "en": "Which languages (Swift, Objective-C), and is the Xcode project complete?"
+        },
+        {
+          "fr": "Quel gestionnaire de dépendances (CocoaPods, Swift Package Manager) ?",
+          "en": "Which dependency manager (CocoaPods, Swift Package Manager)?"
+        }
       ]
     },
     {
@@ -6830,6 +7216,12 @@
           "main": true,
           "cat": "msg"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quels services AWS (Lambda, S3, DynamoDB, SQS…) et comment sont-ils déployés (CDK, CloudFormation, CLI) ?",
+          "en": "Which AWS services (Lambda, S3, DynamoDB, SQS…) and how are they deployed (CDK, CloudFormation, CLI)?"
+        }
       ]
     },
     {
@@ -6901,6 +7293,12 @@
           "main": true,
           "cat": "msg"
         }
+      ],
+      "questions": [
+        {
+          "fr": "Quels services Azure (Functions, Service Bus, Cosmos DB…) et comment sont-ils déployés ?",
+          "en": "Which Azure services (Functions, Service Bus, Cosmos DB…) and how are they deployed?"
+        }
       ]
     },
     {
@@ -6942,6 +7340,12 @@
           "path": "/technologies/cloud-services/gcp/extensions/com.castsoftware.dotnet.gcp/",
           "main": true,
           "cat": "files"
+        }
+      ],
+      "questions": [
+        {
+          "fr": "Quels services Google Cloud (Pub/Sub, Cloud Functions…) et comment sont-ils déployés ?",
+          "en": "Which Google Cloud services (Pub/Sub, Cloud Functions…) and how are they deployed?"
         }
       ]
     }
@@ -7036,5 +7440,5 @@
     "fr": "Pas d'analyseur CAST dédié : livrer les sources telles quelles, dans un dossier de premier niveau par technologie, avec les fichiers de build ou de projet. Valider avec CAST avant la livraison ce qui sera analysé (par exemple avec un analyseur générique) ou seulement inventorié.",
     "en": "No dedicated CAST analyzer: deliver the source files as they are, in one top-level folder per technology, with the build or project files. Check with CAST before delivery what will be analyzed (for example with a generic analyzer) or only inventoried."
   },
-  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. Options : 'cat' = typologie (voir option_categories), absent = composants. not_covered : groupes {id, name, items} de technologies sans analyseur dédié ; not_covered_note : consigne affichée pour ces technologies."
+  "_doc": "Textes : chaîne, ou {fr, en}. Conditions (sections, packaging) : liste vide = toujours ; '@id' = technologie cochée ; '#id' = option cochée de la même technologie ; 'route:id' = route choisie. Options : 'cat' = typologie (voir option_categories), absent = composants. not_covered : groupes {id, name, items} de technologies sans analyseur dédié ; not_covered_note : consigne affichée pour ces technologies. questions (par technologie) et general_questions : questionnaire d'entretien avec le client."
 }

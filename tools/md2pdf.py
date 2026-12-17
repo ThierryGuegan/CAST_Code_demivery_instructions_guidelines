@@ -49,7 +49,8 @@ _W_BOLD = (
 
 PW, PH, M = 595.28, 841.89, 48.0
 W = PW - 2 * M
-INK, MUTE, TEAL, CLARET, LINE = (26, 24, 23), (91, 83, 80), (13, 118, 128), (153, 15, 61), (233, 199, 189)
+# Palette claire de la page (accent bleu, accent vert, gris)
+INK, MUTE, TEAL, CLARET, LINE = (17, 24, 39), (75, 85, 99), (29, 78, 216), (10, 107, 77), (226, 232, 240)
 FONTS = {(False, False): "F1", (True, False): "F2", (False, True): "F3", (True, True): "F4"}
 BASEFONTS = ["Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique"]
 _REPL = {"→": "->", "≥": ">=", "\u202f": " ", "\u2009": " "}
